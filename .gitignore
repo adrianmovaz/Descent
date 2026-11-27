@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 #codex
 .codex/
+
+#rider
+.idea/
