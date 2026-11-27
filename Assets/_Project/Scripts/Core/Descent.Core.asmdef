@@ -1,0 +1,6 @@
+{
+  "name": "Descent.Core",
+  "rootNamespace": "Descent.Core",
+  "references": [],
+  "noEngineReferences": true
+}
