@@ -74,7 +74,7 @@ Los suscriptores que se conecten después de `Awake` deben leer primero `Current
 - `PAPIController` aplica la lectura de cada luz en orden exterior-interior mediante `MaterialPropertyBlock`; no modifica los materiales compartidos. En el punto de visada apaga las luces y la lectura queda no disponible.
 - En la división 3, `ApproachLabel` mostraba ambos estados y el número de luces blancas/rojas junto a la aeronave y `FollowCamera` proporcionaba una sola vista. La escena actual usa el HUD y `CameraRig` de la división 4; esos dos componentes provisionales se conservan como código, pero ya no se incluyen en la escena.
 
-El entorno provisional usa primitivas de Unity: aeronave de 17 m de envergadura, pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. Los modelos finales, texturas, bloom y ajuste de visibilidad a 8 km corresponden a la división 7.
+El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. El acabado gráfico, texturas, bloom y ajuste de visibilidad a 8 km corresponden a la división 7.
 
 Los assets incluyen `AircraftPlaceholder.prefab` y materiales URP. El generador `Descent.Editor.SimulationSceneBuilder.Build` permite reconstruir explícitamente los assets de esta división en un proyecto temporal; sobrescribe su escena, prefab de aeronave y materiales generados. No se ejecuta automáticamente ni se expone en un menú del Editor.
 
@@ -99,6 +99,34 @@ Los botones controlan reproducción, pausa, reinicio, cuatro velocidades, cámar
 La órbita no responde encima de los controles ni con menús abiertos. `Simulation.uxml`, `Simulation.uss`, `RuntimeTheme.tss` y `SimulationPanel.asset` viven en `Assets/_Project/UI/`. Se adoptó **UI Toolkit**, según el documento técnico, resolviendo el anterior marcador uGUI + TextMeshPro del README. Se usa la fuente predeterminada de UI Toolkit por ahora; las fuentes personalizadas y la escala ajustable desde la aplicación son trabajo posterior.
 
 `SimulationInterfaceBuilder.Build` actualiza explícitamente la escena generada de la división 3 con cámaras e interfaz y pone Simulation primero en Build Settings, preservando las otras escenas. No se ejecuta automáticamente; debe usarse en una copia temporal para no sobrescribir ediciones de escena.
+
+### Prototipo original en Blender: Descent J-01
+
+Se creó un prototipo de reactor bimotor estilizado con Blender 5.3.0 y un script Python elaborado con asistencia de Codex. Su geometría y materiales se construyen mediante código, sin modelos, texturas ni fuentes descargadas de terceros. Es un diseño visual educativo; no representa dinámica de vuelo específica de un reactor.
+
+- Fuente editable: `Assets/_Project/ArtSource~/DescentJet.blend`.
+- Generador reproducible: `Assets/_Project/ArtSource~/generate_descent_jet.py`.
+- Exportación y procedencia: `Assets/_Project/Models/DescentJet/DescentJet.fbx` y `DescentJet.provenance.json`.
+- Prefab utilizado en la escena, con siete materiales URP: `Assets/_Project/Prefabs/DescentJet.prefab`.
+
+La carpeta `ArtSource~` se excluye de la importación de Unity por su sufijo; así se conserva el archivo editable sin importar a la vez el `.blend` y el FBX. El modelo mide aproximadamente 15.01 m de largo, 11.02 m de envergadura y 4.36 m de alto, con 41 objetos de malla. Blender reporta 4254 triángulos; Unity importa 4246 tras su procesamiento. El generador limita el prototipo a 15000 triángulos. Conserva ruedas y piezas del tren separadas, canopy opaco y anclajes de nariz, cola, alas y cabina; no tiene interior de cabina detallado ni tren animado.
+
+`Descent.Editor.JetPrototypeBuilder.Build` crea el prefab y convierte la paleta a materiales URP. Verifica escala en metros, +Z hacia delante, +X a la derecha, +Y arriba, anclaje del suelo y presupuesto de triángulos. El prefab eleva la geometría 0.4 m para dar margen al tren en las actitudes de descenso. Los materiales del FBX por sí solos no son la configuración URP final: usar el prefab preparado.
+
+Se revisaron renders frontal, posterior y superior en Blender y se validó la importación en una copia aislada de Unity. El J-01 está integrado en `Simulation.unity`; el recurso `AircraftPlaceholder.prefab` se conserva en el proyecto. El interior detallado de cabina y la animación del tren siguen pendientes.
+
+`JetSceneIntegrator.Integrate` reemplaza explícitamente la rama visual del avión en una copia de la escena, conserva el objeto con `AircraftView` y sus referencias, y enlaza los 41 renderers con `CameraRig`. La posición y orientación del núcleo siguen aplicándose a la raíz de simulación: el margen visual del tren no altera la trayectoria, clasificación, PAPI ni telemetría.
+
+La cámara de cabina usa el `CockpitAnchor` del modelo, a `(0, 3.55, 2.80)` m respecto a esa raíz, y conserva la orientación analítica de vuelo. Oculta el exterior del jet en cabina y lo restaura al salir de esa vista. La persecución se encuadra desde `(26, 18, −75)` m y la órbita libre inicia a 140 m para hacer legible la envergadura de 11.02 m. Perfil y planta mantienen sus proyecciones ortográficas. `SimulationInterfaceBuilder` también reconoce el anclaje al reconstruir las cámaras.
+
+Para reconstruirlo desde la raíz del proyecto:
+
+```bash
+"/Applications/Blender.app/Contents/MacOS/Blender" --background --factory-startup \
+  --python "Assets/_Project/ArtSource~/generate_descent_jet.py"
+```
+
+El generador sobrescribe el `.blend`, FBX y procedencia. Para conservar cambios manuales, trabajar en una copia del `.blend` o incorporar los cambios al script. Los renders de revisión se escriben en la carpeta temporal `descent-jet-review`; el estudio, cámaras y luces de Blender no se exportan al FBX.
  
 ## Características previstas
  
@@ -212,6 +240,8 @@ Validación de la división 2 (27 de noviembre de 2026): **120 pruebas aprobadas
 Validación de la división 3 (27 de noviembre de 2026): **131 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (120 anteriores + 11 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y gráficos habilitados. Se revisaron capturas renderizadas de los escenarios y primeros planos PAPI: correcta con 2 blancas/2 rojas, alta con 4 blancas y baja con 4 rojas. Se verificaron interpolación, reinicio, reconexión de vistas, texto y líneas. Se mantuvo `--burst-disable-compilation` por la limitación local descrita arriba. Esta revisión valida la escena provisional, sin certificar aún rendimiento ni visibilidad del PAPI a 8 km.
 
 Validación de la división 4 (27 de noviembre de 2026): **143 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (131 anteriores adaptadas al HUD + 12 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada, sin batch y con Game View visible. Se verificaron selección e inicio mediante botones, telemetría, teclado Input System, foco, pausa de paneles, reinicio, finalización, las cinco cámaras, proyecciones, transiciones completadas a los 0.4 s y órbita/zoom en pausa. La prueba de ratón usa un frame del jugador para respetar las coordenadas del Game View. Se revisaron capturas del menú y las cinco vistas con HUD, y el contraste de los colores de texto sobre Papel supera 4.5:1. Se mantuvo `--burst-disable-compilation` por la limitación local anterior; no se certifica todavía el rendimiento final.
+
+Validación de la integración del J-01 (27 de noviembre de 2026): **150 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (143 anteriores + 7 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Los casos nuevos verifican escala, ejes, materiales URP y presupuesto de malla; que ninguna pieza intersecta la pista al terminar los cinco escenarios; y que la cabina sigue su anclaje y restaura el exterior al volver a persecución en todos ellos. Se revisaron las cinco vistas con el jet integrado y las lecturas PAPI. Las pruebas gráficas compilan los shaders de forma síncrona durante su ejecución, restauran la configuración anterior y rechazan capturas con placeholders cian o magenta. Se mantuvo `--burst-disable-compilation`; la medición de FPS sigue pendiente.
  
 ## Documentación
  

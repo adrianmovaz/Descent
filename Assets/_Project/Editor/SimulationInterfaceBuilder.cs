@@ -45,6 +45,7 @@ namespace Descent.Editor
             var rig = new GameObject("Cámaras").AddComponent<CameraRig>();
             Set(rig, "simulation", manager);
             Set(rig, "aircraft", aircraft);
+            Set(rig, "cockpitAnchor", aircraft.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == "CockpitAnchor"));
             Set(rig, "brain", brain);
             var serialized = new SerializedObject(rig);
             SerializedProperty viewpoints = serialized.FindProperty("viewpoints");

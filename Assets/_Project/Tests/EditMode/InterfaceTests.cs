@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using Descent.Core;
 using Descent.Orchestration;
 using Descent.Presentation;
@@ -24,6 +25,7 @@ namespace Descent.Tests.EditMode
         private HUDController hud;
         private CameraRig cameras;
         private Keyboard keyboard;
+        private bool previousAsyncCompilation;
 
         [UnitySetUp]
         public IEnumerator OpenScene()
@@ -35,6 +37,8 @@ namespace Descent.Tests.EditMode
             gameView.Show();
             gameView.Focus();
             yield return new EnterPlayMode();
+            previousAsyncCompilation = ShaderUtil.allowAsyncCompilation;
+            ShaderUtil.allowAsyncCompilation = false;
             EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/Simulation.unity", new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             manager = Object.FindAnyObjectByType<SimulationManager>();
@@ -48,6 +52,7 @@ namespace Descent.Tests.EditMode
         public IEnumerator CloseScene()
         {
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
+            ShaderUtil.allowAsyncCompilation = previousAsyncCompilation;
             yield return new ExitPlayMode();
         }
 
@@ -335,6 +340,9 @@ namespace Descent.Tests.EditMode
             try
             {
                 Assert.That(texture.width, Is.GreaterThan(0));
+                Color32[] colors = texture.GetPixels32();
+                Assert.That(colors.Count(c => c.r < 20 && c.g > 240 && c.b > 240), Is.LessThan(100), "Review captures must contain compiled materials, not cyan placeholders.");
+                Assert.That(colors.Count(c => c.r > 240 && c.b > 240 && c.g < 30), Is.LessThan(100), "Review captures must not contain missing-material magenta.");
                 File.WriteAllBytes(path, texture.EncodeToPNG());
             }
             finally { Object.Destroy(texture); }

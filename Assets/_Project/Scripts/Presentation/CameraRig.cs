@@ -11,12 +11,13 @@ namespace Descent.Presentation
     public sealed class CameraRig : SimulationObserver
     {
         [SerializeField] private AircraftView aircraft;
+        [SerializeField] private Transform cockpitAnchor;
         [SerializeField] private CinemachineBrain brain;
         [SerializeField] private CinemachineCamera[] viewpoints = new CinemachineCamera[5];
         [SerializeField] private Renderer[] aircraftRenderers;
         private float orbitYaw = 25;
         private float orbitPitch = 20;
-        private float orbitDistance = 200;
+        private float orbitDistance = 140;
 
         public CameraView SelectedView { get; private set; } = CameraView.Chase;
         public event Action<CameraView> OnCameraChanged;
@@ -37,7 +38,7 @@ namespace Descent.Presentation
             SelectedView = view;
             for (int i = 0; i < viewpoints.Length; i++)
                 if (viewpoints[i] != null) viewpoints[i].Priority = i == (int)view ? 20 : 0;
-            // The camera sits at the pilot's eye; the placeholder fuselage must not occlude the view.
+            // The camera sits at the pilot's eye; the exterior model must not occlude the view.
             foreach (Renderer model in aircraftRenderers)
                 if (model != null) model.enabled = view != CameraView.Cockpit;
             if (changed) OnCameraChanged?.Invoke(view);
@@ -63,8 +64,9 @@ namespace Descent.Presentation
             float distance = (float)-position.z;
             float referenceY = (float)DeviationAnalyzer.ReferenceHeight(Math.Max(distance, -simulation.Parameters.AimingPointDistanceMetres), simulation.Parameters);
             float profileY = (position.y + referenceY) * 0.5f;
-            Pose(0, position + aircraft.transform.rotation * new Vector3(0, 3.4f, 4.5f), aircraft.transform.rotation);
-            Look(1, position + new Vector3(35, 24, -95), position + new Vector3(0, 5, 130), Vector3.up);
+            Pose(0, cockpitAnchor != null ? cockpitAnchor.position
+                : position + aircraft.transform.rotation * new Vector3(0, 3.4f, 4.5f), aircraft.transform.rotation);
+            Look(1, position + new Vector3(26, 18, -75), position + new Vector3(0, 4, 110), Vector3.up);
             Look(2, new Vector3(position.x + 1000, profileY, position.z), new Vector3(0, profileY, position.z), Vector3.up);
             viewpoints[2].Lens.OrthographicSize = Mathf.Max(80, Mathf.Abs(position.y - referenceY) * 0.7f + 40);
             Look(3, new Vector3(position.x * 0.5f, 1500, position.z), new Vector3(position.x * 0.5f, 0, position.z), Vector3.forward);

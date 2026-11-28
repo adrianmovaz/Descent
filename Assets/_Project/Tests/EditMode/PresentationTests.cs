@@ -6,6 +6,7 @@ using Descent.Orchestration;
 using Descent.Presentation;
 using Descent.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -22,11 +23,14 @@ namespace Descent.Tests.EditMode
         private AircraftView aircraft;
         private PathRenderer paths;
         private PAPIController papi;
+        private bool previousAsyncCompilation;
 
         [UnitySetUp]
         public IEnumerator OpenRuntimeScene()
         {
             yield return new EnterPlayMode();
+            previousAsyncCompilation = ShaderUtil.allowAsyncCompilation;
+            ShaderUtil.allowAsyncCompilation = false;
             EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/Simulation.unity", new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             manager = Object.FindAnyObjectByType<SimulationManager>();
@@ -38,7 +42,11 @@ namespace Descent.Tests.EditMode
         }
 
         [UnityTearDown]
-        public IEnumerator CloseRuntimeScene() { yield return new ExitPlayMode(); }
+        public IEnumerator CloseRuntimeScene()
+        {
+            ShaderUtil.allowAsyncCompilation = previousAsyncCompilation;
+            yield return new ExitPlayMode();
+        }
 
         [Test]
         public void SceneInitializesAircraftPathsPapiAndTextWithoutStartingPlayback()
@@ -52,6 +60,78 @@ namespace Descent.Tests.EditMode
             Assert.That(Object.FindAnyObjectByType<HUDController>().Root.Q<Label>("vertical-status").text, Does.Contain("En senda"));
             Assert.That(Camera.main.farClipPlane, Is.GreaterThan(10000));
             Assert.That(Object.FindObjectsByType<Collider>(), Is.Empty);
+        }
+
+        [Test]
+        public void IntegratedJetPreservesMetreScaleAxesAndUrpMaterials()
+        {
+            Assert.That(aircraft.transform.childCount, Is.EqualTo(1), "Only the replacement visual branch should remain.");
+            Assert.That(aircraft.transform.GetChild(0).name, Is.EqualTo("DescentJet"));
+            Transform Find(string name) => aircraft.GetComponentsInChildren<Transform>().Single(t => t.name == name);
+            Vector3 nose = aircraft.transform.InverseTransformPoint(Find("NoseReference").position);
+            Vector3 tail = aircraft.transform.InverseTransformPoint(Find("TailReference").position);
+            Vector3 right = aircraft.transform.InverseTransformPoint(Find("RightWingReference").position);
+            Vector3 ground = aircraft.transform.InverseTransformPoint(Find("GroundReference").position);
+            Assert.That(nose.z - tail.z, Is.EqualTo(14.95).Within(0.002));
+            Assert.That(right.x, Is.EqualTo(5.5).Within(0.002));
+            Assert.That(ground.y, Is.EqualTo(0.4).Within(0.002));
+            long triangles = 0;
+            foreach (MeshFilter filter in aircraft.GetComponentsInChildren<MeshFilter>())
+                for (int i = 0; i < filter.sharedMesh.subMeshCount; i++) triangles += filter.sharedMesh.GetIndexCount(i) / 3;
+            Assert.That(triangles, Is.InRange(4000, 15000));
+            foreach (Renderer renderer in aircraft.GetComponentsInChildren<Renderer>())
+                foreach (Material material in renderer.sharedMaterials)
+                {
+                    Assert.That(material, Is.Not.Null);
+                    Assert.That(material.shader.name, Is.EqualTo("Universal Render Pipeline/Lit"));
+                }
+        }
+
+        [TestCase("Correcta")]
+        [TestCase("Alta")]
+        [TestCase("Baja")]
+        [TestCase("Izquierda")]
+        [TestCase("Derecha")]
+        public void JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(string name)
+        {
+            manager.LoadScenario(ScenarioTestAssets.Load(name));
+            manager.Play();
+            manager.Advance(manager.Parameters.DurationSeconds + 1);
+            Assert.That(aircraft.transform.position, Is.EqualTo(new Vector3(0, 0, 300)));
+            Assert.That(manager.CurrentState.IsFinished, Is.True);
+            foreach (Renderer renderer in aircraft.GetComponentsInChildren<Renderer>())
+                Assert.That(renderer.bounds.min.y, Is.GreaterThanOrEqualTo(-0.001f), name + ": " + renderer.name + " intersects the runway.");
+        }
+
+        [UnityTest]
+        public IEnumerator CockpitTracksJetAnchorAndRestoresExteriorForEveryScenario()
+        {
+            Object.FindAnyObjectByType<HUDController>().CloseMenu();
+            CameraRig rig = Object.FindAnyObjectByType<CameraRig>();
+            Transform cockpit = aircraft.GetComponentsInChildren<Transform>().Single(t => t.name == "CockpitAnchor");
+            foreach (string name in new[] { "Correcta", "Alta", "Baja", "Izquierda", "Derecha" })
+            {
+                manager.LoadScenario(ScenarioTestAssets.Load(name));
+                manager.Play();
+                manager.Advance(100);
+                manager.Pause();
+                rig.Select(CameraView.Cockpit);
+                yield return WaitForCameraTransition();
+                Assert.That(Vector3.Distance(Camera.main.transform.position, cockpit.position), Is.LessThan(0.01), name);
+                Assert.That(Vector3.Dot(Camera.main.transform.forward, aircraft.transform.forward), Is.GreaterThan(0.999), name);
+                foreach (Renderer renderer in aircraft.GetComponentsInChildren<Renderer>()) Assert.That(renderer.enabled, Is.False);
+                rig.Select(CameraView.Chase);
+                yield return WaitForCameraTransition();
+                foreach (Renderer renderer in aircraft.GetComponentsInChildren<Renderer>()) Assert.That(renderer.enabled, Is.True);
+            }
+        }
+
+        private static IEnumerator WaitForCameraTransition()
+        {
+            double target = Time.unscaledTimeAsDouble + 0.4;
+            var timeout = System.Diagnostics.Stopwatch.StartNew();
+            while (Time.unscaledTimeAsDouble < target && timeout.Elapsed.TotalSeconds < 5) yield return null;
+            Assert.That(Time.unscaledTimeAsDouble, Is.GreaterThanOrEqualTo(target));
         }
 
         [TestCase("Correcta", 434.98, 0, 2, "EN SENDA / CENTRADA")]
@@ -164,7 +244,7 @@ namespace Descent.Tests.EditMode
                 while (Time.fixedTimeAsDouble < target && timeout.Elapsed.TotalSeconds < 5) yield return null;
                 Assert.That(Time.fixedTimeAsDouble, Is.GreaterThanOrEqualTo(target));
                 Camera camera = Camera.main;
-                Assert.That(Vector3.Distance(camera.transform.position, aircraft.transform.position), Is.InRange(90f, 120f), "Follow camera must catch up before capture.");
+                Assert.That(Vector3.Distance(camera.transform.position, aircraft.transform.position), Is.InRange(70f, 95f), "Follow camera must catch up before capture.");
                 Capture(camera, Path.Combine(directory, name + ".png"));
                 if (name == "Correcta" || name == "Alta" || name == "Baja")
                 {
@@ -191,6 +271,7 @@ namespace Descent.Tests.EditMode
                 Color32[] colors = pixels.GetPixels32();
                 File.WriteAllBytes(path, pixels.EncodeToPNG());
                 Assert.That(colors.Count(c => c.r > 240 && c.b > 240 && c.g < 30), Is.LessThan(100), "Missing-shader magenta must not dominate the image.");
+                Assert.That(colors.Count(c => c.r < 20 && c.g > 240 && c.b > 240), Is.LessThan(100), "Shader-compilation placeholders must not appear in review captures.");
                 Assert.That(colors.Distinct().Count(), Is.GreaterThan(3), "The camera must render scene geometry even without world-space font antialiasing.");
             }
             finally

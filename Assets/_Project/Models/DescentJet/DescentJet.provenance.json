@@ -1,0 +1,86 @@
+{
+  "name": "Descent J-01",
+  "status": "prototype for design review",
+  "description": "Original stylized twin-engine trainer, with fixed deployed landing gear.",
+  "blender_version": "5.3.0",
+  "units": "metres",
+  "source_axes": "-X pilot-right, -Y forward, Z up; Unity FBX import yields +X right, +Z forward, +Y up",
+  "vertices": 2438,
+  "triangles": 4254,
+  "mesh_objects": 41,
+  "materials": [
+    "Airframe_Ivory",
+    "Airframe_Navy",
+    "Visibility_Orange",
+    "Canopy_Teal",
+    "Hardware_Metal",
+    "Tyres_And_Intake",
+    "Nozzle_DarkMetal"
+  ],
+  "material_definitions": [
+    {
+      "name": "Airframe_Ivory",
+      "red": 0.7799999713897705,
+      "green": 0.8100000023841858,
+      "blue": 0.800000011920929,
+      "metallic": 0.25,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "name": "Airframe_Navy",
+      "red": 0.02500000037252903,
+      "green": 0.07500000298023224,
+      "blue": 0.11999999731779099,
+      "metallic": 0.3499999940395355,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "name": "Visibility_Orange",
+      "red": 0.949999988079071,
+      "green": 0.20999999344348907,
+      "blue": 0.03500000014901161,
+      "metallic": 0.05000000074505806,
+      "roughness": 0.3799999952316284
+    },
+    {
+      "name": "Canopy_Teal",
+      "red": 0.02500000037252903,
+      "green": 0.15000000596046448,
+      "blue": 0.20000000298023224,
+      "metallic": 0.550000011920929,
+      "roughness": 0.1599999964237213
+    },
+    {
+      "name": "Hardware_Metal",
+      "red": 0.3199999928474426,
+      "green": 0.3700000047683716,
+      "blue": 0.4099999964237213,
+      "metallic": 0.800000011920929,
+      "roughness": 0.2800000011920929
+    },
+    {
+      "name": "Tyres_And_Intake",
+      "red": 0.012000000104308128,
+      "green": 0.017999999225139618,
+      "blue": 0.023000000044703484,
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574
+    },
+    {
+      "name": "Nozzle_DarkMetal",
+      "red": 0.07500000298023224,
+      "green": 0.08500000089406967,
+      "blue": 0.10000000149011612,
+      "metallic": 0.75,
+      "roughness": 0.3400000035762787
+    }
+  ],
+  "source": "Assets/_Project/ArtSource~/generate_descent_jet.py",
+  "third_party_assets": [],
+  "AI_assistance": "Blender Python script authored with Codex assistance.",
+  "limitations": [
+    "No detailed cockpit interior",
+    "No animated landing gear",
+    "URP materials need Unity-side setup"
+  ]
+}
