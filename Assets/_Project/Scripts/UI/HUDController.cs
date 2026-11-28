@@ -15,10 +15,15 @@ namespace Descent.UI
         [SerializeField] private ScenarioCatalog catalog;
         [SerializeField] private CameraRig cameras;
         [SerializeField] private PathRenderer paths;
+        [SerializeField] private ComparisonManager comparison;
+        [SerializeField] private ComparisonPresentation comparisonPresentation;
         private readonly List<(Button button, Action action)> bindings = new List<(Button, Action)>();
         private static readonly double[] Speeds = { 0.5, 1, 2, 4 };
         private VisualElement root;
         private int selectedScenario;
+        private int selectedComparison = 1;
+        private bool Comparing => comparison != null && comparison.IsActive;
+        private IPlaybackController Transport => Comparing ? (IPlaybackController)comparison : simulation;
         public bool MenuOpen { get; private set; } = true;
         public bool HelpOpen { get; private set; }
         public bool PathsVisible { get; private set; } = true;
@@ -32,6 +37,9 @@ namespace Descent.UI
             root.Q("hud").pickingMode = PickingMode.Ignore;
             root.Q("viewport").pickingMode = PickingMode.Ignore;
             PopulateScenarios();
+            root.Q<Toggle>("comparison-toggle").SetEnabled(comparison != null);
+            root.Q<Toggle>("comparison-toggle").RegisterValueChangedCallback(ComparisonChoiceChanged);
+            root.Q<DropdownField>("comparison-scenario").RegisterValueChangedCallback(ComparisonScenarioChanged);
             Bind("play-button", TogglePlayback);
             Bind("restart-button", Restart);
             Bind("paths-button", TogglePaths);
@@ -48,15 +56,21 @@ namespace Descent.UI
             for (int i = 0; i < Speeds.Length; i++)
             {
                 double speed = Speeds[i];
-                Bind("speed-" + i, () => simulation.SetSpeed(speed));
+                Bind("speed-" + i, () => Transport.SetSpeed(speed));
             }
             root.RegisterCallback<KeyDownEvent>(SuppressShortcut, TrickleDown.TrickleDown);
             root.RegisterCallback<KeyUpEvent>(SuppressShortcut, TrickleDown.TrickleDown);
             simulation.OnSpeedChanged += SpeedChanged;
             cameras.OnCameraChanged += CameraChanged;
+            if (comparison != null)
+            {
+                comparison.OnComparisonUpdated += ComparisonUpdated;
+                comparison.OnModeChanged += ComparisonModeChanged;
+            }
             base.OnEnable();
             RefreshVisibility();
             CameraChanged(cameras.SelectedView);
+            ComparisonModeChanged(Comparing);
         }
 
         protected override void OnDisable()
@@ -64,10 +78,17 @@ namespace Descent.UI
             base.OnDisable();
             simulation.OnSpeedChanged -= SpeedChanged;
             cameras.OnCameraChanged -= CameraChanged;
+            if (comparison != null)
+            {
+                comparison.OnComparisonUpdated -= ComparisonUpdated;
+                comparison.OnModeChanged -= ComparisonModeChanged;
+            }
             foreach (var binding in bindings) binding.button.clicked -= binding.action;
             bindings.Clear();
             root?.UnregisterCallback<KeyDownEvent>(SuppressShortcut, TrickleDown.TrickleDown);
             root?.UnregisterCallback<KeyUpEvent>(SuppressShortcut, TrickleDown.TrickleDown);
+            root?.Q<Toggle>("comparison-toggle").UnregisterValueChangedCallback(ComparisonChoiceChanged);
+            root?.Q<DropdownField>("comparison-scenario").UnregisterValueChangedCallback(ComparisonScenarioChanged);
         }
 
         private void Bind(string name, Action action)
@@ -116,6 +137,12 @@ namespace Descent.UI
                 list.Add(button);
             }
             SelectScenario(Mathf.Clamp(selectedScenario, 0, Math.Max(0, catalog.Count - 1)));
+            var choices = new List<string>();
+            for (int i = 0; i < catalog.Count; i++) choices.Add(catalog[i] != null ? catalog[i].DisplayName : "No disponible");
+            DropdownField dropdown = root.Q<DropdownField>("comparison-scenario");
+            dropdown.choices = choices;
+            selectedComparison = Mathf.Clamp(selectedComparison, 0, choices.Count - 1);
+            dropdown.index = selectedComparison;
         }
 
         public void SelectScenario(int index)
@@ -130,8 +157,19 @@ namespace Descent.UI
         {
             try
             {
-                simulation.LoadScenario(catalog[selectedScenario]);
-                simulation.Play();
+                if (root.Q<Toggle>("comparison-toggle").value && comparison != null)
+                {
+                    comparison.StartComparison(catalog[selectedScenario], catalog[selectedComparison]);
+                    comparison.Play();
+                    cameras.Select(CameraView.Side);
+                    comparisonPresentation.SetPathsVisible(PathsVisible);
+                }
+                else
+                {
+                    comparison?.StopComparison();
+                    simulation.LoadScenario(catalog[selectedScenario]);
+                    simulation.Play();
+                }
                 CloseMenu();
             }
             catch (ArgumentException)
@@ -143,24 +181,24 @@ namespace Descent.UI
         public void TogglePlayback()
         {
             if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
-            if (simulation.PlaybackState == SimulationPlaybackState.Playing) simulation.Pause();
+            if (Transport.PlaybackState == SimulationPlaybackState.Playing) Transport.Pause();
             else
             {
-                if (simulation.PlaybackState == SimulationPlaybackState.Finished) simulation.Restart();
-                simulation.Play();
+                if (Transport.PlaybackState == SimulationPlaybackState.Finished) Transport.Restart();
+                Transport.Play();
             }
         }
 
         public void Restart()
         {
-            if (!MenuOpen && !HelpOpen && simulation.IsLoaded) simulation.Restart();
+            if (!MenuOpen && !HelpOpen && simulation.IsLoaded) Transport.Restart();
         }
 
         public void ChangeSpeed(int direction)
         {
             if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
-            int current = Array.IndexOf(Speeds, simulation.Speed);
-            simulation.SetSpeed(Speeds[Mathf.Clamp(current + Math.Sign(direction), 0, Speeds.Length - 1)]);
+            int current = Array.IndexOf(Speeds, Transport.Speed);
+            Transport.SetSpeed(Speeds[Mathf.Clamp(current + Math.Sign(direction), 0, Speeds.Length - 1)]);
         }
 
         public void TogglePaths()
@@ -168,6 +206,7 @@ namespace Descent.UI
             if (MenuOpen || HelpOpen) return;
             PathsVisible = !PathsVisible;
             paths.SetVisible(PathsVisible);
+            if (Comparing) comparisonPresentation.SetPathsVisible(PathsVisible);
             root.Q<Button>("paths-button").text = PathsVisible ? "Ocultar senda [T]" : "Mostrar senda [T]";
         }
 
@@ -177,7 +216,7 @@ namespace Descent.UI
             if (MenuOpen) CloseMenu();
             else
             {
-                simulation.Pause();
+                Transport.Pause();
                 MenuOpen = true;
                 RefreshVisibility();
                 root.Q<Button>("start-button").Focus();
@@ -195,7 +234,7 @@ namespace Descent.UI
         public void ToggleHelp()
         {
             HelpOpen = !HelpOpen;
-            if (HelpOpen) simulation.Pause();
+            if (HelpOpen) Transport.Pause();
             RefreshVisibility();
             if (HelpOpen) root.Q<Button>("close-help-button").Focus();
             else root.Q<Button>(MenuOpen ? "start-button" : "play-button").Focus();
@@ -210,8 +249,14 @@ namespace Descent.UI
 
         protected override void StateUpdated(AircraftState state, ApproachStatus status)
         {
+            if (!Comparing) DisplayState(state, status);
+        }
+
+        private void DisplayState(AircraftState state, ApproachStatus status)
+        {
             if (root == null) return;
-            root.Q<Label>("scenario-name").text = simulation.CurrentScenario.DisplayName;
+            root.Q<Label>("scenario-name").text = (Comparing ? "A · " : "") + simulation.CurrentScenario.DisplayName
+                + (Comparing && state.IsFinished ? " · Finalizado" : "");
             Label vertical = root.Q<Label>("vertical-status");
             Label lateral = root.Q<Label>("lateral-status");
             vertical.text = TelemetryFormatter.Vertical(status.Vertical);
@@ -227,9 +272,9 @@ namespace Descent.UI
             root.Q<Label>("lateral-deviation").text = "Desviación lateral " + TelemetryFormatter.Angle(state.Measurements?.LateralDeviationRadians);
             root.Q<Label>("attitude").text = TelemetryFormatter.Attitude(state.Orientation);
             ProgressBar progress = root.Q<ProgressBar>("progress");
-            progress.value = (float)(100 * state.TimeSeconds / simulation.Parameters.DurationSeconds);
+            progress.value = (float)(100 * Transport.TimeSeconds / Transport.DurationSeconds);
             progress.title = string.Empty;
-            root.Q<Label>("simulation-time").text = TelemetryFormatter.Number(state.TimeSeconds) + " / " + TelemetryFormatter.Number(simulation.Parameters.DurationSeconds) + " s";
+            root.Q<Label>("simulation-time").text = TelemetryFormatter.Number(Transport.TimeSeconds) + " / " + TelemetryFormatter.Number(Transport.DurationSeconds) + " s";
             root.Q<Label>("papi-reading").text = state.Papi.HasValue
                 ? $"{state.Papi.Value.WhiteLightCount} blancas / {state.Papi.Value.RedLightCount} rojas" : "PAPI no disponible";
             for (int i = 0; i < 4; i++)
@@ -245,18 +290,54 @@ namespace Descent.UI
             RefreshPlayback();
         }
 
-        protected override void PlaybackChanged(SimulationPlaybackState state) => RefreshPlayback();
-        private void SpeedChanged(double speed) => RefreshPlayback();
+        protected override void PlaybackChanged(SimulationPlaybackState state) { if (!Comparing) RefreshPlayback(); }
+        private void SpeedChanged(double speed) { if (!Comparing) RefreshPlayback(); }
 
         private void RefreshPlayback()
         {
             if (root == null) return;
-            SimulationPlaybackState state = simulation.PlaybackState;
+            SimulationPlaybackState state = Transport.PlaybackState;
             root.Q<Label>("playback-state").text = state == SimulationPlaybackState.Playing ? "REPRODUCIENDO"
                 : state == SimulationPlaybackState.Paused ? "PAUSA" : state == SimulationPlaybackState.Finished ? "FINALIZADO" : "LISTO";
             root.Q<Button>("play-button").text = state == SimulationPlaybackState.Playing ? "Pausar [Espacio]"
                 : state == SimulationPlaybackState.Finished ? "Repetir [Espacio]" : "Reproducir [Espacio]";
-            for (int i = 0; i < Speeds.Length; i++) root.Q<Button>("speed-" + i).EnableInClassList("selected", Speeds[i] == simulation.Speed);
+            for (int i = 0; i < Speeds.Length; i++) root.Q<Button>("speed-" + i).EnableInClassList("selected", Speeds[i] == Transport.Speed);
+        }
+
+        private void ComparisonChoiceChanged(ChangeEvent<bool> evt) => root.Q("comparison-choice").EnableInClassList("hidden", !evt.newValue);
+        private void ComparisonScenarioChanged(ChangeEvent<string> evt) => selectedComparison = root.Q<DropdownField>("comparison-scenario").index;
+
+        private void ComparisonModeChanged(bool active)
+        {
+            root.Q("comparison-card").EnableInClassList("hidden", !active);
+            root.Q<Label>("papi-title").text = active ? "PAPI A" : "PAPI";
+            root.Q<Button>("camera-0").text = active ? "1 Cabina A" : "1 Cabina";
+            root.Q<Toggle>("comparison-toggle").SetValueWithoutNotify(active);
+            root.Q("comparison-choice").EnableInClassList("hidden", !active);
+            if (active && comparison.Secondary.IsLoaded) ComparisonUpdated(comparison.Primary.CurrentState, comparison.Secondary.CurrentState);
+            else if (simulation.IsLoaded) DisplayState(simulation.CurrentState, simulation.CurrentState.Status);
+        }
+
+        private void ComparisonUpdated(AircraftState first, AircraftState second)
+        {
+            DisplayState(first, first.Status);
+            root.Q<Label>("comparison-name").text = "B · " + comparison.Secondary.CurrentScenario.DisplayName + (second.IsFinished ? " · Finalizado" : "");
+            root.Q<Label>("comparison-status").text = TelemetryFormatter.Vertical(second.Status.Vertical) + " / " + TelemetryFormatter.Lateral(second.Status.Lateral);
+            root.Q<Label>("comparison-telemetry").text = "Altitud " + TelemetryFormatter.Number(second.Trajectory.HeightMetres)
+                + " m · Al umbral " + TelemetryFormatter.Number(second.DistanceMetres, 0) + " m\nΔ vertical "
+                + TelemetryFormatter.Angle(second.Measurements?.VerticalDeviationRadians) + " · Δ lateral " + TelemetryFormatter.Angle(second.Measurements?.LateralDeviationRadians);
+            root.Q<Label>("comparison-papi-reading").text = second.Papi.HasValue
+                ? $"{second.Papi.Value.WhiteLightCount} blancas / {second.Papi.Value.RedLightCount} rojas" : "PAPI no disponible";
+            for (int i = 0; i < 4; i++)
+            {
+                Label light = root.Q<Label>("comparison-papi-" + i);
+                bool available = second.Papi.HasValue;
+                bool white = available && second.Papi.Value.IsWhite(i);
+                light.text = !available ? "—" : white ? "B" : "R";
+                light.EnableInClassList("white-light", available && white);
+                light.EnableInClassList("red-light", available && !white);
+                light.EnableInClassList("unavailable-light", !available);
+            }
         }
 
         private void CameraChanged(CameraView view)

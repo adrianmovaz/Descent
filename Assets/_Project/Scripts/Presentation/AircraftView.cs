@@ -36,7 +36,7 @@ namespace Descent.Presentation
         private void LateUpdate()
         {
             if (parameters == null) return;
-            float alpha = simulation.AutomaticUpdate && simulation.PlaybackState == SimulationPlaybackState.Playing
+            float alpha = simulation.IsFixedStepDriven && simulation.PlaybackState == SimulationPlaybackState.Playing
                 ? (float)((Time.timeAsDouble - Time.fixedTimeAsDouble) / Time.fixedDeltaTime) : 1;
             RenderInterpolated(Mathf.Clamp01(alpha));
         }

@@ -7,7 +7,7 @@ namespace Descent.Orchestration
 {
     /// <summary>Owns playback and publishes snapshots. Presentation subscribes without changing the model.</summary>
     [DisallowMultipleComponent]
-    public sealed class SimulationManager : MonoBehaviour
+    public sealed class SimulationManager : MonoBehaviour, IPlaybackController
     {
         [SerializeField] private ScenarioData initialScenario;
         [SerializeField, Tooltip("Disable when a shared controller advances the simulation explicitly.")]
@@ -27,6 +27,10 @@ namespace Descent.Orchestration
         public SimulationPlaybackState PlaybackState { get; private set; }
         public bool AutomaticUpdate { get => automaticUpdate; set => automaticUpdate = value; }
         public double Speed => IsLoaded ? clock.Speed : 1;
+        public double TimeSeconds => IsLoaded ? clock.TimeSeconds : 0;
+        public double DurationSeconds => IsLoaded ? clock.DurationSeconds : 0;
+        internal bool ExternalFixedUpdate { get; set; }
+        public bool IsFixedStepDriven => automaticUpdate || ExternalFixedUpdate;
         public AircraftState CurrentState
         {
             get
@@ -57,6 +61,11 @@ namespace Descent.Orchestration
         {
             if (scenario == null) throw new ArgumentNullException(nameof(scenario));
             ScenarioParameters parameters = scenario.ToParameters();
+            LoadSnapshot(scenario, parameters);
+        }
+
+        internal void LoadSnapshot(ScenarioData scenario, ScenarioParameters parameters)
+        {
             var nextEvaluator = new ApproachEvaluator(parameters);
             var nextClock = new SimulationClock(parameters.DurationSeconds);
             nextClock.SetSpeed(Speed);
@@ -68,6 +77,15 @@ namespace Descent.Orchestration
             clock = nextClock;
             currentState = initialState;
             SetPlaybackState(SimulationPlaybackState.Idle);
+            PublishState();
+        }
+
+        internal void Synchronize(double timeSeconds, SimulationPlaybackState state)
+        {
+            RequireLoaded();
+            clock.SetTime(timeSeconds);
+            currentState = evaluator.Evaluate(clock.TimeSeconds);
+            SetPlaybackState(clock.IsFinished ? SimulationPlaybackState.Finished : state);
             PublishState();
         }
 

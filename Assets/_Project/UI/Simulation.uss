@@ -55,3 +55,15 @@ ProgressBar { height: 12px; }
 .help-card { width: 520px; max-width: 94%; padding: 24px; background-color: #f7f5f0; border-width: 1px; border-color: #d0cec7; border-radius: 8px; }
 .help-text { white-space: normal; margin-bottom: 16px; }
 .hidden { display: none; }
+.comparison-card { flex-direction: row; align-items: center; min-height: 88px; padding: 12px; background-color: #f7f5f0; border-bottom-width: 1px; border-bottom-color: #d0cec7; }
+.comparison-title { font-size: 16px; -unity-font-style: bold; margin-bottom: 4px; }
+.comparison-telemetry { white-space: normal; margin-top: 4px; margin-bottom: 8px; }
+.comparison-toggle { margin-top: 10px; margin-bottom: 6px; }
+.comparison-explanation { white-space: normal; margin-top: 4px; }
+
+.aircraft-labels { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.aircraft-label { position: absolute; display: none; translate: -50% -100%; font-size: 14px; color: #1f1f1f; background-color: rgba(247, 245, 240, 0.94); padding-left: 6px; padding-right: 6px; padding-top: 3px; padding-bottom: 3px; border-radius: 4px; }
+
+.comparison-summary { width: 280px; padding-left: 8px; }
+.comparison-details { flex-grow: 1; }
+.comparison-papi { width: 190px; }

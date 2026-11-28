@@ -17,9 +17,9 @@ Muestra en tiempo real cómo desviaciones pequeñas, de 1 a 2°, cambian lo que 
  
 Proyecto de la materia Graficación por Computadora en ESCOM-IPN.
 
-## Estado actual: divisiones 1 a 4
+## Estado actual: divisiones 1 a 5
 
-Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos y cinco cámaras en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. La comparación simultánea, edición de parámetros desde la aplicación, panel educativo por escenario y calidad gráfica final están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
+Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras y comparación sincronizada A/B en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. La edición de parámetros desde la aplicación, el panel educativo por escenario y la calidad gráfica final están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
 
 - `Descent.Core.asmdef` usa `noEngineReferences`: C# puro con `System.Numerics`, sin `UnityEngine`.
 - `ScenarioParameters` define entradas inmutables. El valor predeterminado es una senda de 3°, punto de visada a 300 m, distancia inicial de 8000 m y velocidad de 70 m/s. Los cinco escenarios se expresan con desplazamientos verticales de 0°/±1° y laterales de 0°/±2°.
@@ -55,7 +55,7 @@ Decisiones de la división 1:
 
 Los cambios en el asset no alteran una ejecución en curso: se aplican al cargar o reiniciar. Si los parámetros nuevos son inválidos, la operación lanza una excepción y conserva la ejecución anterior.
 
-Mientras está Playing, el controlador avanza en `FixedUpdate` con `Time.fixedDeltaTime`, sin cambiar `Time.timeScale`. `AutomaticUpdate = false` permite que un futuro controlador compartido invoque `Advance(deltaSeconds)`. Deshabilitar el componente o su GameObject pausa la reproducción; volver a habilitarlo no la reanuda automáticamente.
+Mientras está Playing, el controlador avanza en `FixedUpdate` con `Time.fixedDeltaTime`, sin cambiar `Time.timeScale`. `AutomaticUpdate = false` permite controlar los pasos manualmente; en comparación, `ComparisonManager` aplica el tiempo compartido a ambos controladores. Deshabilitar el componente o su GameObject pausa la reproducción; volver a habilitarlo no la reanuda automáticamente.
 
 La presentación podrá leer `CurrentState`, `Parameters`, `CurrentScenario`, `PlaybackState` y `Speed`, y suscribirse a:
 
@@ -74,7 +74,7 @@ Los suscriptores que se conecten después de `Awake` deben leer primero `Current
 - `PAPIController` aplica la lectura de cada luz en orden exterior-interior mediante `MaterialPropertyBlock`; no modifica los materiales compartidos. En el punto de visada apaga las luces y la lectura queda no disponible.
 - En la división 3, `ApproachLabel` mostraba ambos estados y el número de luces blancas/rojas junto a la aeronave y `FollowCamera` proporcionaba una sola vista. La escena actual usa el HUD y `CameraRig` de la división 4; esos dos componentes provisionales se conservan como código, pero ya no se incluyen en la escena.
 
-El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. El acabado gráfico, texturas, bloom y ajuste de visibilidad a 8 km corresponden a la división 7.
+El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. La división 7 cubre renderizado, bloom, visibilidad a 8 km y rendimiento; la nueva división 8 cubre el acabado del escenario, texturas y decoración.
 
 Los assets incluyen `AircraftPlaceholder.prefab` y materiales URP. El generador `Descent.Editor.SimulationSceneBuilder.Build` permite reconstruir explícitamente los assets de esta división en un proyecto temporal; sobrescribe su escena, prefab de aeronave y materiales generados. No se ejecuta automáticamente ni se expone en un menú del Editor.
 
@@ -99,6 +99,16 @@ Los botones controlan reproducción, pausa, reinicio, cuatro velocidades, cámar
 La órbita no responde encima de los controles ni con menús abiertos. `Simulation.uxml`, `Simulation.uss`, `RuntimeTheme.tss` y `SimulationPanel.asset` viven en `Assets/_Project/UI/`. Se adoptó **UI Toolkit**, según el documento técnico, resolviendo el anterior marcador uGUI + TextMeshPro del README. Se usa la fuente predeterminada de UI Toolkit por ahora; las fuentes personalizadas y la escala ajustable desde la aplicación son trabajo posterior.
 
 `SimulationInterfaceBuilder.Build` actualiza explícitamente la escena generada de la división 3 con cámaras e interfaz y pone Simulation primero en Build Settings, preservando las otras escenas. No se ejecuta automáticamente; debe usarse en una copia temporal para no sobrescribir ediciones de escena.
+
+### División 5: comparación sincronizada
+
+El menú permite elegir dos escenarios del catálogo y observarlos superpuestos desde una misma cámara. Cada jet lleva una etiqueta A/B y su nombre, proyectada en UI Toolkit con tamaño legible y fondo claro; la vista inicia en Perfil para contrastar las alturas. Planta permite comparar las desviaciones laterales. Persecución, Perfil, Planta y Libre ajustan el encuadre para incluir ambos aviones; Cabina conserva el punto de vista de A. Si las posiciones coinciden, se muestra una sola geometría con una etiqueta A/B para evitar superficies duplicadas.
+
+`ComparisonManager` controla un único `SimulationClock` y evalúa cada escenario con su propia instantánea inmutable. Reproducir, pausar, cambiar velocidad y reiniciar se aplican a ambos. El tiempo compartido termina al completar la aproximación más larga; la más corta permanece en su punto final y conserva su clasificación. Reiniciar relee ambos assets y conserva la velocidad. Si cualquiera de los escenarios es inválido, la comparación anterior permanece intacta. Deshabilitar el controlador pausa ambos; volver a habilitarlo no reanuda la reproducción.
+
+El HUD principal corresponde a A. La tarjeta B muestra clasificación vertical y lateral, altitud, distancia, desviaciones y sus cuatro luces PAPI con B/R y recuentos. El PAPI físico de la pista corresponde exclusivamente a A, indicado en pantalla; B usa su lectura independiente del HUD. Mostrar/ocultar sendas afecta a ambas trayectorias. Para volver al modo individual, abrir Escenarios, desmarcar la comparación y comenzar el escenario elegido.
+
+`ComparisonSceneBuilder.Build` agrega explícitamente el segundo controlador, jet, trayectorias y etiquetas, y conecta los controles de la escena existente. Debe ejecutarse en una copia temporal, como los otros generadores de escena. No agrega paquetes ni altera la geometría del núcleo. La comparación usa la misma escena y cámaras; no implementa pantallas divididas.
 
 ### Prototipo original en Blender: Descent J-01
 
@@ -128,13 +138,36 @@ Para reconstruirlo desde la raíz del proyecto:
 
 El generador sobrescribe el `.blend`, FBX y procedencia. Para conservar cambios manuales, trabajar en una copia del `.blend` o incorporar los cambios al script. Los renders de revisión se escriben en la carpeta temporal `descent-jet-review`; el estudio, cámaras y luces de Blender no se exportan al FBX.
  
+## Próximas divisiones (planificadas)
+
+Las divisiones 1 a 5 están implementadas. El trabajo restante se realizará por división; la división 6 espera autorización para comenzar.
+
+| División | Alcance | Estado |
+|---|---|---|
+| 6 · Parámetros y aprendizaje | Edición validada de parámetros desde la aplicación, panel educativo por escenario con el atajo I y ajustes de accesibilidad de la interfaz. | Pendiente de autorización |
+| 7 · Renderizado y rendimiento | Ajustar iluminación técnica, bloom y visibilidad de las luces PAPI a 8 km; medir FPS y optimizar la escena en la plataforma de entrega. | Planificada |
+| **8 · Escenario, texturas y decoración (nueva)** | Mejorar terreno, pista, materiales, vegetación, edificios y elementos ambientales para una presentación visual coherente. | Planificada |
+| 9 · Revisión final y entrega | Pruebas de regresión, revisión de accesibilidad, documentación y preparación de la compilación de entrega. | Planificada; cierre desplazado tras la nueva división 8 |
+
+### División 8: escenario, texturas y decoración
+
+El objetivo es convertir el entorno provisional en un escenario presentable para una demostración. Incluye:
+
+- Texturas y materiales URP para asfalto, marcas, suelo y superficies del aeropuerto, con escala y repetición coherentes.
+- Relieve y transiciones de terreno, césped y vegetación con densidad ajustada a la distancia de observación.
+- Decoración del aeropuerto y su entorno: hangares, torre, vallas, señalización y otros elementos que ayuden a reconocer la escala del escenario.
+- Cielo, ambiente, sombras y ajuste de color para un estilo consistente con el Descent J-01 y una lectura clara de los dos aviones.
+- Revisión de la composición desde las cinco cámaras, tanto en modo individual como en comparación.
+
+Se conservarán las dimensiones y referencias geométricas de la simulación. La decoración debe mantener visibles la pista, las trayectorias y el PAPI. Los recursos creados o incorporados deberán registrar su procedencia y, cuando corresponda, su licencia. La división se considerará terminada tras revisar capturas de las cinco cámaras y de los cinco escenarios, comprobar legibilidad del HUD y del PAPI, y repetir la medición de rendimiento de la división 7 con el entorno final.
+
 ## Características previstas
  
 - **5 escenarios** — correcta, alta, baja, desviación izquierda y derecha
 - **Clasificación en dos ejes** — vertical (en senda / alta / baja) y lateral (centrada / izquierda / derecha), evaluados por separado
 - **Luces PAPI** — 4 luces que cambian entre blanco y rojo según la posición de la aeronave
 - **5 cámaras** — cabina, persecución, perfil lateral, planta y libre
-- **Modo comparación** — dos trayectorias sincronizadas lado a lado
+- **Modo comparación** — dos aeronaves y trayectorias sincronizadas en una misma vista
 - **Controles de reproducción** — velocidad de 0.5× a 4×, pausa y reinicio
 - **Accesibilidad** — cada estado se muestra con icono y texto, no solo con color
 ## Stack
@@ -167,7 +200,7 @@ git clone [URL del repositorio]
  
 1. Abre la carpeta del proyecto en Unity Hub
 2. Abre `Assets/_Project/Scenes/Simulation.unity`.
-3. Presiona ▶ en Unity. Elige un escenario y pulsa **Comenzar aproximación** en la vista Game.
+3. Presiona ▶ en Unity. Elige un escenario y pulsa **Comenzar aproximación** en la vista Game. Para comparar, marca **Comparar dos aproximaciones (A y B)**: la lista superior elige A y el desplegable **Escenario B** elige B.
 4. Usa los botones visibles o los atajos de abajo. Restart vuelve a Idle; Espacio reanuda.
 5. Simulation es la primera escena habilitada para compilación. `SampleScene` se conserva; las escenas Boot y MainMenu siguen pendientes y no son necesarias para el menú actual.
 ## Controles implementados
@@ -197,13 +230,13 @@ así que el modelo matemático se prueba sin abrir una escena.
  
 ```
 Assets/_Project/
-├── Scenes/                 Boot, MainMenu, Simulation
+├── Scenes/                 Simulation (Boot y MainMenu previstos)
 ├── Scripts/
 │   ├── Core/               Trayectorias, desviaciones y clasificación (C# puro)
 │   ├── Data/               ScenarioData
 │   ├── Orchestration/      SimulationManager, ComparisonManager
 │   ├── Presentation/       Aeronave, trazas, PAPI y cámaras
-│   └── UI/                 HUD, menús y panel educativo
+│   └── UI/                 HUD y menús (panel educativo previsto)
 ├── ScriptableObjects/
 │   └── Scenarios/          Escenarios (se agregan sin cambiar código)
 └── Tests/EditMode/
@@ -220,6 +253,8 @@ Las pruebas de la división 2 verifican además la importación de los assets y 
 Las pruebas de presentación cargan `Simulation.unity` en Play Mode y comprueban posiciones, interpolación, reinicio, suscripciones, geometría de líneas, patrones PAPI, texto y visibilidad. Una prueba gráfica captura los cinco escenarios y las lecturas PAPI correcta/alta/baja para revisión visual en la carpeta temporal `descent-phase3-review`; al ejecutar con `-nographics`, esa prueba se omite explícitamente. Para incluirla, quitar `-nographics` del comando siguiente.
 
 Las pruebas de interfaz verifican los botones a través de eventos de UI Toolkit, la selección, telemetría, reproducción, paneles, entrada de teclado y las cinco transiciones de cámara. Las capturas de interfaz necesitan un Game View activo y un fin de frame real; se omiten en batch y guardan imágenes en la carpeta temporal `descent-phase4-review`. Para incluir todas las capturas, ejecutar desde el Test Runner del Editor o quitar tanto `-batchmode` como `-nographics` del comando siguiente. El test prepara el Game View en el proyecto de pruebas.
+
+Las pruebas de comparación verifican el reloj compartido, las cuatro velocidades, geometría independiente, pausas, reinicios, duraciones diferentes, validación atómica, restauración del modo individual y los controles del HUD. Las capturas de las cuatro parejas correcta/alta/baja/izquierda/derecha y las cinco cámaras se guardan en la carpeta temporal `descent-phase5-review`.
 
 Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta del ejecutable según la instalación):
 
@@ -243,6 +278,8 @@ Validación de la división 4 (27 de noviembre de 2026): **143 pruebas aprobadas
 
 Validación de la integración del J-01 (27 de noviembre de 2026): **150 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (143 anteriores + 7 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Los casos nuevos verifican escala, ejes, materiales URP y presupuesto de malla; que ninguna pieza intersecta la pista al terminar los cinco escenarios; y que la cabina sigue su anclaje y restaura el exterior al volver a persecución en todos ellos. Se revisaron las cinco vistas con el jet integrado y las lecturas PAPI. Las pruebas gráficas compilan los shaders de forma síncrona durante su ejecución, restauran la configuración anterior y rechazan capturas con placeholders cian o magenta. Se mantuvo `--burst-disable-compilation`; la medición de FPS sigue pendiente.
  
+Validación de la división 5 (27 de noviembre de 2026): **165 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (150 anteriores + 15 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Se verificaron sincronización a las cuatro velocidades, alturas calculadas de forma independiente, PAPI por aeronave, duraciones distintas, pausa/reinicio, validación de ambas entradas, modo individual, interpolación automática y controles del HUD. Se revisaron las cuatro parejas de contraste, el menú y las cinco cámaras. Las capturas verifican que los dos aviones quedan dentro de la vista y entre las barras del HUD en las vistas exteriores; las etiquetas usan UI Toolkit para mantener texto legible. Se mantuvo `--burst-disable-compilation`; siguen pendientes las mediciones de rendimiento y el acabado gráfico final.
+
 ## Documentación
  
 El documento técnico en español (requerimientos, arquitectura 4+1, modelo matemático y diseño de interfaz) está en [`docs/DocumentoTecnicoDescentV14.docx`](docs/DocumentoTecnicoDescentV14.docx). Se usa como especificación; este README identifica lo que ya está implementado.

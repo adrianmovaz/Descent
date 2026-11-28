@@ -21,6 +21,26 @@
                 <ui:Label name="vertical-deviation" text="Vertical —" />
                 <ui:Label name="lateral-deviation" text="Lateral —" />
             </ui:VisualElement>
+            <ui:VisualElement name="comparison-card" class="comparison-card hidden">
+                <ui:VisualElement class="comparison-summary">
+                    <ui:Label name="comparison-name" class="comparison-title" text="B · Alta" />
+                    <ui:Label name="comparison-status" text="Alta / Centrada" />
+                </ui:VisualElement>
+                <ui:VisualElement class="comparison-details">
+                    <ui:Label name="comparison-telemetry" class="muted comparison-telemetry" />
+                    <ui:Label text="Tiempo compartido · El PAPI 3D corresponde a A" class="muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="comparison-papi">
+                    <ui:VisualElement class="lights">
+                        <ui:Label text="PAPI B" class="papi-title" />
+                        <ui:Label name="comparison-papi-0" class="papi-light" />
+                        <ui:Label name="comparison-papi-1" class="papi-light" />
+                        <ui:Label name="comparison-papi-2" class="papi-light" />
+                        <ui:Label name="comparison-papi-3" class="papi-light" />
+                    </ui:VisualElement>
+                    <ui:Label name="comparison-papi-reading" class="muted" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="viewport" class="viewport" />
             <ui:VisualElement class="bottom">
                 <ui:VisualElement class="camera-row">
@@ -35,7 +55,7 @@
                 <ui:VisualElement class="control-row">
                     <ui:VisualElement class="papi">
                         <ui:VisualElement class="lights">
-                            <ui:Label text="PAPI" class="papi-title" />
+                            <ui:Label name="papi-title" text="PAPI" class="papi-title" />
                             <ui:Label name="papi-0" class="papi-light" text="B" />
                             <ui:Label name="papi-1" class="papi-light" text="B" />
                             <ui:Label name="papi-2" class="papi-light" text="R" />
@@ -62,12 +82,21 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="aircraft-labels" class="aircraft-labels">
+            <ui:Label name="aircraft-label-a" class="aircraft-label" />
+            <ui:Label name="aircraft-label-b" class="aircraft-label" />
+        </ui:VisualElement>
         <ui:VisualElement name="scenario-menu" class="overlay">
             <ui:VisualElement class="menu-card">
                 <ui:Label text="DESCENT" class="menu-brand" />
                 <ui:Label text="Observa la aproximación. Comprende la diferencia." class="subtitle" />
                 <ui:Label text="Elige un escenario" class="section-title" />
                 <ui:ScrollView name="scenario-list" class="scenario-list" />
+                <ui:Toggle name="comparison-toggle" text="Comparar dos aproximaciones (A y B)" class="comparison-toggle" />
+                <ui:VisualElement name="comparison-choice" class="hidden">
+                    <ui:DropdownField name="comparison-scenario" label="Escenario B" />
+                    <ui:Label text="La lista superior elige A. Ambas comparten reproducción y punto de vista." class="muted comparison-explanation" />
+                </ui:VisualElement>
                 <ui:Label name="menu-error" class="error" />
                 <ui:VisualElement class="menu-actions">
                     <ui:Button name="resume-button" text="Volver [Esc]" />

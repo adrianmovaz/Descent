@@ -31,5 +31,12 @@ namespace Descent.Core
         }
 
         public void Reset() => TimeSeconds = 0;
+
+        /// <summary>Applies an authoritative shared time, clamped to this scenario's duration.</summary>
+        public void SetTime(double timeSeconds)
+        {
+            Guard.NonNegative(timeSeconds, nameof(timeSeconds));
+            TimeSeconds = Math.Min(DurationSeconds, timeSeconds);
+        }
     }
 }
