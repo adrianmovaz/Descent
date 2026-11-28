@@ -38,6 +38,7 @@ namespace Descent.UI
             root.Q("viewport").pickingMode = PickingMode.Ignore;
             PopulateScenarios();
             SetupLearningPanels();
+            SetupEnvironment();
             root.Q<Toggle>("comparison-toggle").SetEnabled(comparison != null);
             root.Q<Toggle>("comparison-toggle").RegisterValueChangedCallback(ComparisonChoiceChanged);
             root.Q<DropdownField>("comparison-scenario").RegisterValueChangedCallback(ComparisonScenarioChanged);
@@ -77,6 +78,7 @@ namespace Descent.UI
         protected override void OnDisable()
         {
             CleanupLearningPanels();
+            CleanupEnvironment();
             base.OnDisable();
             simulation.OnSpeedChanged -= SpeedChanged;
             cameras.OnCameraChanged -= CameraChanged;
@@ -207,6 +209,7 @@ namespace Descent.UI
 
         public void ToggleMenu()
         {
+            if (EnvironmentOpen) { ToggleEnvironment(); return; }
             if (ParametersOpen) { CloseParameters(); return; }
             if (InfoOpen) { ToggleInfo(); return; }
             if (HelpOpen) { ToggleHelp(); return; }
@@ -241,7 +244,8 @@ namespace Descent.UI
 
         private void RefreshVisibility()
         {
-            root.Q("scenario-menu").EnableInClassList("hidden", !MenuOpen);
+            root.Q("environment-overlay").EnableInClassList("hidden", !EnvironmentOpen);
+            root.Q("scenario-menu").EnableInClassList("hidden", !MenuOpen || EnvironmentOpen);
             root.Q("help-overlay").EnableInClassList("hidden", !HelpOpen);
             root.Q<Button>("resume-button").SetEnabled(simulation.IsLoaded);
             RefreshLearningVisibility();
@@ -366,7 +370,7 @@ namespace Descent.UI
         }
 
         private static bool IsShortcut(KeyCode code) => code == KeyCode.Space || code == KeyCode.R || code == KeyCode.T
-            || code == KeyCode.H || code == KeyCode.I || code == KeyCode.P || code == KeyCode.F2 || code == KeyCode.Escape || code == KeyCode.Minus || code == KeyCode.Equals
+            || code == KeyCode.L || code == KeyCode.H || code == KeyCode.I || code == KeyCode.P || code == KeyCode.F2 || code == KeyCode.Escape || code == KeyCode.Minus || code == KeyCode.Equals
             || code == KeyCode.Plus || code == KeyCode.KeypadPlus || code == KeyCode.KeypadMinus
             || (code >= KeyCode.Alpha1 && code <= KeyCode.Alpha5);
 

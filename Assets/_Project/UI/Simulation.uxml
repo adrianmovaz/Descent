@@ -18,6 +18,7 @@
             <ui:VisualElement class="tools-row">
                 <ui:Button name="info-button" text="Aprender [I]" />
                 <ui:Button name="parameters-button" text="Parámetros [P]" />
+                <ui:Button name="environment-button" text="Ambiente [L]" />
                 <ui:VisualElement class="grow" />
                 <ui:VisualElement name="ui-scale" class="ui-scale-buttons">
                         <ui:Label text="Interfaz [F2]" class="scale-label" />
@@ -123,6 +124,7 @@
                 <ui:VisualElement class="menu-tools">
                     <ui:Button name="menu-parameters-button" text="Parámetros [P]" />
                     <ui:Button name="menu-info-button" text="Aprender [I]" />
+                    <ui:Button name="menu-environment-button" text="Ambiente [L]" />
                     <ui:VisualElement name="menu-ui-scale" class="ui-scale-buttons">
                         <ui:Label text="Interfaz [F2]" class="scale-label" />
                         <ui:Button name="menu-scale-100" text="100%" />
@@ -139,10 +141,28 @@
                 <ui:Label text="Simulación educativa. No sustituye entrenamiento de vuelo." class="disclaimer" />
             </ui:ScrollView>
         </ui:VisualElement>
+        <ui:VisualElement name="environment-overlay" class="overlay environment-overlay hidden">
+            <ui:ScrollView class="environment-card" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="Luz y ambiente" class="section-title" />
+                <ui:Label name="environment-time" text="Hora local · 12:00" class="section-title" />
+                <ui:Slider name="environment-hour" label="Hora del día" low-value="0" high-value="24" value="12" />
+                <ui:VisualElement class="menu-tools">
+                    <ui:Button name="morning-button" text="Mañana" />
+                    <ui:Button name="noon-button" text="Mediodía" />
+                    <ui:Button name="sunset-button" text="Atardecer" />
+                    <ui:Button name="night-button" text="Noche" />
+                </ui:VisualElement>
+                <ui:Toggle name="environment-cycle" text="Ciclo automático de 24 horas" />
+                <ui:DropdownField name="environment-speed" label="Duración del día" />
+                <ui:Label text="El ciclo visual sigue incluso en pausa. Desactívalo para fijar la hora. Los reflejos se actualizan gradualmente al cambiar la luz." class="learning-text" />
+                <ui:Label text="Las pistas adicionales y los aviones estacionados son decorativos. La aproximación y el PAPI corresponden a la pista original." class="learning-text muted" />
+                <ui:Button name="close-environment-button" text="Volver [L / Esc]" class="primary" />
+            </ui:ScrollView>
+        </ui:VisualElement>
         <ui:VisualElement name="help-overlay" class="overlay hidden">
             <ui:VisualElement class="help-card">
                 <ui:Label text="Controles" class="section-title" />
-                <ui:Label text="Espacio    Reproducir / pausar&#10;R               Reiniciar&#10;− / +          Cambiar velocidad&#10;1 — 5        Cambiar cámara&#10;T               Mostrar / ocultar senda y trayectoria&#10;I                Explicación del escenario&#10;P               Parámetros del escenario&#10;F2             Escala de interfaz: 100 / 125 / 150 %&#10;H               Abrir / cerrar esta ayuda&#10;Esc           Volver a escenarios / cerrar panel" class="help-text" />
+                <ui:Label text="Espacio    Reproducir / pausar&#10;R               Reiniciar&#10;− / +          Cambiar velocidad&#10;1 — 5        Cambiar cámara&#10;T               Mostrar / ocultar senda y trayectoria&#10;I                Explicación del escenario&#10;P               Parámetros del escenario&#10;L                Luz y ambiente&#10;F2             Escala de interfaz: 100 / 125 / 150 %&#10;H               Abrir / cerrar esta ayuda&#10;Esc           Volver a escenarios / cerrar panel" class="help-text" />
                 <ui:Label text="Cámara libre: arrastra con el botón derecho del ratón para orbitar y usa la rueda para acercar o alejar." class="help-text" />
                 <ui:Label text="El PAPI informa la senda vertical. La desviación lateral se clasifica por separado. B = blanca, R = roja." class="help-text" />
                 <ui:Button name="close-help-button" text="Cerrar ayuda [H / Esc]" class="primary" />

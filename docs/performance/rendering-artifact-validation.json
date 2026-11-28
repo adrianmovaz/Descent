@@ -1,0 +1,54 @@
+{
+  "baseline_black_fraction": 1.0,
+  "baseline_path_max_span_pixels": 146,
+  "fixed_black_fraction": 0,
+  "fixed_path_max_span_pixels": 18,
+  "targeted_tests": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "matrix": {
+    "scenarios": [
+      "Correcta",
+      "Baja",
+      "Derecha"
+    ],
+    "times_seconds": [
+      0,
+      100,
+      114
+    ],
+    "hours": [
+      12,
+      21
+    ],
+    "cameras": 5,
+    "captures": 90
+  },
+  "resolution": [
+    1280,
+    739
+  ],
+  "full_editmode_tests": {
+    "total": 213,
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native": {
+    "cases": 57,
+    "captures": 57,
+    "near_airport_cases": 20,
+    "near_time_min": 110.27999396622181,
+    "near_time_max": 110.35999393463135,
+    "unexpected_overlays": 0,
+    "night_profile_black_fraction": 0.0,
+    "minimum_case_mean_fps": 1026.4118311900415,
+    "median_case_mean_fps": 1121.592098637845,
+    "maximum_p95_ms": 1.8160839999978862,
+    "first_frame_seconds": 4.242327542000567,
+    "missing_shader_captures": 0
+  }
+}

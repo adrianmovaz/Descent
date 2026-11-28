@@ -1,0 +1,6 @@
+{
+  "creator": "Descent project, procedurally authored with Codex assistance",
+  "source": "Assets/_Project/Editor/ScenerySceneBuilder.cs",
+  "externalAssets": [],
+  "description": "Original deterministic terrain, surface textures, expanded airport and closed decorative runways. SceneryExpansion.cs adds parked original DescentJet models, low-complexity groves and lighting. AircraftFinishBuilder.cs authors finish maps. Unity built-in primitives and procedural sky; no downloaded assets."
+}

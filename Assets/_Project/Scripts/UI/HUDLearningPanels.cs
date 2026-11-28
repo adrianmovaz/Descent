@@ -18,7 +18,7 @@ namespace Descent.UI
         private bool editorFromMenu;
         public bool InfoOpen { get; private set; }
         public bool ParametersOpen { get; private set; }
-        public bool BlocksPlayback => MenuOpen || HelpOpen || InfoOpen || ParametersOpen;
+        public bool BlocksPlayback => MenuOpen || HelpOpen || InfoOpen || ParametersOpen || EnvironmentOpen;
         public bool TextEntryFocused => IsTextEntryTarget(root?.panel?.focusController.focusedElement as VisualElement);
         public int InterfaceScalePercent { get; private set; } = 100;
 
@@ -267,13 +267,13 @@ namespace Descent.UI
             root.Q("parameters-overlay").EnableInClassList("hidden", !ParametersOpen);
             root.Q("info-overlay").EnableInClassList("hidden", !InfoOpen);
             root.Q("hud").SetEnabled(!BlocksPlayback);
-            root.Q("scenario-menu").SetEnabled(!HelpOpen && !InfoOpen && !ParametersOpen);
+            root.Q("scenario-menu").SetEnabled(!HelpOpen && !InfoOpen && !ParametersOpen && !EnvironmentOpen);
             root.Q("help-overlay").SetEnabled(!InfoOpen && !ParametersOpen);
         }
 
         private static bool IsTextEntryTarget(VisualElement element)
         {
-            for (; element != null; element = element.parent) if (element is TextField) return true;
+            for (; element != null; element = element.parent) if (element is TextField || element.name == "environment-overlay") return true;
             return false;
         }
     }

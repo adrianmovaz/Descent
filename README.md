@@ -17,9 +17,9 @@ Muestra en tiempo real cómo desviaciones pequeñas, de 1 a 2°, cambian lo que 
  
 Proyecto de la materia Graficación por Computadora en ESCOM-IPN.
 
-## Estado actual: divisiones 1 a 7
+## Estado actual: divisiones 1 a 8
 
-Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras, comparación sincronizada A/B, edición de parámetros, panel educativo y escala de interfaz en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. Se integró un perfil de renderizado y una medición de rendimiento local; el escenario decorado y la revisión de entrega están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
+Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras, comparación sincronizada A/B, edición de parámetros, panel educativo y escala de interfaz en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. Se integraron un perfil de renderizado, mediciones de rendimiento locales y un escenario regional con terreno, texturas y decoración; la revisión final de entrega está pendiente. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
 
 - `Descent.Core.asmdef` usa `noEngineReferences`: C# puro con `System.Numerics`, sin `UnityEngine`.
 - `ScenarioParameters` define entradas inmutables. El valor predeterminado es una senda de 3°, punto de visada a 300 m, distancia inicial de 8000 m y velocidad de 70 m/s. Los cinco escenarios se expresan con desplazamientos verticales de 0°/±1° y laterales de 0°/±2°.
@@ -74,7 +74,7 @@ Los suscriptores que se conecten después de `Awake` deben leer primero `Current
 - `PAPIController` aplica la lectura de cada luz en orden exterior-interior mediante `MaterialPropertyBlock`; no modifica los materiales compartidos. En el punto de visada apaga las luces y la lectura queda no disponible.
 - En la división 3, `ApproachLabel` mostraba ambos estados y el número de luces blancas/rojas junto a la aeronave y `FollowCamera` proporcionaba una sola vista. La escena actual usa el HUD y `CameraRig` de la división 4; esos dos componentes provisionales se conservan como código, pero ya no se incluyen en la escena.
 
-El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. La división 7 integra renderizado, bloom, una ampliación didáctica del PAPI a distancia y mediciones de rendimiento; la división 8 cubrirá el acabado del escenario, texturas y decoración.
+La pista genérica conserva sus dimensiones de 2000 × 24 m y sus marcas de umbral, eje y punto de visada. El terreno de 12000 × 14000 m tiene relieve fuera del corredor de aproximación y permanece plano junto a la pista. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. La división 7 integra renderizado, bloom, una ampliación didáctica del PAPI a distancia y mediciones de rendimiento; la división 8 incorpora el escenario, texturas y decoración.
 
 Los assets incluyen `AircraftPlaceholder.prefab` y materiales URP. El generador `Descent.Editor.SimulationSceneBuilder.Build` permite reconstruir explícitamente los assets de esta división en un proyecto temporal; sobrescribe su escena, prefab de aeronave y materiales generados. No se ejecuta automáticamente ni se expone en un menú del Editor.
 
@@ -135,7 +135,7 @@ La navegación usa Tab y Enter, con foco visible. Los paneles deshabilitan los c
 
 ### División 7: renderizado, PAPI lejano y rendimiento
 
-`Assets/_Project/Rendering/` contiene un perfil propio de URP para la calidad PC: renderizado Forward con HDR, MSAA 4×, SRP Batcher, dos cascadas de sombras hasta 500 m y sin copias de textura opaca/profundidad ni SSAO. Un volumen global aplica bloom moderado (intensidad 0.3, umbral 1.1) y tonemapping Neutral. La iluminación usa ambiente Trilight y una luz direccional; la niebla exponencial tiene densidad 0.000035. El terreno, pista y marcas se preparan para static batching y reciben sombras sin proyectar sombras innecesarias. No se sustituyeron modelos, texturas ni decoración: ese trabajo corresponde a la división 8.
+`Assets/_Project/Rendering/` contiene un perfil propio de URP para la calidad PC: renderizado Forward con HDR, MSAA 4×, SRP Batcher, dos cascadas de sombras hasta 500 m y sin copias de textura opaca/profundidad ni SSAO. Un volumen global aplica bloom moderado (intensidad 0.3, umbral 1.1) y tonemapping Neutral. La iluminación usa ambiente Trilight y una luz direccional; la niebla exponencial tiene densidad 0.000035. El terreno, pista y marcas se preparan para static batching y reciben sombras sin proyectar sombras innecesarias. Esta división no sustituyó modelos, texturas ni decoración; la división 8 añade ese trabajo sobre el perfil de renderizado.
 
 A 8 km, las cuatro unidades PAPI a escala real se proyectan en menos de un píxel de anchura total en la configuración probada. Para distinguir las cuatro lecturas en cabina, `PapiVisibilityAid` presenta un recuadro anclado a su posición proyectada, rotulado **PAPI · vista ampliada / Escala didáctica**. Conserva las dimensiones físicas de las cajas y lentes. La ampliación aparece cuando el grupo visible ocupa menos de 24 píxeles y se oculta al salir de cabina o al finalizar; en comparación corresponde a A. Usa el mismo estado matemático que el PAPI físico y el HUD, con B/R además del color. El bloom mejora el brillo de las luces físicas a distancias donde se pueden resolver sus píxeles; la ampliación permite leer el patrón lejano.
 
@@ -202,28 +202,85 @@ Para reconstruirlo desde la raíz del proyecto:
 
 El generador sobrescribe el `.blend`, FBX y procedencia. Para conservar cambios manuales, trabajar en una copia del `.blend` o incorporar los cambios al script. Los renders de revisión se escriben en la carpeta temporal `descent-jet-review`; el estudio, cámaras y luces de Blender no se exportan al FBX.
  
-## Próximas divisiones (planificadas)
+## Hoja de ruta
 
-Las divisiones 1 a 7 están implementadas. El trabajo restante se realizará por división.
+Las divisiones 1 a 8 están implementadas. La revisión final corresponde a la división 9.
 
 | División | Alcance | Estado |
 |---|---|---|
-| **8 · Escenario, texturas y decoración (nueva)** | Mejorar terreno, pista, materiales, vegetación, edificios y elementos ambientales para una presentación visual coherente. | Planificada |
-| 9 · Revisión final y entrega | Pruebas de regresión, revisión de accesibilidad, documentación y preparación de la compilación de entrega. | Planificada; cierre desplazado tras la nueva división 8 |
+| 8 · Escenario, texturas y decoración | Terreno, pista, materiales, vegetación, edificios y elementos ambientales. | Implementada; validación descrita abajo |
+| 9 · Revisión final y entrega | Pruebas de regresión, revisión de accesibilidad, documentación y preparación de la compilación de entrega. | Planificada |
 
 ### División 8: escenario, texturas y decoración
 
-El objetivo es convertir el entorno provisional en un escenario presentable para una demostración. Incluye:
+![Vista general del aeropuerto ampliado](docs/screenshots/airport-expanded-day.png)
 
-- Texturas y materiales URP para asfalto, marcas, suelo y superficies del aeropuerto, con escala y repetición coherentes.
-- Relieve y transiciones de terreno, césped y vegetación con densidad ajustada a la distancia de observación.
-- Decoración del aeropuerto y su entorno: hangares, torre, vallas, señalización y otros elementos que ayuden a reconocer la escala del escenario.
-- Cielo, ambiente, sombras y ajuste de color para un estilo consistente con el Descent J-01 y una lectura clara de los dos aviones.
-- Revisión de la composición desde las cinco cámaras, tanto en modo individual como en comparación.
+`ScenerySceneBuilder.Build` actualiza explícitamente una copia temporal de `Simulation.unity`. Reemplaza la malla del terreno provisional, asigna materiales y texturas originales y crea la rama **Escenario regional**. Conserva las posiciones y dimensiones de pista, marcas, punto de visada y PAPI, así como todos los controladores y referencias de simulación.
 
-Se conservarán las dimensiones y referencias geométricas de la simulación. La decoración debe mantener visibles la pista, las trayectorias y el PAPI. Los recursos creados o incorporados deberán registrar su procedencia y, cuando corresponda, su licencia. La división se considerará terminada tras revisar capturas de las cinco cámaras y de los cinco escenarios, comprobar legibilidad del HUD y del PAPI, y repetir la medición de rendimiento de la división 7 con el entorno final.
+- Terreno de 12000 × 14000 m con 7857 vértices en la superficie y 353 en el cierre inferior: corredor plano de ±600 m y relieve gradual fuera de él. El terreno mantiene su cota de −0.1 m junto a la pista.
+- Texturas repetibles de césped, asfalto y concreto, con mipmaps y filtrado anisotrópico. Las superficies añadidas usan coordenadas en metros; la pista conserva su geometría y recibe una textura propia.
+- Márgenes de pista, calle de rodaje lateral con tres conexiones, líneas de guía y espera, plataforma y cinco puestos de estacionamiento. La señalización es ilustrativa de un aeropuerto genérico; no representa una instalación certificada.
+- Tres hangares, torre de control, edificio de operaciones, vial de servicio, vallas, señales A, manga de viento estática y marcadores bajos de borde. Los edificios altos quedan al este de la pista y las cajas PAPI conservan su emplazamiento original al oeste.
+- 640 árboles: los 280 iniciales y 360 copas de baja complejidad en grupos próximos al aeropuerto y su ampliación. Las mallas de decoración se agrupan por material y tramos de 1000 m para reducir renderers conservando descarte por cámara; no hay generación por frame ni colliders nuevos.
+- Cielo procedural y paleta de verde, marfil, azul oscuro y ocre, manteniendo la iluminación, bloom, niebla y distancia de sombras verificados en la división 7.
 
-## Características previstas
+Los recursos de `Assets/_Project/Scenery/` se generan de forma determinista desde código, con primitivas y shaders incluidos en Unity, sin descargas de terceros. Su procedencia está registrada en `provenance.json`. El generador conserva GUIDs al regenerar assets existentes; reemplaza la decoración generada y debe ejecutarse en una copia para preservar cambios manuales de escena. No reconstruye los generadores antiguos.
+
+Las pruebas de la división 8 comprueban el corredor plano, relieve, dimensiones de pista, separación de decoración y PAPI, texturas y renderizado. Las capturas de los cinco escenarios × cinco cámaras, cuatro parejas A/B × cinco cámaras, las tres escalas de interfaz y una vista general del aeropuerto se guardan en la carpeta temporal `descent-phase8-review`.
+
+Para repetir el benchmark con este entorno, ejecutar `Descent.Editor.PerformanceBuild.BuildScenery` en una copia temporal y pasar la aplicación `descent-phase8-scenery/Descent.app` a `Tools/run_rendering_benchmark.py`, eligiendo una ruta nueva para el informe. Se conservan los mismos 37 casos y condiciones de la división 7. La revisión de entrega y una compilación distribuible corresponden a la división 9.
+
+#### Ampliación visual: acabados y hora del día
+
+![Acabado del J-01 por la mañana, al mediodía, al atardecer y de noche](docs/screenshots/aircraft-lighting-cycle.jpg)
+
+[Vista nocturna del aeropuerto](docs/screenshots/airport-expanded-night.png) · [Panel de ambiente](docs/screenshots/environment-controls.png)
+
+**Ambiente [L]**, disponible en el menú y en vuelo, abre un panel lateral con deslizador de 0 a 24 h y botones **Mañana (08:00)**, **Mediodía (12:00)**, **Atardecer (17:30)** y **Noche (21:00)**. El ciclo automático es opcional: un día visual dura 1, 5 o 15 minutos reales. Arranca desactivado a las 12:00; los ajustes pertenecen a la sesión. Abrir el panel pausa el vuelo y cerrarlo con su botón, L o Esc conserva la pausa. El ciclo visual usa tiempo real y puede continuar mientras el vuelo está pausado; F2 sigue disponible y el resto de atajos de vuelo se bloquea dentro del panel.
+
+`TimeOfDayController` rota la luz solar y ajusta su color/intensidad, cielo, ambiente, niebla y reflejos. La noche utiliza una luz de relleno azul, luces de plataforma y emisión en ventanas y bordes de la pista original. Es una dirección de arte para comparar superficies, sin ubicación geográfica ni cálculo astronómico. El brillo ambiental mínimo mantiene visibles las aeronaves y la información educativa.
+
+Dos sondas de reflexión en tiempo real cubren el entorno de aproximación (64 px) y el aeropuerto (128 px, con proyección de caja). Renderizan caras repartidas entre frames, con una actualización como máximo cada dos segundos y solo al cambiar al menos 15 minutos visuales. La sonda general capta el cielo y la local incluye edificios y aviones. El cielo se clona en memoria; cambiar la hora no modifica los assets originales. El controlador habilita las sondas en tiempo real durante la sesión y restaura el ajuste anterior al salir; el perfil guardado del proyecto se conserva. Unity documenta ese interruptor en [QualitySettings.realtimeReflectionProbes](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/qualitysettings/realtimereflectionprobes).
+
+`AircraftFinishBuilder.Build` conserva los materiales, geometría y UV del J-01 y añade texturas originales de paneles, remaches, normales, metal/suavidad y goma en `Models/DescentJet/Finishes/`. La pintura tiene metalicidad baja y rugosidad variable, el herraje refleja más, el cristal es más liso y los neumáticos son mates. Las cubiertas metálicas, fachadas de cristal, concreto, vegetación y asfalto también tienen respuestas distintas a la luz. La procedencia queda registrada junto a los mapas. `JetPrototypeBuilder` reconstruye el prototipo base; ejecutar después el generador de acabados para restaurar esta mejora.
+
+El aeropuerto añade una terminal acristalada, cuatro hangares, plataforma y rodaje adicionales, siete jets estacionados, doce vehículos de servicio y contenedores. La ampliación del terreno mantiene una explanada al este. Dos pistas decorativas —paralela de 1500 × 30 m y oblicua de 850 × 30 m— llevan marcas de eje/umbral y cruces amarillas de cierre. No tienen controladores, PAPI, colisiones ni escenarios propios. La pista original de 2000 × 24 m conserva toda su función educativa y sus referencias.
+
+Para reconstruir el conjunto, ejecutar `ScenerySceneBuilder.Build` en una copia temporal; incluye acabados y conexión del controlador de luz. Para medir el conjunto, usar `PerformanceBuild.BuildEnvironment` y:
+
+```bash
+python3 Tools/run_rendering_benchmark.py \
+  /ruta/temporal/descent-phase8-environment/Descent.app \
+  /tmp/descent-ambiente-nueva-medicion.json --lighting
+```
+
+Además de los 37 casos habituales al mediodía, `--lighting` añade 15 casos de comparación en mañana/atardecer/noche y cinco del ciclo rápido de un minuto. Estos 20 casos comienzan a 95 s de simulación, cerca del aeropuerto, para medir la decoración, iluminación nocturna y actualizaciones de reflejos. Las capturas de acabados, cuatro horas del día, cámaras y panel a tres escalas se guardan en la carpeta temporal `descent-environment-review`.
+
+#### Validación de la ampliación visual (28 de noviembre de 2026)
+
+**209 pruebas aprobadas, 0 fallidas y 0 omitidas** (202 anteriores + 7 nuevas), con Unity 6000.6.4f1 y Game View visible en una copia temporal aislada. Se verificaron presets, dirección/color del sol, relleno nocturno, invariancia de tiempo/posición/PAPI, vuelta de medianoche, validación de entradas, selección por UI, L/Esc, bloqueo de reproducción dentro del panel, mapas de materiales y ausencia de controladores/colliders en la decoración. La lectura de píxeles del cubemap comprueba que los reflejos renderizados cambian entre mediodía y noche. Las comprobaciones geométricas mantienen la vegetación fuera de la plataforma y los jets estacionados dentro de superficies pavimentadas. Se revisaron 41 capturas nuevas de cuatro horas, cinco cámaras, comparación, acabados, vista general y panel a 100/125/150%, además de las capturas de regresión.
+
+El player ARM64 Release completó los **57 casos** a 1280 × 720, Metal, simulación 4× y VSync desactivado en Apple M4 de 16 GB. Este informe histórico es anterior al ajuste del preavance del benchmark: sus 20 casos adicionales se muestrearon con las aeronaves ya en el punto final. La comprobación del acercamiento en movimiento y las capturas del player se describen en la corrección de artefactos, más abajo. El informe confirma sondas en tiempo real habilitadas y **dos sondas renderizadas**. El menor FPS medio fue **881.6**, la mediana **1060.3**, el mayor p95 **3.86 ms** y el mayor tiempo GPU medio **1.49 ms**. El primer frame apareció a los **3.63 s**. Todos los casos superan 60 FPS y la comprobación de muestras contra frames renderizados pasó. Son mediciones locales de ventanas de tres segundos y cachés de esta sesión; los contadores de draw calls y GC no estuvieron disponibles. Datos completos: [informe de ambiente y acabados](docs/performance/environment-final.json).
+
+#### Corrección de polígonos y áreas negras
+
+![Comparación de las vistas antes y después de la corrección](docs/screenshots/rendering-artifacts-comparison.jpg)
+
+El terreno era una superficie abierta. En Perfil, la mitad inferior del encuadre ortográfico podía mirar bajo ella y mostrar el hemisferio negro del cielo nocturno. Ahora la malla incluye paredes y fondo a −2000 m, con material de subsuelo visible desde el interior. La superficie, pista, vegetación y geometría de simulación conservan sus posiciones. Una prueba comprueba que cada arista tiene exactamente dos caras y que el volumen está orientado hacia fuera.
+
+Las cintas de las trayectorias podían cruzar el ojo de la cámara y proyectarse como grandes cuñas en Cabina. `Descent/Approach Path` recorta solo sus fragmentos a menos de 20 m frente a cada cámara; conserva los puntos originales, colores, período de 90/60 m y posición de los guiones. No cambia el recorte de aeronaves, pista ni PAPI. `RenderingSceneBuilder.UpgradePathMaterials` actualiza explícitamente los dos materiales compartidos y también se incluye al generar el escenario.
+
+Las pruebas comparan imágenes con/sin trayectorias y examinan píxeles de la zona inferior de Perfil nocturno. En las capturas de 1280 × 739, la mayor franja de trayectoria pasa de 146 a 18 píxeles; la fracción de negro puro en la región de subsuelo muestreada pasa de 100% a 0%. Se revisan además 90 vistas: tres escenarios, tres tiempos, cinco cámaras y dos horas del día. Las capturas originales y corregidas quedan en las carpetas temporales `descent-artifact-before` y `descent-artifact-after`. La regresión completa pasó **213 pruebas, sin fallos ni omisiones**.
+
+El benchmark compensa la velocidad 4× al preavanzar hasta t = 95 s y bloquea la entrada manual durante la automatización. Su verificador exige que los 20 casos de acercamiento terminen entre 100 y 115 s, antes del punto final, y que no haya paneles abiertos. `--captures /ruta/nueva` guarda un PNG de cada caso después de cerrar la ventana de medición; registra también el viewport y detecta materiales cian/magenta sin compilar. Las capturas se producen fuera del tiempo muestreado y antes del siguiente calentamiento. El player ARM64 completó **57 casos y 57 capturas**, sin paneles inesperados ni materiales sin compilar. Los 20 casos de acercamiento se muestrearon entre 110.28 y 110.36 s. La región de subsuelo del Perfil nocturno también tiene 0% de negro puro en el player. El menor FPS medio fue 1026.4; son mediciones locales en Apple M4 a 1280 × 720, con VSync desactivado, ventanas de tres segundos y cachés de la sesión. [Validación de artefactos](docs/performance/rendering-artifact-validation.json) · [Informe del player](docs/performance/rendering-artifact-player.json) · [Perfil nocturno empaquetado](docs/screenshots/artifact-native-night-profile.png).
+
+#### Validación inicial de la división 8 (28 de noviembre de 2026)
+
+**202 pruebas aprobadas, 0 fallidas y 0 omitidas** (199 anteriores + 3 nuevas), con Unity 6000.6.4f1, Game View visible y una copia temporal aislada. Se revisaron 49 capturas: 25 de escenarios/cámaras, 20 de comparación, tres escalas y una vista general del aeropuerto. Tras ajustar el encuadre de la vista general, se repitieron las tres pruebas de escenografía: todas aprobadas. Se conservó `--burst-disable-compilation` por la limitación local del enlazador.
+
+El player ARM64 Release completó los **37 casos** con el entorno final a 1280 × 720, Metal, simulación 4× y VSync desactivado en Apple M4 de 16 GB. El menor FPS medio fue **1105.0**, la mediana **1141.6**, el mayor p95 **1.71 ms**, y el mayor tiempo GPU medio **0.99 ms**. El primer frame apareció **4.89 s** después del lanzamiento. Todos los casos superan 60 FPS y la comprobación de muestras frente a frames renderizados pasó. Son mediciones locales de ventanas de tres segundos y cachés de esta sesión; no establecen rendimiento en otros equipos. Los contadores de draw calls y GC no estuvieron disponibles. Datos completos: [informe de la división 8](docs/performance/phase8-final.json).
+
+## Características implementadas
  
 - **5 escenarios** — correcta, alta, baja, desviación izquierda y derecha
 - **Clasificación en dos ejes** — vertical (en senda / alta / baja) y lateral (centrada / izquierda / derecha), evaluados por separado
@@ -232,6 +289,8 @@ Se conservarán las dimensiones y referencias geométricas de la simulación. La
 - **Modo comparación** — dos aeronaves y trayectorias sincronizadas en una misma vista
 - **Controles de reproducción** — velocidad de 0.5× a 4×, pausa y reinicio
 - **Accesibilidad** — cada estado se muestra con icono y texto, no solo con color
+- **Ambiente** — hora del día seleccionable, ciclo visual opcional, reflejos y luces nocturnas
+- **Aeropuerto ampliado** — terminal, hangares, vegetación, vehículos, jets estacionados y dos pistas decorativas
 ## Stack
  
 | Uso | Tecnología |
@@ -279,10 +338,11 @@ git clone [URL del repositorio]
 | `H` | Ayuda |
 | `I` | Abrir/cerrar la explicación del escenario |
 | `P` | Abrir/cerrar el editor de parámetros |
+| `L` | Luz, hora del día y ciclo visual |
 | `F2` | Alternar escala de interfaz: 100%, 125% y 150% |
 | `Esc` | Cerrar el panel activo o volver al menú |
 
-`I`, `P` y `F2` funcionan también desde el menú. Mientras se escribe en los campos numéricos, solo Esc actúa como atajo global; Tab y Enter conservan su navegación habitual.
+`I`, `P`, `L` y `F2` funcionan también desde el menú. Mientras se escribe en los campos numéricos, solo Esc actúa como atajo global; Tab y Enter conservan su navegación habitual.
  
 ## Arquitectura
  

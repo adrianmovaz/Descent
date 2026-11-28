@@ -102,3 +102,7 @@ ProgressBar { height: 12px; }
 
 .papi-magnifier { position: absolute; display: none; width: 220px; padding: 10px; background-color: rgba(247, 245, 240, 0.96); border-width: 1px; border-color: #6b6b6b; border-radius: 6px; }
 .magnifier-note { font-size: 10px; color: #6b6b6b; margin-top: 4px; }
+
+.environment-overlay { align-items: flex-end; background-color: rgba(0, 0, 0, 0.12); }
+.environment-card { width: 390px; max-width: 92%; max-height: 90%; margin-right: 18px; padding: 18px; background-color: #f7f5f0; border-width: 1px; border-color: #d0cec7; border-radius: 8px; }
+.environment-card Slider, .environment-card Toggle, .environment-card DropdownField { margin-top: 12px; margin-bottom: 8px; }

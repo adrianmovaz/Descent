@@ -17,7 +17,14 @@ namespace Descent.UI
             if (keyboard != null)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame) { hud.ToggleMenu(); return; }
+                if (hud.EnvironmentOpen)
+                {
+                    if (keyboard.lKey.wasPressedThisFrame) hud.ToggleEnvironment();
+                    if (keyboard.f2Key.wasPressedThisFrame) hud.CycleInterfaceScale();
+                    return;
+                }
                 if (hud.TextEntryFocused) return;
+                if (keyboard.lKey.wasPressedThisFrame) { hud.ToggleEnvironment(); return; }
                 if (keyboard.iKey.wasPressedThisFrame) { hud.ToggleInfo(); return; }
                 if (keyboard.pKey.wasPressedThisFrame) { hud.ToggleParameters(); return; }
                 if (keyboard.f2Key.wasPressedThisFrame) { hud.CycleInterfaceScale(); return; }

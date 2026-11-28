@@ -71,6 +71,7 @@ namespace Descent.Editor
             cameraData.requiresDepthTexture = false; cameraData.requiresColorTexture = false;
 
             Material dashes = ReferenceMaterial();
+            ActualMaterial();
             foreach (PathRenderer path in Object.FindObjectsByType<PathRenderer>(FindObjectsInactive.Include)) Set(path, "referenceMaterial", dashes);
             Transform environment = GameObject.Find("Aeropuerto genérico (1 unidad = 1 metro)").transform;
             foreach (Renderer item in environment.GetComponentsInChildren<Renderer>())
@@ -113,14 +114,31 @@ namespace Descent.Editor
             Material material = AssetDatabase.LoadAssetAtPath<Material>(Root + "ReferencePath.mat");
             if (material == null)
             {
-                material = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit")) { name = "ReferencePath" };
+                material = new Material(Shader.Find("Descent/Approach Path")) { name = "ReferencePath" };
                 AssetDatabase.CreateAsset(material, Root + "ReferencePath.mat");
             }
+            material.shader = Shader.Find("Descent/Approach Path");
+            material.SetFloat("_NearClipMetres", 20);
             material.SetTexture("_BaseMap", mask); material.SetColor("_BaseColor", Color.white);
             material.SetFloat("_AlphaClip", 1); material.SetFloat("_Cutoff", .5f);
             material.SetFloat("_AlphaToMask", 1); material.SetOverrideTag("RenderType", "TransparentCutout");
             material.EnableKeyword("_ALPHATEST_ON"); material.renderQueue = (int)RenderQueue.AlphaTest;
             EditorUtility.SetDirty(material); return material;
+        }
+
+        public static void UpgradePathMaterials()
+        {
+            ReferenceMaterial(); ActualMaterial(); AssetDatabase.SaveAssets();
+        }
+
+        private static void ActualMaterial()
+        {
+            Material material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/Paths.mat");
+            if (material == null) return;
+            material.shader = Shader.Find("Descent/Approach Path");
+            material.SetFloat("_NearClipMetres", 20); material.SetFloat("_AlphaClip", 0);
+            material.SetFloat("_AlphaToMask", 1); material.DisableKeyword("_ALPHATEST_ON");
+            EditorUtility.SetDirty(material);
         }
 
         private static void Set(Object target, string field, Object value)

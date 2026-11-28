@@ -14,8 +14,10 @@ namespace Descent.Editor
     {
         public static void BuildBaseline() => Build("baseline");
         public static void BuildOptimized() => Build("optimized");
+        public static void BuildScenery() => Build("scenery", 8);
+        public static void BuildEnvironment() => Build("environment", 8);
 
-        private static void Build(string variant)
+        private static void Build(string variant, int phase = 7)
         {
             const string temporaryScene = "Assets/_Project/Scenes/Benchmark.unity";
             var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Simulation.unity");
@@ -35,7 +37,7 @@ namespace Descent.Editor
                 UnityEditor.OSXStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64;
                 PlayerSettings.macRetinaSupport = false;
                 PlayerSettings.enableFrameTimingStats = true;
-                string folder = Path.Combine(Path.GetTempPath(), "descent-phase7-" + variant);
+                string folder = Path.Combine(Path.GetTempPath(), "descent-phase" + phase + "-" + variant);
                 Directory.CreateDirectory(folder);
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                     scenes = new[] { temporaryScene }, target = BuildTarget.StandaloneOSX,
