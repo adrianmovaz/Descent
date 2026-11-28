@@ -1,0 +1,5 @@
+{
+  "name": "Descent.Data",
+  "rootNamespace": "Descent.Data",
+  "references": ["Descent.Core"]
+}

@@ -1,7 +1,7 @@
 {
   "name": "Descent.Tests.EditMode",
   "rootNamespace": "Descent.Tests.EditMode",
-  "references": ["Descent.Core"],
+  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"]
 }

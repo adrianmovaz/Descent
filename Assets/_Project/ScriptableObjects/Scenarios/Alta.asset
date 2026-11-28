@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c44ae58699cd4cecade8d61f6c4d908, type: 3}
+  m_Name: Alta
+  m_EditorClassIdentifier:
+  displayName: Alta
+  educationalText: "La aeronave desciende a 4°, un grado por encima de la senda de referencia. La desviación vertical es Alta y la lateral permanece Centrada. El PAPI muestra cuatro luces blancas."
+  verticalOffsetDegrees: 1
+  lateralOffsetDegrees: 0
+  referenceSlopeDegrees: 3
+  initialDistanceMetres: 8000
+  groundSpeedMetresPerSecond: 70
+  aimingPointDistanceMetres: 300

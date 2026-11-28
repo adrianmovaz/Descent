@@ -1,0 +1,33 @@
+using Descent.Core;
+using UnityEngine;
+
+namespace Descent.Data
+{
+    /// <summary>Authoring data in degrees and SI units, converted at the boundary to the pure C# core.</summary>
+    [CreateAssetMenu(fileName = "Scenario", menuName = "Descent/Scenario")]
+    public sealed class ScenarioData : ScriptableObject
+    {
+        [SerializeField] private string displayName = "Nuevo escenario";
+        [SerializeField, TextArea(3, 8)] private string educationalText;
+        [Header("Angles (degrees)")]
+        [SerializeField] private double verticalOffsetDegrees;
+        [SerializeField] private double lateralOffsetDegrees;
+        [SerializeField] private double referenceSlopeDegrees = 3;
+        [Header("Distances (metres) and ground speed (m/s)")]
+        [SerializeField] private double initialDistanceMetres = 8000;
+        [SerializeField] private double groundSpeedMetresPerSecond = 70;
+        [SerializeField] private double aimingPointDistanceMetres = 300;
+
+        public string DisplayName => displayName;
+        public string EducationalText => educationalText;
+
+        /// <summary>Creates a validated immutable snapshot; later asset edits cannot change a running approach.</summary>
+        public ScenarioParameters ToParameters() => new ScenarioParameters(
+            Angles.ToRadians(verticalOffsetDegrees),
+            Angles.ToRadians(lateralOffsetDegrees),
+            initialDistanceMetres,
+            groundSpeedMetresPerSecond,
+            Angles.ToRadians(referenceSlopeDegrees),
+            aimingPointDistanceMetres);
+    }
+}

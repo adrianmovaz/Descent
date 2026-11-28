@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7adec1bc167b140bbbdd4aaa4fda2711, type: 3}
+  m_Name: ScenarioCatalog
+  m_EditorClassIdentifier:
+  scenarios:
+  - {fileID: 11400000, guid: 45ddc980849d480189d7aae1d95fa8f7, type: 2}
+  - {fileID: 11400000, guid: 4d6ac11e74784345a8005e8c28288ef3, type: 2}
+  - {fileID: 11400000, guid: 89fe3864cd62449b8ba7328b2396b275, type: 2}
+  - {fileID: 11400000, guid: 4d36fc998fda4d9b84903eeab662f68f, type: 2}
+  - {fileID: 11400000, guid: 8c90d5f42a4f451cb5241fc3bd142c25, type: 2}
