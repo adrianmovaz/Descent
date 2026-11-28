@@ -1,0 +1,5 @@
+{
+  "name": "Descent.Diagnostics",
+  "rootNamespace": "Descent.Diagnostics",
+  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration", "Descent.Presentation", "Descent.UI"]
+}

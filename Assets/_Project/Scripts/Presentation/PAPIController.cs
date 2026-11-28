@@ -11,6 +11,13 @@ namespace Descent.Presentation
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         public PapiReading? Reading { get; private set; }
 
+        public Vector3 GetLensWorldPosition(int index)
+        {
+            if (index < 0 || index >= lenses.Length || lenses[index] == null)
+                throw new System.ArgumentOutOfRangeException(nameof(index));
+            return lenses[index].transform.position;
+        }
+
         protected override void StateUpdated(AircraftState state, ApproachStatus status)
         {
             Reading = state.Papi;

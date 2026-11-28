@@ -76,13 +76,13 @@ namespace Descent.Presentation
             {
                 Vector3 chaseOffset = new Vector3(26, 18, -75).normalized * Mathf.Max(82, separation * 1.2f + 70);
                 Look(1, center + chaseOffset, center + Vector3.up * 4, Vector3.up);
-                float low = Mathf.Min(position.y, other.y, referenceY);
-                float high = Mathf.Max(position.y, other.y, referenceY);
+                float low = Mathf.Min(Mathf.Min(position.y, other.y), referenceY);
+                float high = Mathf.Max(Mathf.Max(position.y, other.y), referenceY);
                 profileY = (low + high) * 0.5f;
                 float aspect = brain.OutputCamera != null ? brain.OutputCamera.aspect : 1.777f;
-                viewpoints[2].Lens.OrthographicSize = Mathf.Max(80, (high - low) * 0.65f + 40,
+                viewpoints[2].Lens.OrthographicSize = Mathf.Max(Mathf.Max(80, (high - low) * 0.65f + 40),
                     Mathf.Abs(position.z - other.z) / Mathf.Max(0.1f, aspect) * 0.6f + 30);
-                viewpoints[3].Lens.OrthographicSize = Mathf.Max(100, Mathf.Abs(position.x - other.x) * 0.65f + 50,
+                viewpoints[3].Lens.OrthographicSize = Mathf.Max(Mathf.Max(100, Mathf.Abs(position.x - other.x) * 0.65f + 50),
                     Mathf.Abs(position.z - other.z) * 0.6f + 50);
             }
             else

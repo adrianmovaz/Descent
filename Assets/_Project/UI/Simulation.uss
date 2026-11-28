@@ -99,3 +99,6 @@ ProgressBar { height: 12px; }
 .ui-scale-buttons { flex-direction: row; align-items: center; margin-left: 8px; }
 .scale-label { margin-right: 8px; font-size: 12px; }
 .ui-scale-buttons Button { padding-left: 6px; padding-right: 6px; min-width: 42px; }
+
+.papi-magnifier { position: absolute; display: none; width: 220px; padding: 10px; background-color: rgba(247, 245, 240, 0.96); border-width: 1px; border-color: #6b6b6b; border-radius: 6px; }
+.magnifier-note { font-size: 10px; color: #6b6b6b; margin-top: 4px; }

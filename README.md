@@ -17,9 +17,9 @@ Muestra en tiempo real cómo desviaciones pequeñas, de 1 a 2°, cambian lo que 
  
 Proyecto de la materia Graficación por Computadora en ESCOM-IPN.
 
-## Estado actual: divisiones 1 a 6
+## Estado actual: divisiones 1 a 7
 
-Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras, comparación sincronizada A/B, edición de parámetros, panel educativo y escala de interfaz en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. El renderizado y rendimiento finales, el escenario decorado y la revisión de entrega están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
+Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras, comparación sincronizada A/B, edición de parámetros, panel educativo y escala de interfaz en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. Se integró un perfil de renderizado y una medición de rendimiento local; el escenario decorado y la revisión de entrega están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
 
 - `Descent.Core.asmdef` usa `noEngineReferences`: C# puro con `System.Numerics`, sin `UnityEngine`.
 - `ScenarioParameters` define entradas inmutables. El valor predeterminado es una senda de 3°, punto de visada a 300 m, distancia inicial de 8000 m y velocidad de 70 m/s. Los cinco escenarios se expresan con desplazamientos verticales de 0°/±1° y laterales de 0°/±2°.
@@ -74,7 +74,7 @@ Los suscriptores que se conecten después de `Awake` deben leer primero `Current
 - `PAPIController` aplica la lectura de cada luz en orden exterior-interior mediante `MaterialPropertyBlock`; no modifica los materiales compartidos. En el punto de visada apaga las luces y la lectura queda no disponible.
 - En la división 3, `ApproachLabel` mostraba ambos estados y el número de luces blancas/rojas junto a la aeronave y `FollowCamera` proporcionaba una sola vista. La escena actual usa el HUD y `CameraRig` de la división 4; esos dos componentes provisionales se conservan como código, pero ya no se incluyen en la escena.
 
-El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. La división 7 cubre renderizado, bloom, visibilidad a 8 km y rendimiento; la nueva división 8 cubre el acabado del escenario, texturas y decoración.
+El entorno provisional usa primitivas de Unity para la pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. La aeronave activa es el modelo original Descent J-01 descrito abajo. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. La división 7 integra renderizado, bloom, una ampliación didáctica del PAPI a distancia y mediciones de rendimiento; la división 8 cubrirá el acabado del escenario, texturas y decoración.
 
 Los assets incluyen `AircraftPlaceholder.prefab` y materiales URP. El generador `Descent.Editor.SimulationSceneBuilder.Build` permite reconstruir explícitamente los assets de esta división en un proyecto temporal; sobrescribe su escena, prefab de aeronave y materiales generados. No se ejecuta automáticamente ni se expone en un menú del Editor.
 
@@ -133,6 +133,47 @@ Los botones **100% / 125% / 150%**, disponibles en el menú y durante la simulac
 
 La navegación usa Tab y Enter, con foco visible. Los paneles deshabilitan los controles de fondo. Al escribir en un campo numérico, los atajos globales de reproducción y cámara no interceptan números, signos ni espacios; Esc sigue cerrando el panel. Las clasificaciones conservan palabras e iconos además del color.
 
+### División 7: renderizado, PAPI lejano y rendimiento
+
+`Assets/_Project/Rendering/` contiene un perfil propio de URP para la calidad PC: renderizado Forward con HDR, MSAA 4×, SRP Batcher, dos cascadas de sombras hasta 500 m y sin copias de textura opaca/profundidad ni SSAO. Un volumen global aplica bloom moderado (intensidad 0.3, umbral 1.1) y tonemapping Neutral. La iluminación usa ambiente Trilight y una luz direccional; la niebla exponencial tiene densidad 0.000035. El terreno, pista y marcas se preparan para static batching y reciben sombras sin proyectar sombras innecesarias. No se sustituyeron modelos, texturas ni decoración: ese trabajo corresponde a la división 8.
+
+A 8 km, las cuatro unidades PAPI a escala real se proyectan en menos de un píxel de anchura total en la configuración probada. Para distinguir las cuatro lecturas en cabina, `PapiVisibilityAid` presenta un recuadro anclado a su posición proyectada, rotulado **PAPI · vista ampliada / Escala didáctica**. Conserva las dimensiones físicas de las cajas y lentes. La ampliación aparece cuando el grupo visible ocupa menos de 24 píxeles y se oculta al salir de cabina o al finalizar; en comparación corresponde a A. Usa el mismo estado matemático que el PAPI físico y el HUD, con B/R además del color. El bloom mejora el brillo de las luces físicas a distancias donde se pueden resolver sus píxeles; la ampliación permite leer el patrón lejano.
+
+La senda discontinua usa una única cinta `LineRenderer` por aeronave, con máscara alfa repetida de 90 m visibles y 60 m vacíos. Se mantienen la alineación hacia la cámara, el ancho, los extremos y la referencia geométrica. Antes se creaba un renderer por segmento: con los parámetros base se pasa de 56 referencias a una. Las dos aeronaves comparten material y máscara. También se evita recrear los textos de las etiquetas cuando no cambian y se eliminan los arrays temporales de los cálculos de encuadre.
+
+`RenderingSceneBuilder.Build` aplica esta actualización explícitamente a una copia temporal de Simulation y genera los assets con GUIDs estables. Los generadores antiguos se conservan para sus divisiones; el camino compatible de `PathRenderer` mantiene los segmentos individuales si una escena antigua no tiene asignado el nuevo material.
+
+#### Medición reproducible en macOS Apple Silicon
+
+`PerformanceBuild.BuildOptimized` crea una escena temporal de benchmark y un player ARM64 sin Development Build; elimina esa escena al terminar y restaura los ajustes temporales de arquitectura, Retina y captura de timings. No agrega el benchmark a la escena de entrega. El player se ejecuta solo si recibe `--descent-report`; mide a 1280 × 720, con VSync desactivado y velocidad simulada 4×. Tras cuatro segundos iniciales de calentamiento, cada caso tiene 0.8 s adicionales y una ventana de tres segundos.
+
+Se cubren 37 casos: cinco escenarios individuales × cinco cámaras, dos parejas de comparación × cinco cámaras y dos casos de comparación en Perfil a escalas 125/150%. El informe incluye FPS, tiempos de frame p95/p99, GPU y contadores disponibles. El muestreo final se contrasta con los contadores de frames del motor y de renderizado. Los contadores de draw calls y asignación GC no estuvieron disponibles en el player Release; sus valores cero no representan mediciones de ausencia de trabajo o de asignaciones.
+
+Para repetir la medición, usar una copia temporal del proyecto, ejecutar Unity con `-executeMethod Descent.Editor.PerformanceBuild.BuildOptimized` y después:
+
+```bash
+python3 Tools/run_rendering_benchmark.py \
+  /ruta/temporal/descent-phase7-optimized/Descent.app \
+  /tmp/descent-nueva-medicion.json
+```
+
+La ruta de la aplicación se imprime en el log de construcción y depende de la carpeta temporal del sistema. El script exige una ruta nueva para conservar las mediciones previas. Mide además el tiempo desde el lanzamiento del proceso hasta el primer frame renderizado, con sondeo cada 0.05 s. `BuildBaseline` se utilizó en la copia previa a esta división (fase 6, `a25db25`, más la instrumentación); no restaura automáticamente esa versión histórica.
+
+#### Resultados locales de la división 7 (28 de noviembre de 2026)
+
+Equipo: Apple M4, 16 GB, macOS, Metal, player ARM64 Release sin VSync a 1280 × 720. Son mediciones de renderizado sin límite de FPS, con las cachés existentes de esta sesión y ventanas de tres segundos por caso.
+
+| Métrica | Base de la fase 6 | Perfil final de la fase 7 |
+|---|---:|---:|
+| Casos medidos a 4× | 37 | 37 |
+| Menor FPS medio entre casos | 1412.0 | 700.0 |
+| Mediana de los FPS medios | 1660.8 | 938.4 |
+| Mayor p95 de tiempo por frame | 1.61 ms | 3.82 ms |
+| Mayor tiempo GPU medio | 0.58 ms | 1.53 ms |
+| Lanzamiento a primer frame | 4.84 s | 4.52 s |
+
+El perfil final incorpora el costo de MSAA 4× y postproceso. Todos los casos medidos cumplen el objetivo de 60 FPS y el lanzamiento medido queda por debajo de los 10 s de RNF-02. Estas cifras describen esta configuración local y se volverán a medir con el escenario decorado. Los datos completos están en [informe base](docs/performance/phase7-baseline.json) e [informe final](docs/performance/phase7-final.json). El informe final registra tanto las muestras como los frames del motor y de renderizado; difieren en una muestra inicial por ventana, tolerada por el verificador.
+
 ### Prototipo original en Blender: Descent J-01
 
 Se creó un prototipo de reactor bimotor estilizado con Blender 5.3.0 y un script Python elaborado con asistencia de Codex. Su geometría y materiales se construyen mediante código, sin modelos, texturas ni fuentes descargadas de terceros. Es un diseño visual educativo; no representa dinámica de vuelo específica de un reactor.
@@ -163,11 +204,10 @@ El generador sobrescribe el `.blend`, FBX y procedencia. Para conservar cambios 
  
 ## Próximas divisiones (planificadas)
 
-Las divisiones 1 a 6 están implementadas. El trabajo restante se realizará por división.
+Las divisiones 1 a 7 están implementadas. El trabajo restante se realizará por división.
 
 | División | Alcance | Estado |
 |---|---|---|
-| 7 · Renderizado y rendimiento | Ajustar iluminación técnica, bloom y visibilidad de las luces PAPI a 8 km; medir FPS y optimizar la escena en la plataforma de entrega. | Planificada |
 | **8 · Escenario, texturas y decoración (nueva)** | Mejorar terreno, pista, materiales, vegetación, edificios y elementos ambientales para una presentación visual coherente. | Planificada |
 | 9 · Revisión final y entrega | Pruebas de regresión, revisión de accesibilidad, documentación y preparación de la compilación de entrega. | Planificada; cierre desplazado tras la nueva división 8 |
 
@@ -283,6 +323,8 @@ Las pruebas de comparación verifican el reloj compartido, las cuatro velocidade
 
 Las pruebas de la división 6 verifican entradas decimales, límites, geometría de los ajustes, variantes sin cambios en los assets originales, aplicación atómica A/B, cancelación, restauración, reinicio, borradores de selección, panel educativo, teclado y las tres escalas. Las capturas de comparación, parámetros, explicación y menú se guardan en la carpeta temporal `descent-phase6-review`.
 
+Las pruebas de la división 7 verifican el perfil URP, bloom y sombras, la máscara y el período de las cintas, ausencia de acumulación al reiniciar y los cinco patrones PAPI a 8 km en cabina. Verifican además que la ampliación sigue a A en comparación y se oculta en otras vistas y al finalizar. Las capturas están en la carpeta temporal `descent-phase7-review`.
+
 Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta del ejecutable según la instalación):
 
 ```bash
@@ -293,7 +335,7 @@ Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta 
   -logFile /tmp/descent-editmode.log
 ```
 
-Las pruebas no requieren montar una escena manualmente. La medición de rendimiento y la calidad gráfica final corresponden a las divisiones posteriores.
+Las pruebas no requieren montar una escena manualmente. La medición local de rendimiento se documenta en la división 7; se repetirá con el entorno final de la división 8.
 
 Validación de la división 1 (27 de noviembre de 2026): **71 pruebas aprobadas, 0 fallidas y 0 omitidas**, ejecutadas con Unity 6000.6.4f1 y su Test Runner EditMode. Como el proyecto estaba abierto en el Editor, se ejecutó una copia temporal aislada del núcleo, las pruebas, `Packages/` y `ProjectSettings/`. No se realizó validación visual en esta división.
 
@@ -308,6 +350,8 @@ Validación de la integración del J-01 (27 de noviembre de 2026): **150 pruebas
 Validación de la división 5 (27 de noviembre de 2026): **165 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (150 anteriores + 15 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Se verificaron sincronización a las cuatro velocidades, alturas calculadas de forma independiente, PAPI por aeronave, duraciones distintas, pausa/reinicio, validación de ambas entradas, modo individual, interpolación automática y controles del HUD. Se revisaron las cuatro parejas de contraste, el menú y las cinco cámaras. Las capturas verifican que los dos aviones quedan dentro de la vista y entre las barras del HUD en las vistas exteriores; las etiquetas usan UI Toolkit para mantener texto legible. Se mantuvo `--burst-disable-compilation`; siguen pendientes las mediciones de rendimiento y el acabado gráfico final.
 
 Validación de la división 6 (28 de noviembre de 2026): **193 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (165 anteriores + 28 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada, Game View visible y `--burst-disable-compilation`. Se verificaron coma y punto decimal, límites de entrada, geometría calculada independientemente, conservación de assets, variantes temporales, cancelación, restauración de originales, reinicio, borradores por puesto A/B, rechazo atómico de un B inválido, distintas duraciones, preservación de velocidad y cámara, textos educativos, captura de teclado y las escalas 100/125/150%. Se revisaron capturas de los paneles, comparación y menú; los controles caben en el Game View y se reserva un área visible para la escena en las tres escalas. La medición de FPS sigue pendiente para la división 7 y el acabado del escenario para la división 8.
+
+Validación de la división 7 (28 de noviembre de 2026): **199 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (193 anteriores + 6 nuevas), con Unity 6000.6.4f1, Game View visible y una copia temporal aislada. Se verificaron el perfil Forward/HDR/MSAA, bloom, sombras y niebla, material compartido y geometría de referencia, reinicios sin acumulación y la ampliación PAPI de los cinco escenarios a 8 km. Se revisaron capturas de las cinco cámaras y aproximaciones a 100 m del umbral. Dos builds ARM64 Release completaron los 37 casos de benchmark; el informe final pasó la comprobación de frames muestreados frente a frames renderizados. Se conservó `--burst-disable-compilation` por la limitación del enlazador local. La escenografía, texturas y decoración siguen planificadas para la división 8.
 
 ## Documentación
  

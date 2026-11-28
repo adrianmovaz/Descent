@@ -55,7 +55,7 @@ namespace Descent.Tests.EditMode
             Assert.That(aircraft.transform.position.y, Is.EqualTo(434.98).Within(0.01));
             Assert.That(aircraft.transform.position.z, Is.EqualTo(-8000));
             Assert.That(paths.ActualPath.positionCount, Is.EqualTo(2));
-            Assert.That(paths.ReferencePath.childCount, Is.GreaterThan(50));
+            Assert.That(paths.ReferencePath.childCount, Is.EqualTo(1), "The repeated dash material uses one reference ribbon.");
             Assert.That(papi.Reading.Value.WhiteLightCount, Is.EqualTo(2));
             Assert.That(Object.FindAnyObjectByType<HUDController>().Root.Q<Label>("vertical-status").text, Does.Contain("En senda"));
             Assert.That(Camera.main.farClipPlane, Is.GreaterThan(10000));

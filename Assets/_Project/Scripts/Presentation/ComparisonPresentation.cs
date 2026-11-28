@@ -16,6 +16,9 @@ namespace Descent.Presentation
         [SerializeField] private Renderer[] secondaryRenderers;
         private Label primaryLabel;
         private Label secondaryLabel;
+        private string primaryName, secondaryName;
+        private bool wasCoincident;
+        private bool namesDirty = true;
 
         private void OnEnable()
         {
@@ -38,6 +41,7 @@ namespace Descent.Presentation
 
         private void ModeChanged(bool active)
         {
+            namesDirty = true;
             cameras.SetComparisonAircraft(active ? secondaryAircraft : null);
             primaryLabel.style.display = secondaryLabel.style.display = DisplayStyle.None;
         }
@@ -49,10 +53,14 @@ namespace Descent.Presentation
             if (!comparison.IsActive || !comparison.Secondary.IsLoaded) return;
             bool coincident = Vector3.Distance(primaryAircraft.transform.position, secondaryAircraft.transform.position) < 0.05f;
             foreach (Renderer renderer in secondaryRenderers) renderer.enabled = !coincident;
-            primaryLabel.text = coincident
-                ? $"A/B · {comparison.Primary.CurrentScenario.DisplayName} / {comparison.Secondary.CurrentScenario.DisplayName}"
-                : "A · " + comparison.Primary.CurrentScenario.DisplayName;
-            secondaryLabel.text = "B · " + comparison.Secondary.CurrentScenario.DisplayName;
+            string aName = comparison.Primary.CurrentScenario.DisplayName;
+            string bName = comparison.Secondary.CurrentScenario.DisplayName;
+            if (namesDirty || coincident != wasCoincident || aName != primaryName || bName != secondaryName)
+            {
+                primaryLabel.text = coincident ? $"A/B · {aName} / {bName}" : "A · " + aName;
+                secondaryLabel.text = "B · " + bName;
+                primaryName = aName; secondaryName = bName; wasCoincident = coincident; namesDirty = false;
+            }
             float offsetA = 0, offsetB = 0;
             Camera observer = Camera.main;
             if (!coincident && observer != null)

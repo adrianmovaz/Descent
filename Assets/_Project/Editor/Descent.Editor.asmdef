@@ -1,6 +1,18 @@
 {
   "name": "Descent.Editor",
   "rootNamespace": "Descent.Editor",
-  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration", "Descent.Presentation", "Descent.UI", "Unity.Cinemachine"],
-  "includePlatforms": ["Editor"]
+  "references": [
+    "Descent.Core",
+    "Descent.Data",
+    "Descent.Orchestration",
+    "Descent.Presentation",
+    "Descent.UI",
+    "Unity.Cinemachine",
+    "Descent.Diagnostics",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
 }

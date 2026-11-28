@@ -52,7 +52,19 @@
                     <ui:Label name="comparison-papi-reading" class="muted" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="viewport" class="viewport" />
+            <ui:VisualElement name="viewport" class="viewport">
+                <ui:VisualElement name="papi-magnifier" class="papi-magnifier">
+                    <ui:Label text="PAPI · vista ampliada" class="papi-title" />
+                    <ui:VisualElement class="lights">
+                        <ui:Label name="magnifier-light-0" class="papi-light" />
+                        <ui:Label name="magnifier-light-1" class="papi-light" />
+                        <ui:Label name="magnifier-light-2" class="papi-light" />
+                        <ui:Label name="magnifier-light-3" class="papi-light" />
+                    </ui:VisualElement>
+                    <ui:Label name="magnifier-distance" class="muted" />
+                    <ui:Label text="Escala didáctica · En comparación: A" class="magnifier-note" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement class="bottom">
                 <ui:VisualElement class="camera-row">
                     <ui:Button name="camera-0" text="1 Cabina" />

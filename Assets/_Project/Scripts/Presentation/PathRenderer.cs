@@ -7,6 +7,7 @@ namespace Descent.Presentation
     public sealed class PathRenderer : SimulationObserver
     {
         [SerializeField] private Material lineMaterial;
+        [SerializeField] private Material referenceMaterial;
         [SerializeField] private float widthMetres = 0.6f;
         [SerializeField] private float dashLengthMetres = 90;
         [SerializeField] private float gapLengthMetres = 60;
@@ -46,9 +47,21 @@ namespace Descent.Presentation
             float length = Vector3.Distance(start, end);
             float dash = Mathf.Max(1, dashLengthMetres);
             float step = dash + Mathf.Max(1, gapLengthMetres);
-            for (float distance = 0; distance < length; distance += step)
-                CreateLine("Referencia", referenceRoot, Vector3.Lerp(start, end, distance / length),
-                    Vector3.Lerp(start, end, Mathf.Min(distance + dash, length) / length), new Color32(46, 74, 125, 255));
+            if (referenceMaterial != null)
+            {
+                // The repeated alpha mask keeps all dashes in one camera-facing ribbon and draw call.
+                LineRenderer reference = CreateLine("Referencia", referenceRoot, start, end, new Color32(46, 74, 125, 255));
+                reference.sharedMaterial = referenceMaterial;
+                reference.textureMode = LineTextureMode.Tile;
+                reference.textureScale = new Vector2(1 / step, 1);
+            }
+            else
+            {
+                // Compatibility with the explicit, older scene generators.
+                for (float distance = 0; distance < length; distance += step)
+                    CreateLine("Referencia", referenceRoot, Vector3.Lerp(start, end, distance / length),
+                        Vector3.Lerp(start, end, Mathf.Min(distance + dash, length) / length), new Color32(46, 74, 125, 255));
+            }
             SetVisible(visible);
         }
 
