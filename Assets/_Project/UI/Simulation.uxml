@@ -15,6 +15,17 @@
                 <ui:Button name="help-button" text="Ayuda [H]" class="quiet" />
                 <ui:Button name="menu-button" text="Escenarios [Esc]" class="quiet" />
             </ui:VisualElement>
+            <ui:VisualElement class="tools-row">
+                <ui:Button name="info-button" text="Aprender [I]" />
+                <ui:Button name="parameters-button" text="Parámetros [P]" />
+                <ui:VisualElement class="grow" />
+                <ui:VisualElement name="ui-scale" class="ui-scale-buttons">
+                        <ui:Label text="Interfaz [F2]" class="scale-label" />
+                        <ui:Button name="scale-100" text="100%" />
+                        <ui:Button name="scale-125" text="125%" />
+                        <ui:Button name="scale-150" text="150%" />
+                    </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement class="telemetry">
                 <ui:Label name="altitude" text="Altitud —" />
                 <ui:Label name="distance" text="Distancia —" />
@@ -87,7 +98,7 @@
             <ui:Label name="aircraft-label-b" class="aircraft-label" />
         </ui:VisualElement>
         <ui:VisualElement name="scenario-menu" class="overlay">
-            <ui:VisualElement class="menu-card">
+            <ui:ScrollView class="menu-card" horizontal-scroller-visibility="Hidden">
                 <ui:Label text="DESCENT" class="menu-brand" />
                 <ui:Label text="Observa la aproximación. Comprende la diferencia." class="subtitle" />
                 <ui:Label text="Elige un escenario" class="section-title" />
@@ -97,21 +108,94 @@
                     <ui:DropdownField name="comparison-scenario" label="Escenario B" />
                     <ui:Label text="La lista superior elige A. Ambas comparten reproducción y punto de vista." class="muted comparison-explanation" />
                 </ui:VisualElement>
+                <ui:VisualElement class="menu-tools">
+                    <ui:Button name="menu-parameters-button" text="Parámetros [P]" />
+                    <ui:Button name="menu-info-button" text="Aprender [I]" />
+                    <ui:VisualElement name="menu-ui-scale" class="ui-scale-buttons">
+                        <ui:Label text="Interfaz [F2]" class="scale-label" />
+                        <ui:Button name="menu-scale-100" text="100%" />
+                        <ui:Button name="menu-scale-125" text="125%" />
+                        <ui:Button name="menu-scale-150" text="150%" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="selection-parameters-summary" class="muted comparison-explanation" />
                 <ui:Label name="menu-error" class="error" />
                 <ui:VisualElement class="menu-actions">
                     <ui:Button name="resume-button" text="Volver [Esc]" />
                     <ui:Button name="start-button" text="Comenzar aproximación" class="primary" />
                 </ui:VisualElement>
                 <ui:Label text="Simulación educativa. No sustituye entrenamiento de vuelo." class="disclaimer" />
-            </ui:VisualElement>
+            </ui:ScrollView>
         </ui:VisualElement>
         <ui:VisualElement name="help-overlay" class="overlay hidden">
             <ui:VisualElement class="help-card">
                 <ui:Label text="Controles" class="section-title" />
-                <ui:Label text="Espacio    Reproducir / pausar&#10;R               Reiniciar&#10;− / +          Cambiar velocidad&#10;1 — 5        Cambiar cámara&#10;T               Mostrar / ocultar senda y trayectoria&#10;H               Abrir / cerrar esta ayuda&#10;Esc           Volver a escenarios / cerrar panel" class="help-text" />
+                <ui:Label text="Espacio    Reproducir / pausar&#10;R               Reiniciar&#10;− / +          Cambiar velocidad&#10;1 — 5        Cambiar cámara&#10;T               Mostrar / ocultar senda y trayectoria&#10;I                Explicación del escenario&#10;P               Parámetros del escenario&#10;F2             Escala de interfaz: 100 / 125 / 150 %&#10;H               Abrir / cerrar esta ayuda&#10;Esc           Volver a escenarios / cerrar panel" class="help-text" />
                 <ui:Label text="Cámara libre: arrastra con el botón derecho del ratón para orbitar y usa la rueda para acercar o alejar." class="help-text" />
                 <ui:Label text="El PAPI informa la senda vertical. La desviación lateral se clasifica por separado. B = blanca, R = roja." class="help-text" />
                 <ui:Button name="close-help-button" text="Cerrar ayuda [H / Esc]" class="primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="parameters-overlay" class="overlay hidden">
+            <ui:VisualElement class="learning-card">
+                <ui:Label text="Parámetros de aproximación" class="section-title" />
+                <ui:Label name="parameters-description" class="learning-text" />
+                <ui:ScrollView class="learning-scroll" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement class="parameter-columns">
+                    <ui:VisualElement name="parameters-a" class="parameter-column">
+                        <ui:Label name="parameters-a-title" class="section-title" />
+                        <ui:TextField name="param-a-vertical" label="Vertical (°)" class="parameter-field" />
+                        <ui:Label text="De −2 a +2° respecto a la senda" class="muted field-hint" />
+                        <ui:TextField name="param-a-lateral" label="Lateral (°)" class="parameter-field" />
+                        <ui:Label text="De −5 a +5° · − izquierda / + derecha" class="muted field-hint" />
+                        <ui:TextField name="param-a-distance" label="Distancia inicial (m)" class="parameter-field" />
+                        <ui:Label text="De 1000 a 8000 m" class="muted field-hint" />
+                        <ui:TextField name="param-a-speed" label="Avance (m/s)" class="parameter-field" />
+                        <ui:Label text="De 30 a 150 m/s" class="muted field-hint" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="parameters-b" class="parameter-column">
+                        <ui:Label name="parameters-b-title" class="section-title" />
+                        <ui:TextField name="param-b-vertical" label="Vertical (°)" class="parameter-field" />
+                        <ui:Label text="De −2 a +2° respecto a la senda" class="muted field-hint" />
+                        <ui:TextField name="param-b-lateral" label="Lateral (°)" class="parameter-field" />
+                        <ui:Label text="De −5 a +5° · − izquierda / + derecha" class="muted field-hint" />
+                        <ui:TextField name="param-b-distance" label="Distancia inicial (m)" class="parameter-field" />
+                        <ui:Label text="De 1000 a 8000 m" class="muted field-hint" />
+                        <ui:TextField name="param-b-speed" label="Avance (m/s)" class="parameter-field" />
+                        <ui:Label text="De 30 a 150 m/s" class="muted field-hint" />
+                    </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Usa punto o coma decimal, sin separadores de miles. El ángulo de referencia y el punto de visada conservan los valores del escenario." class="learning-text muted" />
+                </ui:ScrollView>
+                <ui:Label name="parameters-error" class="error" />
+                <ui:VisualElement class="learning-actions">
+                    <ui:Button name="defaults-parameters-button" text="Restaurar originales" />
+                    <ui:VisualElement class="grow" />
+                    <ui:Button name="cancel-parameters-button" text="Cancelar [Esc]" />
+                    <ui:Button name="apply-parameters-button" text="Aplicar y reiniciar" class="primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="info-overlay" class="overlay hidden">
+            <ui:VisualElement class="learning-card">
+                <ui:Label text="Comprende la aproximación" class="section-title" />
+                <ui:ScrollView class="learning-scroll" horizontal-scroller-visibility="Hidden">
+                    <ui:VisualElement name="info-a" class="info-section">
+                        <ui:Label name="info-a-title" class="comparison-title" />
+                        <ui:Label name="info-a-current" class="learning-text" />
+                        <ui:Label name="info-a-example" class="learning-text muted" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="info-b" class="info-section">
+                        <ui:Label name="info-b-title" class="comparison-title" />
+                        <ui:Label name="info-b-current" class="learning-text" />
+                        <ui:Label name="info-b-example" class="learning-text muted" />
+                    </ui:VisualElement>
+                    <ui:Label text="Cómo leer los estados" class="comparison-title" />
+                    <ui:Label text="La desviación vertical y la lateral se evalúan por separado: ±0.3° vertical y ±0.5° lateral se consideran correctos. Una aproximación puede estar en senda y descentrada." class="learning-text" />
+                    <ui:Label text="El PAPI informa solo la senda vertical. Sus transiciones están en 2°30′, 2°50′, 3°10′ y 3°30′; una luz es blanca por encima de su transición y roja en igualdad o por debajo. Su banda de dos blancas y dos rojas es más estrecha que la clasificación vertical. Cambiar la referencia no recalibra estas luces." class="learning-text" />
+                    <ui:Label text="Al cruzar el umbral se conserva la clasificación. En el punto de visada las desviaciones y el PAPI dejan de estar disponibles. En comparación, el PAPI de la pista representa a A y cada aeronave tiene su propia lectura en pantalla." class="learning-text" />
+                </ui:ScrollView>
+                <ui:Button name="close-info-button" text="Cerrar explicación [I / Esc]" class="primary" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

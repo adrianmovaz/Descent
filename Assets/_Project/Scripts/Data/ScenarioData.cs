@@ -21,6 +21,24 @@ namespace Descent.Data
         public string DisplayName => displayName;
         public string EducationalText => educationalText;
 
+        /// <summary>Session-only variant; the authored asset remains unchanged.</summary>
+        public ScenarioData CreateRuntimeVariant(ScenarioParameters parameters)
+        {
+            if (parameters == null) throw new System.ArgumentNullException(nameof(parameters));
+            var variant = CreateInstance<ScenarioData>();
+            variant.hideFlags = HideFlags.DontSave;
+            variant.displayName = displayName + " (ajustado)";
+            variant.name = variant.displayName;
+            variant.educationalText = educationalText;
+            variant.verticalOffsetDegrees = Angles.ToDegrees(parameters.VerticalOffsetRadians);
+            variant.lateralOffsetDegrees = Angles.ToDegrees(parameters.LateralOffsetRadians);
+            variant.initialDistanceMetres = parameters.InitialDistanceMetres;
+            variant.groundSpeedMetresPerSecond = parameters.GroundSpeedMetresPerSecond;
+            variant.referenceSlopeDegrees = Angles.ToDegrees(parameters.ReferenceSlopeRadians);
+            variant.aimingPointDistanceMetres = parameters.AimingPointDistanceMetres;
+            return variant;
+        }
+
         /// <summary>Creates a validated immutable snapshot; later asset edits cannot change a running approach.</summary>
         public ScenarioParameters ToParameters() => new ScenarioParameters(
             Angles.ToRadians(verticalOffsetDegrees),

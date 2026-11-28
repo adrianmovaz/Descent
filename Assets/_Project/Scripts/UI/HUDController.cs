@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 namespace Descent.UI
 {
     [RequireComponent(typeof(UIDocument))]
-    public sealed class HUDController : SimulationObserver
+    public sealed partial class HUDController : SimulationObserver
     {
         [SerializeField] private ScenarioCatalog catalog;
         [SerializeField] private CameraRig cameras;
@@ -37,6 +37,7 @@ namespace Descent.UI
             root.Q("hud").pickingMode = PickingMode.Ignore;
             root.Q("viewport").pickingMode = PickingMode.Ignore;
             PopulateScenarios();
+            SetupLearningPanels();
             root.Q<Toggle>("comparison-toggle").SetEnabled(comparison != null);
             root.Q<Toggle>("comparison-toggle").RegisterValueChangedCallback(ComparisonChoiceChanged);
             root.Q<DropdownField>("comparison-scenario").RegisterValueChangedCallback(ComparisonScenarioChanged);
@@ -75,6 +76,7 @@ namespace Descent.UI
 
         protected override void OnDisable()
         {
+            CleanupLearningPanels();
             base.OnDisable();
             simulation.OnSpeedChanged -= SpeedChanged;
             cameras.OnCameraChanged -= CameraChanged;
@@ -148,28 +150,21 @@ namespace Descent.UI
         public void SelectScenario(int index)
         {
             if (index < 0 || index >= catalog.Count) throw new ArgumentOutOfRangeException(nameof(index));
+            if (selectedScenario != index) draftA = null;
             selectedScenario = index;
             for (int i = 0; i < catalog.Count; i++)
                 root.Q<Button>("scenario-" + i)?.EnableInClassList("selected", i == index);
+            RefreshSelectedParametersSummary();
         }
 
         public void StartSelectedScenario()
         {
             try
             {
-                if (root.Q<Toggle>("comparison-toggle").value && comparison != null)
-                {
-                    comparison.StartComparison(catalog[selectedScenario], catalog[selectedComparison]);
-                    comparison.Play();
-                    cameras.Select(CameraView.Side);
-                    comparisonPresentation.SetPathsVisible(PathsVisible);
-                }
-                else
-                {
-                    comparison?.StopComparison();
-                    simulation.LoadScenario(catalog[selectedScenario]);
-                    simulation.Play();
-                }
+                bool paired = root.Q<Toggle>("comparison-toggle").value && comparison != null;
+                BeginRun(catalog[selectedScenario], draftA ?? catalog[selectedScenario].ToParameters(),
+                    paired ? catalog[selectedComparison] : null,
+                    paired ? draftB ?? catalog[selectedComparison].ToParameters() : null, true);
                 CloseMenu();
             }
             catch (ArgumentException)
@@ -180,7 +175,7 @@ namespace Descent.UI
 
         public void TogglePlayback()
         {
-            if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
+            if (BlocksPlayback || !simulation.IsLoaded) return;
             if (Transport.PlaybackState == SimulationPlaybackState.Playing) Transport.Pause();
             else
             {
@@ -191,19 +186,19 @@ namespace Descent.UI
 
         public void Restart()
         {
-            if (!MenuOpen && !HelpOpen && simulation.IsLoaded) Transport.Restart();
+            if (!BlocksPlayback && simulation.IsLoaded) Transport.Restart();
         }
 
         public void ChangeSpeed(int direction)
         {
-            if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
+            if (BlocksPlayback || !simulation.IsLoaded) return;
             int current = Array.IndexOf(Speeds, Transport.Speed);
             Transport.SetSpeed(Speeds[Mathf.Clamp(current + Math.Sign(direction), 0, Speeds.Length - 1)]);
         }
 
         public void TogglePaths()
         {
-            if (MenuOpen || HelpOpen) return;
+            if (BlocksPlayback) return;
             PathsVisible = !PathsVisible;
             paths.SetVisible(PathsVisible);
             if (Comparing) comparisonPresentation.SetPathsVisible(PathsVisible);
@@ -212,6 +207,8 @@ namespace Descent.UI
 
         public void ToggleMenu()
         {
+            if (ParametersOpen) { CloseParameters(); return; }
+            if (InfoOpen) { ToggleInfo(); return; }
             if (HelpOpen) { ToggleHelp(); return; }
             if (MenuOpen) CloseMenu();
             else
@@ -233,6 +230,8 @@ namespace Descent.UI
 
         public void ToggleHelp()
         {
+            if (ParametersOpen) return;
+            InfoOpen = false;
             HelpOpen = !HelpOpen;
             if (HelpOpen) Transport.Pause();
             RefreshVisibility();
@@ -245,6 +244,7 @@ namespace Descent.UI
             root.Q("scenario-menu").EnableInClassList("hidden", !MenuOpen);
             root.Q("help-overlay").EnableInClassList("hidden", !HelpOpen);
             root.Q<Button>("resume-button").SetEnabled(simulation.IsLoaded);
+            RefreshLearningVisibility();
         }
 
         protected override void StateUpdated(AircraftState state, ApproachStatus status)
@@ -301,11 +301,23 @@ namespace Descent.UI
                 : state == SimulationPlaybackState.Paused ? "PAUSA" : state == SimulationPlaybackState.Finished ? "FINALIZADO" : "LISTO";
             root.Q<Button>("play-button").text = state == SimulationPlaybackState.Playing ? "Pausar [Espacio]"
                 : state == SimulationPlaybackState.Finished ? "Repetir [Espacio]" : "Reproducir [Espacio]";
+            if (root.Q("app").ClassListContains("compact"))
+                root.Q<Button>("play-button").text = root.Q<Button>("play-button").text.Replace(" [Espacio]", "");
             for (int i = 0; i < Speeds.Length; i++) root.Q<Button>("speed-" + i).EnableInClassList("selected", Speeds[i] == Transport.Speed);
         }
 
-        private void ComparisonChoiceChanged(ChangeEvent<bool> evt) => root.Q("comparison-choice").EnableInClassList("hidden", !evt.newValue);
-        private void ComparisonScenarioChanged(ChangeEvent<string> evt) => selectedComparison = root.Q<DropdownField>("comparison-scenario").index;
+        private void ComparisonChoiceChanged(ChangeEvent<bool> evt)
+        {
+            root.Q("comparison-choice").EnableInClassList("hidden", !evt.newValue);
+            RefreshSelectedParametersSummary();
+        }
+        private void ComparisonScenarioChanged(ChangeEvent<string> evt)
+        {
+            int index = root.Q<DropdownField>("comparison-scenario").index;
+            if (selectedComparison != index) draftB = null;
+            selectedComparison = index;
+            RefreshSelectedParametersSummary();
+        }
 
         private void ComparisonModeChanged(bool active)
         {
@@ -313,6 +325,7 @@ namespace Descent.UI
             root.Q<Label>("papi-title").text = active ? "PAPI A" : "PAPI";
             root.Q<Button>("camera-0").text = active ? "1 Cabina A" : "1 Cabina";
             root.Q<Toggle>("comparison-toggle").SetValueWithoutNotify(active);
+            RefreshSelectedParametersSummary();
             root.Q("comparison-choice").EnableInClassList("hidden", !active);
             if (active && comparison.Secondary.IsLoaded) ComparisonUpdated(comparison.Primary.CurrentState, comparison.Secondary.CurrentState);
             else if (simulation.IsLoaded) DisplayState(simulation.CurrentState, simulation.CurrentState.Status);
@@ -353,18 +366,18 @@ namespace Descent.UI
         }
 
         private static bool IsShortcut(KeyCode code) => code == KeyCode.Space || code == KeyCode.R || code == KeyCode.T
-            || code == KeyCode.H || code == KeyCode.Escape || code == KeyCode.Minus || code == KeyCode.Equals
+            || code == KeyCode.H || code == KeyCode.I || code == KeyCode.P || code == KeyCode.F2 || code == KeyCode.Escape || code == KeyCode.Minus || code == KeyCode.Equals
             || code == KeyCode.Plus || code == KeyCode.KeypadPlus || code == KeyCode.KeypadMinus
             || (code >= KeyCode.Alpha1 && code <= KeyCode.Alpha5);
 
         private static void SuppressShortcut(KeyDownEvent evt)
         {
-            if (IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
+            if (!IsTextEntryTarget(evt.target as VisualElement) && IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
         }
 
         private static void SuppressShortcut(KeyUpEvent evt)
         {
-            if (IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
+            if (!IsTextEntryTarget(evt.target as VisualElement) && IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
         }
     }
 }

@@ -17,9 +17,9 @@ Muestra en tiempo real cómo desviaciones pequeñas, de 1 a 2°, cambian lo que 
  
 Proyecto de la materia Graficación por Computadora en ESCOM-IPN.
 
-## Estado actual: divisiones 1 a 5
+## Estado actual: divisiones 1 a 6
 
-Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras y comparación sincronizada A/B en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. La edición de parámetros desde la aplicación, el panel educativo por escenario y la calidad gráfica final están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
+Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos, cinco cámaras, comparación sincronizada A/B, edición de parámetros, panel educativo y escala de interfaz en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. El renderizado y rendimiento finales, el escenario decorado y la revisión de entrega están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
 
 - `Descent.Core.asmdef` usa `noEngineReferences`: C# puro con `System.Numerics`, sin `UnityEngine`.
 - `ScenarioParameters` define entradas inmutables. El valor predeterminado es una senda de 3°, punto de visada a 300 m, distancia inicial de 8000 m y velocidad de 70 m/s. Los cinco escenarios se expresan con desplazamientos verticales de 0°/±1° y laterales de 0°/±2°.
@@ -96,7 +96,7 @@ Los botones controlan reproducción, pausa, reinicio, cuatro velocidades, cámar
 | 4 | Planta | Ortográfica cenital con +Z hacia arriba; encuadra la desviación lateral. |
 | 5 | Libre | Perspectiva orbital; arrastre con botón derecho y rueda, incluso en pausa. |
 
-La órbita no responde encima de los controles ni con menús abiertos. `Simulation.uxml`, `Simulation.uss`, `RuntimeTheme.tss` y `SimulationPanel.asset` viven en `Assets/_Project/UI/`. Se adoptó **UI Toolkit**, según el documento técnico, resolviendo el anterior marcador uGUI + TextMeshPro del README. Se usa la fuente predeterminada de UI Toolkit por ahora; las fuentes personalizadas y la escala ajustable desde la aplicación son trabajo posterior.
+La órbita no responde encima de los controles ni con menús abiertos. `Simulation.uxml`, `Simulation.uss`, `RuntimeTheme.tss` y `SimulationPanel.asset` viven en `Assets/_Project/UI/`. Se adoptó **UI Toolkit**, según el documento técnico, resolviendo el anterior marcador uGUI + TextMeshPro del README. Se usa la fuente predeterminada de UI Toolkit. La escala ajustable desde la aplicación se implementó en la división 6; las fuentes personalizadas quedan para el acabado visual.
 
 `SimulationInterfaceBuilder.Build` actualiza explícitamente la escena generada de la división 3 con cámaras e interfaz y pone Simulation primero en Build Settings, preservando las otras escenas. No se ejecuta automáticamente; debe usarse en una copia temporal para no sobrescribir ediciones de escena.
 
@@ -109,6 +109,29 @@ El menú permite elegir dos escenarios del catálogo y observarlos superpuestos 
 El HUD principal corresponde a A. La tarjeta B muestra clasificación vertical y lateral, altitud, distancia, desviaciones y sus cuatro luces PAPI con B/R y recuentos. El PAPI físico de la pista corresponde exclusivamente a A, indicado en pantalla; B usa su lectura independiente del HUD. Mostrar/ocultar sendas afecta a ambas trayectorias. Para volver al modo individual, abrir Escenarios, desmarcar la comparación y comenzar el escenario elegido.
 
 `ComparisonSceneBuilder.Build` agrega explícitamente el segundo controlador, jet, trayectorias y etiquetas, y conecta los controles de la escena existente. Debe ejecutarse en una copia temporal, como los otros generadores de escena. No agrega paquetes ni altera la geometría del núcleo. La comparación usa la misma escena y cámaras; no implementa pantallas divididas.
+
+### División 6: parámetros, aprendizaje y accesibilidad
+
+**Parámetros [P]** abre un editor con campos independientes para A y B. Se aceptan punto o coma decimal, sin separadores de miles. Estos límites son decisiones de la interfaz para experimentar dentro del entorno actual; no cambian los límites matemáticos del núcleo:
+
+| Campo | Rango permitido |
+|---|---|
+| Desviación vertical respecto a la referencia | −2° a +2° |
+| Desviación lateral | −5° a +5° |
+| Distancia inicial al umbral | 1000 a 8000 m |
+| Velocidad de avance | 30 a 150 m/s |
+
+La referencia angular y el punto de visada conservan los valores del escenario. Se valida también que la senda resultante sea descendente. Los errores identifican el campo y la aeronave; si B es inválido, tampoco se aplican los cambios de A.
+
+Desde el menú, **Guardar selección** conserva un borrador y muestra un resumen de los ajustes. Se aplican al pulsar **Comenzar aproximación**. Elegir otro escenario descarta el borrador de ese puesto, sin afectar al otro. Durante una ejecución, **Aplicar y reiniciar** vuelve a t = 0 / Idle y conserva la velocidad de reproducción y la cámara; requiere Reproducir para continuar. Los ajustes se mantienen al reiniciar y al volver a iniciar la misma selección desde el menú. **Restaurar originales** recupera los campos del asset, que se aplican al confirmar. Cancelar descarta las ediciones del panel y conserva la ejecución pausada.
+
+`ScenarioParameterInput` valida el texto y produce parámetros inmutables. `ScenarioData.CreateRuntimeVariant()` crea una variante temporal marcada `DontSave` solo si cambian los valores; el nombre incorpora «ajustado». El HUD destruye las variantes reemplazadas y las libera al cerrar la escena. Los cinco assets originales permanecen intactos; los ajustes y la escala pertenecen a la sesión y no se guardan entre ejecuciones de la aplicación.
+
+**Aprender [I]** muestra por separado la configuración actual y el ejemplo original de cada escenario. Incluye los ángulos, distancia inicial, velocidad, duración, clasificación y PAPI inicial calculados con los parámetros elegidos; también explica las dos clasificaciones, las transiciones PAPI, sus diferencias de tolerancia y el comportamiento al finalizar. En comparación aparecen A y B. Abrir la explicación o los parámetros pausa la reproducción; cerrarlos con su botón o Esc no la reanuda automáticamente.
+
+Los botones **100% / 125% / 150%**, disponibles en el menú y durante la simulación, ajustan la escala de interfaz; **F2** recorre esas tres opciones. Se clona `PanelSettings` en memoria para conservar el asset. Los menús y paneles tienen desplazamiento; la distribución compacta acorta los botones de reproducción y oculta la fila secundaria de actitud. La cámara usa el área reservada a la escena para que los controles ampliados no tapen los aviones; las etiquetas próximas se separan para evitar solapamientos. La calidad visual del entorno sigue correspondiendo a la división 8.
+
+La navegación usa Tab y Enter, con foco visible. Los paneles deshabilitan los controles de fondo. Al escribir en un campo numérico, los atajos globales de reproducción y cámara no interceptan números, signos ni espacios; Esc sigue cerrando el panel. Las clasificaciones conservan palabras e iconos además del color.
 
 ### Prototipo original en Blender: Descent J-01
 
@@ -140,11 +163,10 @@ El generador sobrescribe el `.blend`, FBX y procedencia. Para conservar cambios 
  
 ## Próximas divisiones (planificadas)
 
-Las divisiones 1 a 5 están implementadas. El trabajo restante se realizará por división; la división 6 espera autorización para comenzar.
+Las divisiones 1 a 6 están implementadas. El trabajo restante se realizará por división.
 
 | División | Alcance | Estado |
 |---|---|---|
-| 6 · Parámetros y aprendizaje | Edición validada de parámetros desde la aplicación, panel educativo por escenario con el atajo I y ajustes de accesibilidad de la interfaz. | Pendiente de autorización |
 | 7 · Renderizado y rendimiento | Ajustar iluminación técnica, bloom y visibilidad de las luces PAPI a 8 km; medir FPS y optimizar la escena en la plataforma de entrega. | Planificada |
 | **8 · Escenario, texturas y decoración (nueva)** | Mejorar terreno, pista, materiales, vegetación, edificios y elementos ambientales para una presentación visual coherente. | Planificada |
 | 9 · Revisión final y entrega | Pruebas de regresión, revisión de accesibilidad, documentación y preparación de la compilación de entrega. | Planificada; cierre desplazado tras la nueva división 8 |
@@ -215,9 +237,12 @@ git clone [URL del repositorio]
 | Botón derecho + arrastre | Orbitar en cámara Libre |
 | Rueda del ratón | Acercar / alejar en cámara Libre |
 | `H` | Ayuda |
-| `Esc` | Volver al menú |
+| `I` | Abrir/cerrar la explicación del escenario |
+| `P` | Abrir/cerrar el editor de parámetros |
+| `F2` | Alternar escala de interfaz: 100%, 125% y 150% |
+| `Esc` | Cerrar el panel activo o volver al menú |
 
-El atajo `I` y el panel educativo por escenario se implementarán en la división 6.
+`I`, `P` y `F2` funcionan también desde el menú. Mientras se escribe en los campos numéricos, solo Esc actúa como atajo global; Tab y Enter conservan su navegación habitual.
  
 ## Arquitectura
  
@@ -236,7 +261,7 @@ Assets/_Project/
 │   ├── Data/               ScenarioData
 │   ├── Orchestration/      SimulationManager, ComparisonManager
 │   ├── Presentation/       Aeronave, trazas, PAPI y cámaras
-│   └── UI/                 HUD y menús (panel educativo previsto)
+│   └── UI/                 HUD, menús, editor de parámetros y panel educativo
 ├── ScriptableObjects/
 │   └── Scenarios/          Escenarios (se agregan sin cambiar código)
 └── Tests/EditMode/
@@ -255,6 +280,8 @@ Las pruebas de presentación cargan `Simulation.unity` en Play Mode y comprueban
 Las pruebas de interfaz verifican los botones a través de eventos de UI Toolkit, la selección, telemetría, reproducción, paneles, entrada de teclado y las cinco transiciones de cámara. Las capturas de interfaz necesitan un Game View activo y un fin de frame real; se omiten en batch y guardan imágenes en la carpeta temporal `descent-phase4-review`. Para incluir todas las capturas, ejecutar desde el Test Runner del Editor o quitar tanto `-batchmode` como `-nographics` del comando siguiente. El test prepara el Game View en el proyecto de pruebas.
 
 Las pruebas de comparación verifican el reloj compartido, las cuatro velocidades, geometría independiente, pausas, reinicios, duraciones diferentes, validación atómica, restauración del modo individual y los controles del HUD. Las capturas de las cuatro parejas correcta/alta/baja/izquierda/derecha y las cinco cámaras se guardan en la carpeta temporal `descent-phase5-review`.
+
+Las pruebas de la división 6 verifican entradas decimales, límites, geometría de los ajustes, variantes sin cambios en los assets originales, aplicación atómica A/B, cancelación, restauración, reinicio, borradores de selección, panel educativo, teclado y las tres escalas. Las capturas de comparación, parámetros, explicación y menú se guardan en la carpeta temporal `descent-phase6-review`.
 
 Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta del ejecutable según la instalación):
 
@@ -279,6 +306,8 @@ Validación de la división 4 (27 de noviembre de 2026): **143 pruebas aprobadas
 Validación de la integración del J-01 (27 de noviembre de 2026): **150 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (143 anteriores + 7 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Los casos nuevos verifican escala, ejes, materiales URP y presupuesto de malla; que ninguna pieza intersecta la pista al terminar los cinco escenarios; y que la cabina sigue su anclaje y restaura el exterior al volver a persecución en todos ellos. Se revisaron las cinco vistas con el jet integrado y las lecturas PAPI. Las pruebas gráficas compilan los shaders de forma síncrona durante su ejecución, restauran la configuración anterior y rechazan capturas con placeholders cian o magenta. Se mantuvo `--burst-disable-compilation`; la medición de FPS sigue pendiente.
  
 Validación de la división 5 (27 de noviembre de 2026): **165 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (150 anteriores + 15 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y Game View visible. Se verificaron sincronización a las cuatro velocidades, alturas calculadas de forma independiente, PAPI por aeronave, duraciones distintas, pausa/reinicio, validación de ambas entradas, modo individual, interpolación automática y controles del HUD. Se revisaron las cuatro parejas de contraste, el menú y las cinco cámaras. Las capturas verifican que los dos aviones quedan dentro de la vista y entre las barras del HUD en las vistas exteriores; las etiquetas usan UI Toolkit para mantener texto legible. Se mantuvo `--burst-disable-compilation`; siguen pendientes las mediciones de rendimiento y el acabado gráfico final.
+
+Validación de la división 6 (28 de noviembre de 2026): **193 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (165 anteriores + 28 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada, Game View visible y `--burst-disable-compilation`. Se verificaron coma y punto decimal, límites de entrada, geometría calculada independientemente, conservación de assets, variantes temporales, cancelación, restauración de originales, reinicio, borradores por puesto A/B, rechazo atómico de un B inválido, distintas duraciones, preservación de velocidad y cámara, textos educativos, captura de teclado y las escalas 100/125/150%. Se revisaron capturas de los paneles, comparación y menú; los controles caben en el Game View y se reserva un área visible para la escena en las tres escalas. La medición de FPS sigue pendiente para la división 7 y el acabado del escenario para la división 8.
 
 ## Documentación
  

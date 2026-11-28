@@ -53,11 +53,25 @@ namespace Descent.Presentation
                 ? $"A/B · {comparison.Primary.CurrentScenario.DisplayName} / {comparison.Secondary.CurrentScenario.DisplayName}"
                 : "A · " + comparison.Primary.CurrentScenario.DisplayName;
             secondaryLabel.text = "B · " + comparison.Secondary.CurrentScenario.DisplayName;
-            PositionLabel(primaryLabel, primaryAircraft.transform.position, cameras.SelectedView != CameraView.Cockpit);
-            PositionLabel(secondaryLabel, secondaryAircraft.transform.position, !coincident);
+            float offsetA = 0, offsetB = 0;
+            Camera observer = Camera.main;
+            if (!coincident && observer != null)
+            {
+                Vector3 a = observer.WorldToScreenPoint(primaryAircraft.transform.position);
+                Vector3 b = observer.WorldToScreenPoint(secondaryAircraft.transform.position);
+                float uiScale = Screen.height / document.rootVisualElement.resolvedStyle.height;
+                // Separate nearby tags without hiding either aircraft when projector text is enlarged.
+                if (Mathf.Abs(a.x - b.x) < 110 * uiScale && Mathf.Abs(a.y - b.y) < 75 * uiScale)
+                {
+                    offsetA = a.x > b.x + 1 ? 55 : -55;
+                    offsetB = -offsetA;
+                }
+            }
+            PositionLabel(primaryLabel, primaryAircraft.transform.position, cameras.SelectedView != CameraView.Cockpit, offsetA);
+            PositionLabel(secondaryLabel, secondaryAircraft.transform.position, !coincident, offsetB);
         }
 
-        private void PositionLabel(Label label, Vector3 position, bool visible)
+        private void PositionLabel(Label label, Vector3 position, bool visible, float horizontalOffset)
         {
             Camera observer = Camera.main;
             if (observer == null || document.rootVisualElement.panel == null) return;
@@ -67,7 +81,7 @@ namespace Descent.Presentation
             if (!inside) return;
             Vector2 panelPoint = RuntimePanelUtils.ScreenToPanel(document.rootVisualElement.panel,
                 new Vector2(point.x, Screen.height - point.y));
-            label.style.left = panelPoint.x;
+            label.style.left = panelPoint.x + horizontalOffset;
             label.style.top = panelPoint.y - 26;
         }
     }

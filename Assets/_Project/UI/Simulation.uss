@@ -67,3 +67,35 @@ ProgressBar { height: 12px; }
 .comparison-summary { width: 280px; padding-left: 8px; }
 .comparison-details { flex-grow: 1; }
 .comparison-papi { width: 190px; }
+
+.tools-row { flex-direction: row; align-items: center; min-height: 38px; padding-left: 18px; padding-right: 16px; background-color: #f7f5f0; }
+.menu-tools { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.menu-card { max-height: 96%; }
+.learning-card { width: 900px; max-width: 96%; height: 600px; max-height: 94%; padding: 18px; background-color: #f7f5f0; border-width: 1px; border-color: #d0cec7; border-radius: 8px; }
+.learning-scroll { flex-grow: 1; flex-shrink: 1; min-height: 60px; margin-bottom: 10px; }
+.learning-text { white-space: normal; margin-bottom: 14px; }
+.parameter-columns { flex-direction: row; }
+.parameter-column { flex-grow: 1; flex-basis: 0; padding: 8px; }
+.parameter-field { margin-bottom: 4px; min-height: 30px; }
+.parameter-field .unity-base-field__label { min-width: 155px; }
+.field-hint { font-size: 11px; white-space: normal; margin-bottom: 14px; }
+.learning-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.info-section { margin-bottom: 16px; padding-bottom: 8px; border-bottom-width: 1px; border-bottom-color: #d0cec7; }
+.compact .identity { width: 145px; }
+.compact .topbar { padding-left: 12px; padding-right: 8px; }
+.compact .status { padding-left: 6px; padding-right: 6px; margin-right: 4px; }
+.compact .telemetry { height: 28px; min-height: 28px; flex-wrap: nowrap; }
+.compact .telemetry Label { width: auto; }
+.compact .papi { width: 180px; }
+.compact .timeline { min-width: 90px; }
+.compact .attitude { display: none; }
+.compact .control-row { flex-wrap: wrap; }
+.compact .comparison-summary { width: 200px; }
+.compact .comparison-details { flex-basis: 0; }
+.compact .parameter-field .unity-base-field__label { min-width: 130px; }
+
+
+.compact .comparison-card { min-height: 64px; padding-top: 4px; padding-bottom: 4px; }
+.ui-scale-buttons { flex-direction: row; align-items: center; margin-left: 8px; }
+.scale-label { margin-right: 8px; font-size: 12px; }
+.ui-scale-buttons Button { padding-left: 6px; padding-right: 6px; min-width: 42px; }

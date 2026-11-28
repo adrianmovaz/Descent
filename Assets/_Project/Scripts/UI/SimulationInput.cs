@@ -17,8 +17,12 @@ namespace Descent.UI
             if (keyboard != null)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame) { hud.ToggleMenu(); return; }
+                if (hud.TextEntryFocused) return;
+                if (keyboard.iKey.wasPressedThisFrame) { hud.ToggleInfo(); return; }
+                if (keyboard.pKey.wasPressedThisFrame) { hud.ToggleParameters(); return; }
+                if (keyboard.f2Key.wasPressedThisFrame) { hud.CycleInterfaceScale(); return; }
                 if (keyboard.hKey.wasPressedThisFrame) { hud.ToggleHelp(); return; }
-                if (!hud.MenuOpen && !hud.HelpOpen)
+                if (!hud.BlocksPlayback)
                 {
                     if (keyboard.spaceKey.wasPressedThisFrame) hud.TogglePlayback();
                     if (keyboard.rKey.wasPressedThisFrame) hud.Restart();
@@ -30,7 +34,7 @@ namespace Descent.UI
                 }
             }
             Mouse mouse = Mouse.current;
-            if (mouse == null || hud.MenuOpen || hud.HelpOpen || hud.PointerOverControls(mouse.position.ReadValue())) return;
+            if (mouse == null || hud.BlocksPlayback || hud.PointerOverControls(mouse.position.ReadValue())) return;
             if (mouse.rightButton.isPressed) cameras.Orbit(mouse.delta.ReadValue());
             cameras.Zoom(mouse.scroll.ReadValue().y);
         }
