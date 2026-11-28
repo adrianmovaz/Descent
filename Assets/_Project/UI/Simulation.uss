@@ -1,0 +1,57 @@
+.app { flex-grow: 1; color: #1f1f1f; font-size: 14px; }
+.hud { flex-grow: 1; }
+.topbar { flex-direction: row; align-items: center; height: 58px; padding-left: 20px; padding-right: 16px; background-color: #f7f5f0; }
+.identity { width: 200px; }
+.brand { font-size: 18px; -unity-font-style: bold; letter-spacing: 3px; }
+.muted { font-size: 12px; color: #6b6b6b; }
+.states { flex-direction: row; flex-grow: 1; justify-content: center; }
+.status { margin-right: 12px; padding-left: 12px; padding-right: 12px; padding-top: 6px; padding-bottom: 6px; border-radius: 6px; border-width: 1px; border-color: #d0cec7; background-color: #f7f5f0; -unity-font-style: bold; }
+.good { color: #3a7d44; }
+.high { color: #8f5e12; }
+.low { color: #b23a2e; }
+.lateral { color: #3f6fb0; }
+.telemetry { flex-direction: row; justify-content: space-between; height: 32px; padding-left: 20px; padding-right: 20px; background-color: rgba(247, 245, 240, 0.94); }
+.telemetry Label { font-size: 13px; -unity-text-align: middle-left; }
+.viewport { flex-grow: 1; }
+.bottom { margin-left: 16px; margin-right: 16px; margin-bottom: 12px; padding: 10px; background-color: #f7f5f0; border-radius: 8px; }
+.camera-row { flex-direction: row; margin-bottom: 6px; align-items: center; }
+.grow { flex-grow: 1; }
+.control-row { flex-direction: row; align-items: center; }
+Button { min-height: 30px; padding-left: 10px; padding-right: 10px; margin: 2px; border-width: 1px; border-color: #d0cec7; border-radius: 5px; background-color: #f7f5f0; color: #1f1f1f; font-size: 13px; }
+Button:hover { background-color: #e7e5df; }
+Button:focus { border-width: 2px; border-color: #2e4a7d; }
+Button:disabled { opacity: 0.55; }
+Button.primary, Button.selected { background-color: #2e4a7d; color: #ffffff; border-color: #2e4a7d; }
+Button.primary:hover, Button.selected:hover { background-color: #233b65; }
+.quiet { background-color: transparent; }
+.papi { width: 190px; padding-left: 4px; }
+.lights { flex-direction: row; align-items: center; }
+.papi-title { font-size: 12px; -unity-font-style: bold; margin-right: 8px; }
+.papi-light { width: 22px; height: 22px; margin-right: 4px; border-radius: 11px; border-width: 1px; border-color: #6b6b6b; -unity-text-align: middle-center; font-size: 11px; -unity-font-style: bold; }
+.white-light { background-color: white; color: #1f1f1f; }
+.red-light { background-color: #b23a2e; color: white; }
+.unavailable-light { background-color: #dedbd4; color: #1f1f1f; }
+.timeline { flex-grow: 1; margin-left: 10px; margin-right: 10px; min-width: 180px; }
+ProgressBar { height: 12px; }
+.unity-progress-bar__progress { background-color: #2e4a7d; }
+.attitude { font-size: 11px; }
+.speeds { align-items: center; }
+.speed-row { flex-direction: row; }
+.speed-row Button { padding-left: 8px; padding-right: 8px; min-width: 42px; }
+.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(247, 245, 240, 0.96); }
+#scenario-menu { background-color: #f7f5f0; }
+.menu-card { width: 560px; max-width: 94%; padding: 24px; }
+.menu-brand { font-size: 34px; letter-spacing: 5px; -unity-font-style: bold; }
+.subtitle { margin-top: 4px; margin-bottom: 20px; color: #6b6b6b; white-space: normal; }
+.section-title { font-size: 20px; -unity-font-style: bold; margin-bottom: 12px; }
+.scenario-list { max-height: 330px; }
+.scenario-choice { height: 52px; padding-left: 14px; align-items: flex-start; justify-content: center; }
+.scenario-title { -unity-font-style: bold; }
+.scenario-summary { font-size: 12px; margin-top: 3px; }
+.menu-actions { flex-direction: row; justify-content: flex-end; margin-top: 12px; }
+.menu-actions Button { min-height: 40px; }
+.disclaimer { color: #6b6b6b; font-size: 11px; white-space: normal; margin-top: 14px; }
+.error { color: #b23a2e; white-space: normal; }
+.help-card { width: 520px; max-width: 94%; padding: 24px; background-color: #f7f5f0; border-width: 1px; border-color: #d0cec7; border-radius: 8px; }
+.help-text { white-space: normal; margin-bottom: 16px; }
+.hidden { display: none; }

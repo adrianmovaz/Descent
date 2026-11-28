@@ -17,9 +17,9 @@ Muestra en tiempo real cómo desviaciones pequeñas, de 1 a 2°, cambian lo que 
  
 Proyecto de la materia Graficación por Computadora en ESCOM-IPN.
 
-## Estado actual: divisiones 1 y 2
+## Estado actual: divisiones 1 a 4
 
-Están implementados el núcleo matemático, los datos de los cinco escenarios y el controlador de reproducción, con pruebas en `Assets/_Project/Tests/EditMode/`. La escena disponible sigue siendo `Assets/Scenes/SampleScene.unity`; la presentación 3D, los menús y los controles de teclado descritos abajo están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
+Están implementados el núcleo matemático, los cinco escenarios, la reproducción, una escena 3D funcional, selección de escenarios, HUD, atajos y cinco cámaras en `Assets/_Project/Scenes/Simulation.unity`, con pruebas en `Assets/_Project/Tests/EditMode/`. La comparación simultánea, edición de parámetros desde la aplicación, panel educativo por escenario y calidad gráfica final están pendientes. Los resultados que el documento técnico declara como completados todavía deben verificarse contra la implementación real.
 
 - `Descent.Core.asmdef` usa `noEngineReferences`: C# puro con `System.Numerics`, sin `UnityEngine`.
 - `ScenarioParameters` define entradas inmutables. El valor predeterminado es una senda de 3°, punto de visada a 300 m, distancia inicial de 8000 m y velocidad de 70 m/s. Los cinco escenarios se expresan con desplazamientos verticales de 0°/±1° y laterales de 0°/±2°.
@@ -40,9 +40,9 @@ Decisiones de la división 1:
 
 ### División 2: datos y reproducción
 
-`Descent.Data` contiene `ScenarioData` y `ScenarioCatalog`. Los assets Correcta, Alta, Baja, Izquierda y Derecha están en `Assets/_Project/ScriptableObjects/Scenarios/`, con sus parámetros y explicaciones educativas. `Assets/_Project/ScriptableObjects/ScenarioCatalog.asset` conserva su orden de presentación para el futuro menú. Para agregar un escenario, usar **Assets → Create → Descent → Scenario**, configurar sus datos y agregarlo al catálogo; no se necesita cambiar código. La conversión `ToParameters()` valida los datos y convierte los grados del Inspector a radianes.
+`Descent.Data` contiene `ScenarioData` y `ScenarioCatalog`. Los assets Correcta, Alta, Baja, Izquierda y Derecha están en `Assets/_Project/ScriptableObjects/Scenarios/`, con sus parámetros y explicaciones educativas. `Assets/_Project/ScriptableObjects/ScenarioCatalog.asset` conserva su orden en el menú. Para agregar un escenario, usar **Assets → Create → Descent → Scenario**, configurar sus datos y agregarlo al catálogo; no se necesita cambiar código. La conversión `ToParameters()` valida los datos y convierte los grados del Inspector a radianes.
 
-`Descent.Orchestration` contiene `SimulationManager`. El prefab `Assets/_Project/Prefabs/SimulationController.prefab` carga Correcta en `Awake`, sin empezar a reproducir. Puede agregarse a una escena y recibir comandos por su API o desde el menú contextual **Simulation** del componente durante Play Mode. Todavía no dibuja objetos ni ofrece interfaz o atajos.
+`Descent.Orchestration` contiene `SimulationManager`. El prefab `Assets/_Project/Prefabs/SimulationController.prefab` carga Correcta en `Awake`, sin empezar a reproducir. Puede agregarse a una escena y recibir comandos por su API o desde el menú contextual **Simulation** del componente durante Play Mode. En la escena Simulation, la presentación y el HUD de las divisiones 3 y 4 proporcionan la visualización y los controles.
 
 | Comando o estado | Comportamiento implementado |
 |---|---|
@@ -64,6 +64,41 @@ La presentación podrá leer `CurrentState`, `Parameters`, `CurrentScenario`, `P
 - `OnSpeedChanged(double)`: cuando cambia la velocidad seleccionada.
 
 Los suscriptores que se conecten después de `Awake` deben leer primero `CurrentState` si `IsLoaded` es verdadero. Sin escenario cargado, leer la instantánea o ejecutar Play, Restart o SetSpeed lanza `InvalidOperationException`; Pause y los pasos automáticos permanecen inactivos.
+
+### División 3: escena 3D funcional
+
+`Simulation.unity` conecta el controlador con `Descent.Presentation`:
+
+- `AircraftView` convierte los vectores y cuaterniones del núcleo a Unity. Interpola entre los dos últimos pasos fijos con Lerp/Slerp y ajusta inmediatamente la posición al cargar, pausar, reiniciar o terminar. `RenderedTimeSeconds` identifica el tiempo interpolado; durante reproducción automática la vista tiene un retardo de hasta un paso fijo frente al último estado. El error geométrico debe compararse con p(t) en ese tiempo renderizado.
+- `PathRenderer` dibuja la trayectoria completa del escenario como una línea continua y la referencia de 3° como segmentos discontinuos. Reconstruye la geometría al cargar o reiniciar, sin acumular puntos por frame. Las líneas se elevan 0.05 m para evitar conflicto con la superficie de la pista. El color sigue el estado vertical y, si está en senda pero descentrado, el lateral.
+- `PAPIController` aplica la lectura de cada luz en orden exterior-interior mediante `MaterialPropertyBlock`; no modifica los materiales compartidos. En el punto de visada apaga las luces y la lectura queda no disponible.
+- En la división 3, `ApproachLabel` mostraba ambos estados y el número de luces blancas/rojas junto a la aeronave y `FollowCamera` proporcionaba una sola vista. La escena actual usa el HUD y `CameraRig` de la división 4; esos dos componentes provisionales se conservan como código, pero ya no se incluyen en la escena.
+
+El entorno provisional usa primitivas de Unity: aeronave de 17 m de envergadura, pista genérica de 2000 × 24 m, marcas de umbral, eje y punto de visada, y terreno de 12000 × 14000 m. Las cuatro unidades PAPI están en z = 300 m, con x = −24, −21, −18 y −15 m. Su colocación visual no cambia el modelo geométrico simplificado del núcleo. Los modelos finales, texturas, bloom y ajuste de visibilidad a 8 km corresponden a la división 7.
+
+Los assets incluyen `AircraftPlaceholder.prefab` y materiales URP. El generador `Descent.Editor.SimulationSceneBuilder.Build` permite reconstruir explícitamente los assets de esta división en un proyecto temporal; sobrescribe su escena, prefab de aeronave y materiales generados. No se ejecuta automáticamente ni se expone en un menú del Editor.
+
+### División 4: cámaras, menú y HUD
+
+La escena arranca con un menú generado desde `ScenarioCatalog`: seleccionar una fila y pulsar **Comenzar aproximación** carga y reproduce ese escenario. La selección predeterminada permite comenzar con un solo clic. El menú y el HUD son capas de UI Toolkit en la misma escena; no se requieren escenas Boot o MainMenu para este flujo.
+
+`HUDController` muestra el estado vertical y lateral por separado, con palabras/iconos y colores, y actualiza altitud, distancia al umbral, desviaciones angulares, cabeceo, rumbo, alabeo, tiempo y velocidad. El PAPI de pantalla usa B/R y un recuento además del color; al terminar muestra «no disponible» y las desviaciones angulares se sustituyen por —. La banda de clasificación vertical sigue siendo distinta de la banda PAPI, como se explicó en la división 1.
+
+Los botones controlan reproducción, pausa, reinicio, cuatro velocidades, cámaras y visibilidad de líneas. El botón **Repetir** al finalizar ejecuta explícitamente Restart y Play. Abrir escenarios o ayuda pausa; cerrar un panel conserva la pausa. Los botones admiten navegación por Tab y activación con Enter, y muestran el foco. `SimulationInput` utiliza Input System sin modificar `Assets/InputSystem_Actions.inputactions`. Los atajos globales se bloquean durante los paneles, salvo H y Esc; Espacio se reserva para reproducción, evitando activar además el botón que tenga foco.
+
+`CameraRig` configura cinco cámaras virtuales y un `CinemachineBrain` con transiciones EaseInOut de 0.3 s, después de interpolar la aeronave. Se añadió Cinemachine **6.6.0**, suministrado con este Editor; se conservaron las versiones de todas las dependencias anteriores y se resolvieron sus dependencias nuevas. Las vistas son:
+
+| Tecla | Vista | Proyección y comportamiento |
+|---|---|---|
+| 1 | Cabina | Perspectiva desde el ojo del piloto; oculta el modelo propio para no obstruir la pista. |
+| 2 | Persecución | Perspectiva desde atrás y arriba; vista inicial. |
+| 3 | Perfil | Ortográfica lateral; encuadra la posición y altura de referencia. |
+| 4 | Planta | Ortográfica cenital con +Z hacia arriba; encuadra la desviación lateral. |
+| 5 | Libre | Perspectiva orbital; arrastre con botón derecho y rueda, incluso en pausa. |
+
+La órbita no responde encima de los controles ni con menús abiertos. `Simulation.uxml`, `Simulation.uss`, `RuntimeTheme.tss` y `SimulationPanel.asset` viven en `Assets/_Project/UI/`. Se adoptó **UI Toolkit**, según el documento técnico, resolviendo el anterior marcador uGUI + TextMeshPro del README. Se usa la fuente predeterminada de UI Toolkit por ahora; las fuentes personalizadas y la escala ajustable desde la aplicación son trabajo posterior.
+
+`SimulationInterfaceBuilder.Build` actualiza explícitamente la escena generada de la división 3 con cámaras e interfaz y pone Simulation primero en Build Settings, preservando las otras escenas. No se ejecuta automáticamente; debe usarse en una copia temporal para no sobrescribir ediciones de escena.
  
 ## Características previstas
  
@@ -78,11 +113,11 @@ Los suscriptores que se conecten después de `Awake` deben leer primero `Current
  
 | Uso | Tecnología |
 |---|---|
-| Motor | Unity [versión LTS] · URP |
+| Motor | Unity 6000.6.4f1 · URP 17.6.0 |
 | Lenguaje | C# |
 | Matemática del núcleo | System.Numerics |
-| Cámaras | Cinemachine |
-| Interfaz | uGUI + TextMeshPro |
+| Cámaras | Cinemachine 6.6.0 |
+| Interfaz | UI Toolkit |
 | Modelado | Blender |
 | Pruebas | Unity Test Framework (NUnit) |
 | Diagramas | PlantUML |
@@ -103,9 +138,11 @@ git clone [URL del repositorio]
 ```
  
 1. Abre la carpeta del proyecto en Unity Hub
-2. Abre `Assets/Scenes/SampleScene.unity` para ver la escena inicial; todavía no ejecuta la simulación.
-3. Para validar el núcleo, los escenarios y la reproducción, ejecuta las pruebas indicadas abajo. Las escenas Boot, MainMenu y Simulation son trabajo pendiente.
-## Controles previstos
+2. Abre `Assets/_Project/Scenes/Simulation.unity`.
+3. Presiona ▶ en Unity. Elige un escenario y pulsa **Comenzar aproximación** en la vista Game.
+4. Usa los botones visibles o los atajos de abajo. Restart vuelve a Idle; Espacio reanuda.
+5. Simulation es la primera escena habilitada para compilación. `SampleScene` se conserva; las escenas Boot y MainMenu siguen pendientes y no son necesarias para el menú actual.
+## Controles implementados
  
 | Tecla | Acción |
 |:---:|---|
@@ -114,9 +151,12 @@ git clone [URL del repositorio]
 | `+` / `−` | Cambiar velocidad |
 | `1` – `5` | Cambiar de cámara |
 | `T` | Mostrar u ocultar senda y traza |
-| `I` | Mostrar u ocultar panel educativo |
+| Botón derecho + arrastre | Orbitar en cámara Libre |
+| Rueda del ratón | Acercar / alejar en cámara Libre |
 | `H` | Ayuda |
 | `Esc` | Volver al menú |
+
+El atajo `I` y el panel educativo por escenario se implementarán en la división 6.
  
 ## Arquitectura
  
@@ -149,6 +189,10 @@ Las pruebas de `Descent.Tests.EditMode` comparan alturas, posiciones, desviacion
 
 Las pruebas de la división 2 verifican además la importación de los assets y el prefab, la edición de parámetros, las transiciones de reproducción, los eventos y la repetición de los cinco escenarios a las cuatro velocidades. Una prueba de ciclo de vida entra temporalmente en Play Mode para verificar `Awake`, `FixedUpdate`, pausa, deshabilitación y avance manual; después vuelve a Edit Mode.
 
+Las pruebas de presentación cargan `Simulation.unity` en Play Mode y comprueban posiciones, interpolación, reinicio, suscripciones, geometría de líneas, patrones PAPI, texto y visibilidad. Una prueba gráfica captura los cinco escenarios y las lecturas PAPI correcta/alta/baja para revisión visual en la carpeta temporal `descent-phase3-review`; al ejecutar con `-nographics`, esa prueba se omite explícitamente. Para incluirla, quitar `-nographics` del comando siguiente.
+
+Las pruebas de interfaz verifican los botones a través de eventos de UI Toolkit, la selección, telemetría, reproducción, paneles, entrada de teclado y las cinco transiciones de cámara. Las capturas de interfaz necesitan un Game View activo y un fin de frame real; se omiten en batch y guardan imágenes en la carpeta temporal `descent-phase4-review`. Para incluir todas las capturas, ejecutar desde el Test Runner del Editor o quitar tanto `-batchmode` como `-nographics` del comando siguiente. El test prepara el Game View en el proyecto de pruebas.
+
 Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta del ejecutable según la instalación):
 
 ```bash
@@ -159,11 +203,15 @@ Para ejecutar en batch, con el proyecto cerrado en el Editor (sustituir la ruta 
   -logFile /tmp/descent-editmode.log
 ```
 
-Las pruebas no requieren montar una escena manualmente. La validación visual y de rendimiento corresponde a las divisiones posteriores.
+Las pruebas no requieren montar una escena manualmente. La medición de rendimiento y la calidad gráfica final corresponden a las divisiones posteriores.
 
 Validación de la división 1 (27 de noviembre de 2026): **71 pruebas aprobadas, 0 fallidas y 0 omitidas**, ejecutadas con Unity 6000.6.4f1 y su Test Runner EditMode. Como el proyecto estaba abierto en el Editor, se ejecutó una copia temporal aislada del núcleo, las pruebas, `Packages/` y `ProjectSettings/`. No se realizó validación visual en esta división.
 
 Validación de la división 2 (27 de noviembre de 2026): **120 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (71 anteriores + 49 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada de los assets del proyecto, `Packages/` y `ProjectSettings/`. Incluye la prueba de ciclo de vida que entra en Play Mode. Se usó `--burst-disable-compilation` porque el enlazador Burst instalado no tiene permiso de ejecución; estos módulos no usan Burst y no se cambiaron sus ajustes ni las versiones de paquetes. Todavía no se realizó validación visual de una escena de simulación.
+
+Validación de la división 3 (27 de noviembre de 2026): **131 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (120 anteriores + 11 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada y gráficos habilitados. Se revisaron capturas renderizadas de los escenarios y primeros planos PAPI: correcta con 2 blancas/2 rojas, alta con 4 blancas y baja con 4 rojas. Se verificaron interpolación, reinicio, reconexión de vistas, texto y líneas. Se mantuvo `--burst-disable-compilation` por la limitación local descrita arriba. Esta revisión valida la escena provisional, sin certificar aún rendimiento ni visibilidad del PAPI a 8 km.
+
+Validación de la división 4 (27 de noviembre de 2026): **143 pruebas aprobadas en total, 0 fallidas y 0 omitidas** (131 anteriores adaptadas al HUD + 12 nuevas), con Unity 6000.6.4f1 en una copia temporal aislada, sin batch y con Game View visible. Se verificaron selección e inicio mediante botones, telemetría, teclado Input System, foco, pausa de paneles, reinicio, finalización, las cinco cámaras, proyecciones, transiciones completadas a los 0.4 s y órbita/zoom en pausa. La prueba de ratón usa un frame del jugador para respetar las coordenadas del Game View. Se revisaron capturas del menú y las cinco vistas con HUD, y el contraste de los colores de texto sobre Papel supera 4.5:1. Se mantuvo `--burst-disable-compilation` por la limitación local anterior; no se certifica todavía el rendimiento final.
  
 ## Documentación
  

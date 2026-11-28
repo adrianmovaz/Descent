@@ -1,0 +1,6 @@
+{
+  "name": "Descent.Editor",
+  "rootNamespace": "Descent.Editor",
+  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration", "Descent.Presentation", "Descent.UI", "Unity.Cinemachine"],
+  "includePlatforms": ["Editor"]
+}

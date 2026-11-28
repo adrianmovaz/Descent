@@ -1,0 +1,5 @@
+{
+  "name": "Descent.UI",
+  "rootNamespace": "Descent.UI",
+  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration", "Descent.Presentation", "Unity.InputSystem"]
+}

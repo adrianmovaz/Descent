@@ -1,0 +1,5 @@
+{
+  "name": "Descent.Presentation",
+  "rootNamespace": "Descent.Presentation",
+  "references": ["Descent.Core", "Descent.Data", "Descent.Orchestration", "Unity.Cinemachine"]
+}

@@ -1,0 +1,89 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Simulation.uss" />
+    <ui:VisualElement name="app" class="app">
+        <ui:VisualElement name="hud" class="hud">
+            <ui:VisualElement class="topbar">
+                <ui:VisualElement class="identity">
+                    <ui:Label text="DESCENT" class="brand" />
+                    <ui:Label name="scenario-name" text="Correcta" class="muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="states">
+                    <ui:Label name="vertical-status" text="✓ En senda" class="status" />
+                    <ui:Label name="lateral-status" text="✓ Centrada" class="status" />
+                </ui:VisualElement>
+                <ui:Label name="playback-state" text="LISTO" class="muted" />
+                <ui:Button name="help-button" text="Ayuda [H]" class="quiet" />
+                <ui:Button name="menu-button" text="Escenarios [Esc]" class="quiet" />
+            </ui:VisualElement>
+            <ui:VisualElement class="telemetry">
+                <ui:Label name="altitude" text="Altitud —" />
+                <ui:Label name="distance" text="Distancia —" />
+                <ui:Label name="vertical-deviation" text="Vertical —" />
+                <ui:Label name="lateral-deviation" text="Lateral —" />
+            </ui:VisualElement>
+            <ui:VisualElement name="viewport" class="viewport" />
+            <ui:VisualElement class="bottom">
+                <ui:VisualElement class="camera-row">
+                    <ui:Button name="camera-0" text="1 Cabina" />
+                    <ui:Button name="camera-1" text="2 Persecución" />
+                    <ui:Button name="camera-2" text="3 Perfil" />
+                    <ui:Button name="camera-3" text="4 Planta" />
+                    <ui:Button name="camera-4" text="5 Libre" />
+                    <ui:VisualElement class="grow" />
+                    <ui:Button name="paths-button" text="Ocultar senda [T]" class="quiet" />
+                </ui:VisualElement>
+                <ui:VisualElement class="control-row">
+                    <ui:VisualElement class="papi">
+                        <ui:VisualElement class="lights">
+                            <ui:Label text="PAPI" class="papi-title" />
+                            <ui:Label name="papi-0" class="papi-light" text="B" />
+                            <ui:Label name="papi-1" class="papi-light" text="B" />
+                            <ui:Label name="papi-2" class="papi-light" text="R" />
+                            <ui:Label name="papi-3" class="papi-light" text="R" />
+                        </ui:VisualElement>
+                        <ui:Label name="papi-reading" class="muted" text="2 blancas / 2 rojas" />
+                    </ui:VisualElement>
+                    <ui:Button name="play-button" text="Reproducir [Espacio]" class="primary" />
+                    <ui:Button name="restart-button" text="Reiniciar [R]" />
+                    <ui:VisualElement class="timeline">
+                        <ui:Label name="simulation-time" class="muted" text="0.0 / 118.6 s" />
+                        <ui:ProgressBar name="progress" title="0.0 / 118.6 s" high-value="100" />
+                        <ui:Label name="attitude" class="muted attitude" text="Cabeceo — · Rumbo — · Alabeo —" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="speeds">
+                        <ui:Label text="Velocidad [− / +]" class="muted" />
+                        <ui:VisualElement class="speed-row">
+                            <ui:Button name="speed-0" text="0.5×" />
+                            <ui:Button name="speed-1" text="1×" />
+                            <ui:Button name="speed-2" text="2×" />
+                            <ui:Button name="speed-3" text="4×" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="scenario-menu" class="overlay">
+            <ui:VisualElement class="menu-card">
+                <ui:Label text="DESCENT" class="menu-brand" />
+                <ui:Label text="Observa la aproximación. Comprende la diferencia." class="subtitle" />
+                <ui:Label text="Elige un escenario" class="section-title" />
+                <ui:ScrollView name="scenario-list" class="scenario-list" />
+                <ui:Label name="menu-error" class="error" />
+                <ui:VisualElement class="menu-actions">
+                    <ui:Button name="resume-button" text="Volver [Esc]" />
+                    <ui:Button name="start-button" text="Comenzar aproximación" class="primary" />
+                </ui:VisualElement>
+                <ui:Label text="Simulación educativa. No sustituye entrenamiento de vuelo." class="disclaimer" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="help-overlay" class="overlay hidden">
+            <ui:VisualElement class="help-card">
+                <ui:Label text="Controles" class="section-title" />
+                <ui:Label text="Espacio    Reproducir / pausar&#10;R               Reiniciar&#10;− / +          Cambiar velocidad&#10;1 — 5        Cambiar cámara&#10;T               Mostrar / ocultar senda y trayectoria&#10;H               Abrir / cerrar esta ayuda&#10;Esc           Volver a escenarios / cerrar panel" class="help-text" />
+                <ui:Label text="Cámara libre: arrastra con el botón derecho del ratón para orbitar y usa la rueda para acercar o alejar." class="help-text" />
+                <ui:Label text="El PAPI informa la senda vertical. La desviación lateral se clasifica por separado. B = blanca, R = roja." class="help-text" />
+                <ui:Button name="close-help-button" text="Cerrar ayuda [H / Esc]" class="primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

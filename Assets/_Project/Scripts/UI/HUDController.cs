@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using Descent.Core;
+using Descent.Data;
+using Descent.Orchestration;
+using Descent.Presentation;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Descent.UI
+{
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class HUDController : SimulationObserver
+    {
+        [SerializeField] private ScenarioCatalog catalog;
+        [SerializeField] private CameraRig cameras;
+        [SerializeField] private PathRenderer paths;
+        private readonly List<(Button button, Action action)> bindings = new List<(Button, Action)>();
+        private static readonly double[] Speeds = { 0.5, 1, 2, 4 };
+        private VisualElement root;
+        private int selectedScenario;
+        public bool MenuOpen { get; private set; } = true;
+        public bool HelpOpen { get; private set; }
+        public bool PathsVisible { get; private set; } = true;
+        public VisualElement Root => root;
+
+        protected override void OnEnable()
+        {
+            root = GetComponent<UIDocument>().rootVisualElement;
+            root.pickingMode = PickingMode.Ignore;
+            root.Q("app").pickingMode = PickingMode.Ignore;
+            root.Q("hud").pickingMode = PickingMode.Ignore;
+            root.Q("viewport").pickingMode = PickingMode.Ignore;
+            PopulateScenarios();
+            Bind("play-button", TogglePlayback);
+            Bind("restart-button", Restart);
+            Bind("paths-button", TogglePaths);
+            Bind("menu-button", ToggleMenu);
+            Bind("resume-button", CloseMenu);
+            Bind("start-button", StartSelectedScenario);
+            Bind("help-button", ToggleHelp);
+            Bind("close-help-button", ToggleHelp);
+            for (int i = 0; i < 5; i++)
+            {
+                CameraView view = (CameraView)i;
+                Bind("camera-" + i, () => cameras.Select(view));
+            }
+            for (int i = 0; i < Speeds.Length; i++)
+            {
+                double speed = Speeds[i];
+                Bind("speed-" + i, () => simulation.SetSpeed(speed));
+            }
+            root.RegisterCallback<KeyDownEvent>(SuppressShortcut, TrickleDown.TrickleDown);
+            root.RegisterCallback<KeyUpEvent>(SuppressShortcut, TrickleDown.TrickleDown);
+            simulation.OnSpeedChanged += SpeedChanged;
+            cameras.OnCameraChanged += CameraChanged;
+            base.OnEnable();
+            RefreshVisibility();
+            CameraChanged(cameras.SelectedView);
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            simulation.OnSpeedChanged -= SpeedChanged;
+            cameras.OnCameraChanged -= CameraChanged;
+            foreach (var binding in bindings) binding.button.clicked -= binding.action;
+            bindings.Clear();
+            root?.UnregisterCallback<KeyDownEvent>(SuppressShortcut, TrickleDown.TrickleDown);
+            root?.UnregisterCallback<KeyUpEvent>(SuppressShortcut, TrickleDown.TrickleDown);
+        }
+
+        private void Bind(string name, Action action)
+        {
+            Button button = root.Q<Button>(name);
+            button.clicked += action;
+            bindings.Add((button, action));
+        }
+
+        private void PopulateScenarios()
+        {
+            ScrollView list = root.Q<ScrollView>("scenario-list");
+            list.Clear();
+            root.Q<Button>("start-button").SetEnabled(catalog != null && catalog.Count > 0);
+            if (catalog == null || catalog.Count == 0)
+            {
+                root.Q<Label>("menu-error").text = "No hay escenarios disponibles en el catálogo.";
+                return;
+            }
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                int index = i;
+                ScenarioData scenario = catalog[i];
+                if (scenario == null) continue;
+                var button = new Button { name = "scenario-" + i };
+                button.AddToClassList("scenario-choice");
+                var title = new Label(scenario.DisplayName);
+                title.AddToClassList("scenario-title");
+                button.Add(title);
+                var summary = new Label();
+                summary.AddToClassList("scenario-summary");
+                try
+                {
+                    ScenarioParameters parameters = scenario.ToParameters();
+                    summary.text = $"Vertical {TelemetryFormatter.Angle(parameters.VerticalOffsetRadians)} · Lateral {TelemetryFormatter.Angle(parameters.LateralOffsetRadians)}";
+                }
+                catch (ArgumentException)
+                {
+                    summary.text = "Parámetros inválidos. Revisa el escenario.";
+                    button.SetEnabled(false);
+                }
+                button.Add(summary);
+                Action choose = () => SelectScenario(index);
+                button.clicked += choose;
+                bindings.Add((button, choose));
+                list.Add(button);
+            }
+            SelectScenario(Mathf.Clamp(selectedScenario, 0, Math.Max(0, catalog.Count - 1)));
+        }
+
+        public void SelectScenario(int index)
+        {
+            if (index < 0 || index >= catalog.Count) throw new ArgumentOutOfRangeException(nameof(index));
+            selectedScenario = index;
+            for (int i = 0; i < catalog.Count; i++)
+                root.Q<Button>("scenario-" + i)?.EnableInClassList("selected", i == index);
+        }
+
+        public void StartSelectedScenario()
+        {
+            try
+            {
+                simulation.LoadScenario(catalog[selectedScenario]);
+                simulation.Play();
+                CloseMenu();
+            }
+            catch (ArgumentException)
+            {
+                root.Q<Label>("menu-error").text = "No se pudo cargar el escenario. Revisa sus parámetros.";
+            }
+        }
+
+        public void TogglePlayback()
+        {
+            if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
+            if (simulation.PlaybackState == SimulationPlaybackState.Playing) simulation.Pause();
+            else
+            {
+                if (simulation.PlaybackState == SimulationPlaybackState.Finished) simulation.Restart();
+                simulation.Play();
+            }
+        }
+
+        public void Restart()
+        {
+            if (!MenuOpen && !HelpOpen && simulation.IsLoaded) simulation.Restart();
+        }
+
+        public void ChangeSpeed(int direction)
+        {
+            if (MenuOpen || HelpOpen || !simulation.IsLoaded) return;
+            int current = Array.IndexOf(Speeds, simulation.Speed);
+            simulation.SetSpeed(Speeds[Mathf.Clamp(current + Math.Sign(direction), 0, Speeds.Length - 1)]);
+        }
+
+        public void TogglePaths()
+        {
+            if (MenuOpen || HelpOpen) return;
+            PathsVisible = !PathsVisible;
+            paths.SetVisible(PathsVisible);
+            root.Q<Button>("paths-button").text = PathsVisible ? "Ocultar senda [T]" : "Mostrar senda [T]";
+        }
+
+        public void ToggleMenu()
+        {
+            if (HelpOpen) { ToggleHelp(); return; }
+            if (MenuOpen) CloseMenu();
+            else
+            {
+                simulation.Pause();
+                MenuOpen = true;
+                RefreshVisibility();
+                root.Q<Button>("start-button").Focus();
+            }
+        }
+
+        public void CloseMenu()
+        {
+            if (!simulation.IsLoaded) return;
+            MenuOpen = false;
+            RefreshVisibility();
+            root.Q<Button>("play-button").Focus();
+        }
+
+        public void ToggleHelp()
+        {
+            HelpOpen = !HelpOpen;
+            if (HelpOpen) simulation.Pause();
+            RefreshVisibility();
+            if (HelpOpen) root.Q<Button>("close-help-button").Focus();
+            else root.Q<Button>(MenuOpen ? "start-button" : "play-button").Focus();
+        }
+
+        private void RefreshVisibility()
+        {
+            root.Q("scenario-menu").EnableInClassList("hidden", !MenuOpen);
+            root.Q("help-overlay").EnableInClassList("hidden", !HelpOpen);
+            root.Q<Button>("resume-button").SetEnabled(simulation.IsLoaded);
+        }
+
+        protected override void StateUpdated(AircraftState state, ApproachStatus status)
+        {
+            if (root == null) return;
+            root.Q<Label>("scenario-name").text = simulation.CurrentScenario.DisplayName;
+            Label vertical = root.Q<Label>("vertical-status");
+            Label lateral = root.Q<Label>("lateral-status");
+            vertical.text = TelemetryFormatter.Vertical(status.Vertical);
+            lateral.text = TelemetryFormatter.Lateral(status.Lateral);
+            vertical.EnableInClassList("good", status.Vertical == VerticalStatus.OnSlope);
+            vertical.EnableInClassList("high", status.Vertical == VerticalStatus.High);
+            vertical.EnableInClassList("low", status.Vertical == VerticalStatus.Low);
+            lateral.EnableInClassList("good", status.Lateral == LateralStatus.Centered);
+            lateral.EnableInClassList("lateral", status.Lateral != LateralStatus.Centered);
+            root.Q<Label>("altitude").text = "Altitud " + TelemetryFormatter.Number(state.Trajectory.HeightMetres) + " m";
+            root.Q<Label>("distance").text = "Al umbral " + TelemetryFormatter.Number(state.DistanceMetres, 0) + " m";
+            root.Q<Label>("vertical-deviation").text = "Desviación vertical " + TelemetryFormatter.Angle(state.Measurements?.VerticalDeviationRadians);
+            root.Q<Label>("lateral-deviation").text = "Desviación lateral " + TelemetryFormatter.Angle(state.Measurements?.LateralDeviationRadians);
+            root.Q<Label>("attitude").text = TelemetryFormatter.Attitude(state.Orientation);
+            ProgressBar progress = root.Q<ProgressBar>("progress");
+            progress.value = (float)(100 * state.TimeSeconds / simulation.Parameters.DurationSeconds);
+            progress.title = string.Empty;
+            root.Q<Label>("simulation-time").text = TelemetryFormatter.Number(state.TimeSeconds) + " / " + TelemetryFormatter.Number(simulation.Parameters.DurationSeconds) + " s";
+            root.Q<Label>("papi-reading").text = state.Papi.HasValue
+                ? $"{state.Papi.Value.WhiteLightCount} blancas / {state.Papi.Value.RedLightCount} rojas" : "PAPI no disponible";
+            for (int i = 0; i < 4; i++)
+            {
+                Label light = root.Q<Label>("papi-" + i);
+                bool available = state.Papi.HasValue;
+                bool white = available && state.Papi.Value.IsWhite(i);
+                light.text = !available ? "—" : white ? "B" : "R";
+                light.EnableInClassList("white-light", available && white);
+                light.EnableInClassList("red-light", available && !white);
+                light.EnableInClassList("unavailable-light", !available);
+            }
+            RefreshPlayback();
+        }
+
+        protected override void PlaybackChanged(SimulationPlaybackState state) => RefreshPlayback();
+        private void SpeedChanged(double speed) => RefreshPlayback();
+
+        private void RefreshPlayback()
+        {
+            if (root == null) return;
+            SimulationPlaybackState state = simulation.PlaybackState;
+            root.Q<Label>("playback-state").text = state == SimulationPlaybackState.Playing ? "REPRODUCIENDO"
+                : state == SimulationPlaybackState.Paused ? "PAUSA" : state == SimulationPlaybackState.Finished ? "FINALIZADO" : "LISTO";
+            root.Q<Button>("play-button").text = state == SimulationPlaybackState.Playing ? "Pausar [Espacio]"
+                : state == SimulationPlaybackState.Finished ? "Repetir [Espacio]" : "Reproducir [Espacio]";
+            for (int i = 0; i < Speeds.Length; i++) root.Q<Button>("speed-" + i).EnableInClassList("selected", Speeds[i] == simulation.Speed);
+        }
+
+        private void CameraChanged(CameraView view)
+        {
+            for (int i = 0; i < 5; i++) root.Q<Button>("camera-" + i).EnableInClassList("selected", i == (int)view);
+        }
+
+        public bool PointerOverControls(Vector2 screenPosition)
+        {
+            if (root?.panel == null) return false;
+            Vector2 point = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
+            return root.panel.Pick(point) != null;
+        }
+
+        private static bool IsShortcut(KeyCode code) => code == KeyCode.Space || code == KeyCode.R || code == KeyCode.T
+            || code == KeyCode.H || code == KeyCode.Escape || code == KeyCode.Minus || code == KeyCode.Equals
+            || code == KeyCode.Plus || code == KeyCode.KeypadPlus || code == KeyCode.KeypadMinus
+            || (code >= KeyCode.Alpha1 && code <= KeyCode.Alpha5);
+
+        private static void SuppressShortcut(KeyDownEvent evt)
+        {
+            if (IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
+        }
+
+        private static void SuppressShortcut(KeyUpEvent evt)
+        {
+            if (IsShortcut(evt.keyCode)) evt.StopImmediatePropagation();
+        }
+    }
+}
