@@ -147,7 +147,7 @@ El modelo J-01, sus mapas y la escenografía son originales del proyecto, genera
 
 ### Uso de Herramientas de IA
 
-Codex (OpenAI) asistió en código C#, pruebas, scripts Blender Python, generación procedural de modelos y texturas, iluminación, diagnóstico, builds y actualización documental. La documentación original también declara apoyo de Claude (Anthropic) en redacción, organización, diagramas y consulta de fuentes. No se usó generación de imágenes por difusión para los assets descritos; sí existe asistencia de IA en el código que produce los recursos visuales. El documento técnico detalla alcance, contribuciones y responsabilidad del integrante.
+Codex (OpenAI) asistió en código C#, pruebas, scripts Blender Python, diagnóstico y builds. La documentación original también declara apoyo de Claude (Anthropic) en redacción, organización y consulta de fuentes. No se usó generación de imágenes por difusión para los assets descritos; sí existe asistencia de IA en el código que produce los recursos visuales. El documento técnico detalla alcance, contribuciones y responsabilidad del integrante.
 
 ### Entregables académicos por aportar
 
