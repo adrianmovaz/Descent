@@ -1,0 +1,15 @@
+@startsalt
+{
+ Elige un escenario
+ {T
+ Correcta | Vertical 0° / Lateral 0°
+ Alta | Vertical +1° / Lateral 0°
+ Baja | Vertical -1° / Lateral 0°
+ Izquierda | Vertical 0° / Lateral -2°
+ Derecha | Vertical 0° / Lateral +2°
+ }
+ [ ] Comparar dos aproximaciones (A y B)
+ Escenario B: ^Alta^
+ [Comenzar aproximación]
+}
+@endsalt

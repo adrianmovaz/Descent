@@ -1,0 +1,52 @@
+@startuml
+package Core {
+ class ScenarioParameters
+ class TrajectoryGenerator
+ class DeviationAnalyzer
+ class ApproachClassifier
+ class PapiModel
+ class ApproachEvaluator
+ class AircraftState
+ class SimulationClock
+}
+package Data {
+ class ScenarioData
+ class ScenarioCatalog
+}
+package Orchestration {
+ class SimulationManager
+ class ComparisonManager
+}
+package Presentation {
+ class AircraftView
+ class PathRenderer
+ class PAPIController
+ class CameraRig
+ class TimeOfDayController
+}
+package UI {
+ class HUDController
+ class SimulationInput
+ class ScenarioParameterInput
+}
+ScenarioCatalog o-- ScenarioData
+ScenarioData --> ScenarioParameters : instantánea
+ApproachEvaluator --> TrajectoryGenerator
+ApproachEvaluator --> DeviationAnalyzer
+ApproachEvaluator --> ApproachClassifier
+ApproachEvaluator --> PapiModel
+ApproachEvaluator --> AircraftState
+SimulationManager --> ApproachEvaluator
+SimulationManager --> SimulationClock
+ComparisonManager o-- SimulationManager : A y B
+ComparisonManager --> SimulationClock : reloj compartido
+HUDController --> SimulationManager : comandos
+HUDController --> ComparisonManager : comandos
+SimulationInput --> HUDController
+HUDController --> ScenarioParameterInput
+AircraftView --> SimulationManager : estado
+PathRenderer --> SimulationManager : estado
+PAPIController --> SimulationManager : lectura A
+CameraRig --> AircraftView : seguimiento
+HUDController --> TimeOfDayController : ambiente
+@enduml

@@ -1,0 +1,13 @@
+@startsalt
+{
+ A: Correcta | En senda / Centrada | [Ayuda] | [Escenarios]
+ Altitud / distancia / desviaciones A
+ B: Alta | Alta / Centrada | PAPI B: B B B B
+ ==
+ Vista compartida con etiquetas A y B
+ ==
+ [Cabina] | [Persecución] | [Perfil] | [Planta] | [Libre]
+ PAPI A: B B R R | [Reproducir] | [Reiniciar]
+ [0.5x] | [1x] | [2x] | [4x]
+}
+@endsalt

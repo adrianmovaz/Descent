@@ -66,6 +66,35 @@ namespace Descent.Tests.EditMode
 
         private string Text(string name) => hud.Root.Q<Label>(name).text;
 
+        [UnityTest]
+        public IEnumerator EveryScenarioHasReadableStatusAndPapiWithoutRelyingOnColor()
+        {
+            hud.CloseMenu();
+            foreach (string scenario in new[] { "Correcta", "Alta", "Baja", "Izquierda", "Derecha" })
+            {
+                manager.LoadScenario(ScenarioTestAssets.Load(scenario));
+                yield return null;
+                foreach (string name in new[] { "vertical-status", "lateral-status", "papi-0", "papi-1", "papi-2", "papi-3" })
+                {
+                    var label = hud.Root.Q<Label>(name);
+                    Assert.That(label.text, Is.Not.Empty, scenario + " / " + name + " requires a text cue");
+                    if (name.StartsWith("papi-")) Assert.That(label.text, Is.EqualTo("B").Or.EqualTo("R"));
+                    double foreground = RelativeLuminance(label.resolvedStyle.color);
+                    double background = RelativeLuminance(label.resolvedStyle.backgroundColor);
+                    double contrast = (System.Math.Max(foreground, background) + .05) /
+                        (System.Math.Min(foreground, background) + .05);
+                    Assert.That(label.resolvedStyle.backgroundColor.a, Is.EqualTo(1).Within(.001), "Opaque status surface");
+                    Assert.That(contrast, Is.GreaterThanOrEqualTo(4.5), scenario + " / " + name + " text contrast");
+                }
+            }
+        }
+
+        private static double RelativeLuminance(Color color)
+        {
+            double Linear(double value) => value <= .04045 ? value / 12.92 : System.Math.Pow((value + .055) / 1.055, 2.4);
+            return .2126 * Linear(color.r) + .7152 * Linear(color.g) + .0722 * Linear(color.b);
+        }
+
         [Test]
         public void ScenarioSelectionAndStartButtonsLoadSelectedApproachInTwoActions()
         {

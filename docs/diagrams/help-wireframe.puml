@@ -1,0 +1,14 @@
+@startsalt
+{
+ Controles
+ Espacio: reproducir / pausar
+ R: reiniciar. + / -: velocidad.
+ 1-5: cámaras. T: trayectorias.
+ I: aprender. P: parámetros. L: ambiente.
+ F2: escala. H / Esc: cerrar.
+ Botón derecho / rueda: órbita y zoom en Libre.
+ PAPI informa desviación vertical.
+ El estado lateral se clasifica por separado.
+ [Cerrar ayuda]
+}
+@endsalt

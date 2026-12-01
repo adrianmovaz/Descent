@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor Estudiante
+rectangle Descent {
+ usecase "Elegir escenario" as Scenario
+ usecase "Reproducir / pausar / reiniciar" as Playback
+ usecase "Cambiar cámara y guías" as Camera
+ usecase "Comparar A/B" as Compare
+ usecase "Editar parámetros" as Parameters
+ usecase "Consultar explicación y ayuda" as Learn
+ usecase "Ajustar hora y escala" as Environment
+}
+Estudiante --> Scenario
+Estudiante --> Playback
+Estudiante --> Camera
+Estudiante --> Compare
+Estudiante --> Parameters
+Estudiante --> Learn
+Estudiante --> Environment
+Compare ..> Scenario : selección A y B
+@enduml

@@ -2,7 +2,7 @@
  
 **滑走路への進入を 3D で可視化する教育用シミュレーション**
  
-[English](README.md) · [Español](README.es.md) · 日本語
+[English](basicinfo_EN.md) · [Español](README.md) · 日本語
  
 ![Unity](https://img.shields.io/badge/Unity-LTS-000000?logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
@@ -23,18 +23,18 @@ ESCOM-IPN「コンピュータグラフィックス」の課題として開発�
 - **2 軸の分類** — 垂直（適正 / 高め / 低め）と横方向（中央 / 左 / 右）を独立して判定
 - **PAPI 灯火** — 航空機の位置に応じて 4 つの灯火が白・赤に変化
 - **5 つのカメラ** — コックピット、追従、側面、平面、フリー
-- **比較モード** — 2 つの軌道を同期して並べて表示
+- **比較モード** — 2 つの軌道を同期して同じ画面に重ねて表示
 - **再生コントロール** — 0.5× 〜 4× の速度変更、一時停止、リスタート
 - **アクセシビリティ** — 状態は色だけでなく、アイコンとテキストでも表示
 ## 技術スタック
  
 | 用途 | 技術 |
 |---|---|
-| エンジン | Unity [LTS バージョン] · URP |
+| エンジン | Unity 6000.6.4f1 · URP 17.6.0 |
 | 言語 | C# |
 | 中核の数学 | System.Numerics |
 | カメラ | Cinemachine |
-| UI | uGUI + TextMeshPro |
+| UI | UI Toolkit |
 | モデリング | Blender |
 | テスト | Unity Test Framework (NUnit) |
 | 図 | PlantUML |
@@ -44,18 +44,18 @@ ESCOM-IPN「コンピュータグラフィックス」の課題として開発�
  
 ### 必要環境
  
-- Unity [LTS バージョン]
+- Unity 6000.6.4f1
 - Git LFS
-- Windows 10 以降（WebGL は任意）
+- macOS 12 以降・Apple Silicon（WebGL は将来の任意対応）
 ### セットアップ
  
 ```bash
 git lfs install
-git clone [リポジトリの URL]
+git clone https://github.com/adrianmovaz/Descent.git
 ```
  
 1. Unity Hub でプロジェクトフォルダを開く
-2. `Assets/_Project/Scenes/Boot` を開く
+2. `Assets/_Project/Scenes/Simulation.unity` を開く
 3. ▶ で再生
 ## 操作方法
  
@@ -81,7 +81,7 @@ git clone [リポジトリの URL]
  
 ```
 Assets/_Project/
-├── Scenes/                 Boot, MainMenu, Simulation
+├── Scenes/                 Simulation.unity（メニューを含む）
 ├── Scripts/
 │   ├── Core/               軌道・偏差・分類（純粋な C#）
 │   ├── Data/               ScenarioData
@@ -101,7 +101,7 @@ Unity → **Window › General › Test Runner › EditMode › Run All**
  
 ## ドキュメント
  
-要件定義、4+1 アーキテクチャ、数理モデル、UI 設計を含む技術文書は [`docs/`](docs/) にあります（日本語・英語・スペイン語）。
+要件定義、4+1 アーキテクチャ、数理モデル、UI 設計を含む技術文書は [`docs/`](docs/) にあります（技術文書はスペイン語）。
  
 ## 注意事項
  

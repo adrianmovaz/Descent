@@ -1,0 +1,15 @@
+@startsalt
+{
+ DESCENT
+ Observa la aproximación. Comprende la diferencia.
+ ==
+ {T
+ Correcta | Alta | Baja | Izquierda | Derecha
+ }
+ [ ] Comparar dos aproximaciones (A y B)
+ Escenario B: ^Alta^
+ [Parámetros] | [Aprender] | [Ambiente]
+ [100%] | [125%] | [150%]
+ [Comenzar aproximación]
+}
+@endsalt

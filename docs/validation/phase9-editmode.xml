@@ -1,0 +1,1468 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="214" result="Passed" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.6346695">
+  <test-suite type="TestSuite" id="1000" name="Descent" fullname="Descent" runstate="Runnable" testcasecount="214" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.634670" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1258" name="Descent.Tests.EditMode.dll" fullname="/private/var/folders/pw/z43jnht506jbf7jkbw6j474m0000gn/T/descent-phase9-0cejhhqy/Library/ScriptAssemblies/Descent.Tests.EditMode.dll" runstate="Runnable" testcasecount="214" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.624909" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34455" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1259" name="Descent" fullname="Descent" runstate="Runnable" testcasecount="214" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.623933" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1260" name="Tests" fullname="Descent.Tests" runstate="Runnable" testcasecount="214" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.623425" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1261" name="EditMode" fullname="Descent.Tests.EditMode" runstate="Runnable" testcasecount="214" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:17:48Z" duration="150.623102" total="214" passed="214" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="ClassificationAndPapiTests" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.033600" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1014" name="ClassifierDetectsSmallExcursionsBeyondEitherBoundary" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifierDetectsSmallExcursionsBeyondEitherBoundary" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.009977" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1012" name="ClassifierDetectsSmallExcursionsBeyondEitherBoundary(1)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifierDetectsSmallExcursionsBeyondEitherBoundary(1)" methodname="ClassifierDetectsSmallExcursionsBeyondEitherBoundary" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="218324732" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.006287" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="ClassifierDetectsSmallExcursionsBeyondEitherBoundary(-1)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifierDetectsSmallExcursionsBeyondEitherBoundary(-1)" methodname="ClassifierDetectsSmallExcursionsBeyondEitherBoundary" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="596531062" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1011" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.009119" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,0,OnSlope,Centered)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,0,OnSlope,Centered)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1564630122" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000688" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(0.3d,0.5d,OnSlope,Centered)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(0.3d,0.5d,OnSlope,Centered)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="636682018" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000138" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(-0.3d,-0.5d,OnSlope,Centered)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(-0.3d,-0.5d,OnSlope,Centered)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1744888345" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(0.31d,0,High,Centered)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(0.31d,0,High,Centered)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1743909044" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000080" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(-0.31d,0,Low,Centered)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(-0.31d,0,Low,Centered)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1659156552" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,0.51d,OnSlope,Right)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,0.51d,OnSlope,Right)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1269180883" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,-0.51d,OnSlope,Left)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(0,-0.51d,OnSlope,Left)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1325198955" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000059" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(1,-2,High,Left)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(1,-2,High,Left)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="789443996" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="ClassifiesBothAxesIndependentlyWithInclusiveLimits(-1,2,Low,Right)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.ClassifiesBothAxesIndependentlyWithInclusiveLimits(-1,2,Low,Right)" methodname="ClassifiesBothAxesIndependentlyWithInclusiveLimits" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="838325409" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1015" name="CustomClassificationTolerancesAreUsed" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.CustomClassificationTolerancesAreUsed" methodname="CustomClassificationTolerancesAreUsed" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1138653888" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1026" name="EachPapiTransitionIsRedAtEqualityAndWhiteAbove" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.EachPapiTransitionIsRedAtEqualityAndWhiteAbove" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001898" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1022" name="EachPapiTransitionIsRedAtEqualityAndWhiteAbove(0,150)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.EachPapiTransitionIsRedAtEqualityAndWhiteAbove(0,150)" methodname="EachPapiTransitionIsRedAtEqualityAndWhiteAbove" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1548618138" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000914" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="EachPapiTransitionIsRedAtEqualityAndWhiteAbove(1,170)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.EachPapiTransitionIsRedAtEqualityAndWhiteAbove(1,170)" methodname="EachPapiTransitionIsRedAtEqualityAndWhiteAbove" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1564023653" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="EachPapiTransitionIsRedAtEqualityAndWhiteAbove(2,190)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.EachPapiTransitionIsRedAtEqualityAndWhiteAbove(2,190)" methodname="EachPapiTransitionIsRedAtEqualityAndWhiteAbove" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="398509777" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="EachPapiTransitionIsRedAtEqualityAndWhiteAbove(3,210)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.EachPapiTransitionIsRedAtEqualityAndWhiteAbove(3,210)" methodname="EachPapiTransitionIsRedAtEqualityAndWhiteAbove" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1384890946" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1027" name="HudOnSlopeCanCoexistWithThreeWhitePapiLights" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.HudOnSlopeCanCoexistWithThreeWhitePapiLights" methodname="HudOnSlopeCanCoexistWithThreeWhitePapiLights" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="673798637" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001436" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1021" name="PapiIndicationsAndLightOrderMatchDocument" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001457" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1016" name="PapiIndicationsAndLightOrderMatchDocument(2,0,VeryLow)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument(2,0,VeryLow)" methodname="PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="871141976" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000292" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="PapiIndicationsAndLightOrderMatchDocument(2.7d,1,SlightlyLow)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument(2.7d,1,SlightlyLow)" methodname="PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1854018512" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="PapiIndicationsAndLightOrderMatchDocument(3,2,OnSlope)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument(3,2,OnSlope)" methodname="PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1612584205" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000044" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="PapiIndicationsAndLightOrderMatchDocument(3.3d,3,SlightlyHigh)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument(3.3d,3,SlightlyHigh)" methodname="PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1502176697" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000041" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="PapiIndicationsAndLightOrderMatchDocument(4,4,VeryHigh)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiIndicationsAndLightOrderMatchDocument(4,4,VeryHigh)" methodname="PapiIndicationsAndLightOrderMatchDocument" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1435289440" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000039" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1030" name="PapiRejectsInvalidLightIndices" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiRejectsInvalidLightIndices" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001711" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1028" name="PapiRejectsInvalidLightIndices(-1)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiRejectsInvalidLightIndices(-1)" methodname="PapiRejectsInvalidLightIndices" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="1106227114" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001135" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="PapiRejectsInvalidLightIndices(4)" fullname="Descent.Tests.EditMode.ClassificationAndPapiTests.PapiRejectsInvalidLightIndices(4)" methodname="PapiRejectsInvalidLightIndices" classname="Descent.Tests.EditMode.ClassificationAndPapiTests" runstate="Runnable" seed="281057103" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000036" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1031" name="ClockAndValidationTests" fullname="Descent.Tests.EditMode.ClockAndValidationTests" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.006415" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1038" name="ClockClampsAtDurationAndRemainsFinishedUntilReset" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockClampsAtDurationAndRemainsFinishedUntilReset" methodname="ClockClampsAtDurationAndRemainsFinishedUntilReset" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1306001424" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000428" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1044" name="ClockRejectsUnsupportedSpeeds" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001093" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1039" name="ClockRejectsUnsupportedSpeeds(0)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds(0)" methodname="ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1666234146" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000196" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="ClockRejectsUnsupportedSpeeds(-1)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds(-1)" methodname="ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1810566296" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000030" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="ClockRejectsUnsupportedSpeeds(3)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds(3)" methodname="ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1710580936" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1042" name="ClockRejectsUnsupportedSpeeds(double.NaN)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds(double.NaN)" methodname="ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1847618808" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000026" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="ClockRejectsUnsupportedSpeeds(double.PositiveInfinity)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.ClockRejectsUnsupportedSpeeds(double.PositiveInfinity)" methodname="ClockRejectsUnsupportedSpeeds" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1666499969" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000024" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1036" name="FiftyFixedStepsAdvanceAtSelectedSpeed" fullname="Descent.Tests.EditMode.ClockAndValidationTests.FiftyFixedStepsAdvanceAtSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000935" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1032" name="FiftyFixedStepsAdvanceAtSelectedSpeed(0.5d,0.5d)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.FiftyFixedStepsAdvanceAtSelectedSpeed(0.5d,0.5d)" methodname="FiftyFixedStepsAdvanceAtSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1624516856" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000117" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="FiftyFixedStepsAdvanceAtSelectedSpeed(1,1)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.FiftyFixedStepsAdvanceAtSelectedSpeed(1,1)" methodname="FiftyFixedStepsAdvanceAtSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="597105338" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000023" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="FiftyFixedStepsAdvanceAtSelectedSpeed(2,2)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.FiftyFixedStepsAdvanceAtSelectedSpeed(2,2)" methodname="FiftyFixedStepsAdvanceAtSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1514353085" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1035" name="FiftyFixedStepsAdvanceAtSelectedSpeed(4,4)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.FiftyFixedStepsAdvanceAtSelectedSpeed(4,4)" methodname="FiftyFixedStepsAdvanceAtSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="350764409" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000020" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1054" name="InvalidPhysicalParametersAreRejected" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidPhysicalParametersAreRejected" methodname="InvalidPhysicalParametersAreRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="461382731" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000387" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1049" name="InvalidTimeInputsAreRejectedWithoutChangingClock" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidTimeInputsAreRejectedWithoutChangingClock" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000924" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1045" name="InvalidTimeInputsAreRejectedWithoutChangingClock(-1)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidTimeInputsAreRejectedWithoutChangingClock(-1)" methodname="InvalidTimeInputsAreRejectedWithoutChangingClock" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="695503382" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000186" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="InvalidTimeInputsAreRejectedWithoutChangingClock(double.NaN)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidTimeInputsAreRejectedWithoutChangingClock(double.NaN)" methodname="InvalidTimeInputsAreRejectedWithoutChangingClock" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1688936228" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000034" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1047" name="InvalidTimeInputsAreRejectedWithoutChangingClock(double.PositiveInfinity)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidTimeInputsAreRejectedWithoutChangingClock(double.PositiveInfinity)" methodname="InvalidTimeInputsAreRejectedWithoutChangingClock" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1107836806" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="InvalidTimeInputsAreRejectedWithoutChangingClock(double.NegativeInfinity)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.InvalidTimeInputsAreRejectedWithoutChangingClock(double.NegativeInfinity)" methodname="InvalidTimeInputsAreRejectedWithoutChangingClock" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1755865753" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1055" name="MissingParametersAreRejected" fullname="Descent.Tests.EditMode.ClockAndValidationTests.MissingParametersAreRejected" methodname="MissingParametersAreRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="192880752" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1053" name="NonFiniteGeometryIsRejected" fullname="Descent.Tests.EditMode.ClockAndValidationTests.NonFiniteGeometryIsRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001179" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1050" name="NonFiniteGeometryIsRejected(double.NaN)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.NonFiniteGeometryIsRejected(double.NaN)" methodname="NonFiniteGeometryIsRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="672758674" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000397" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="NonFiniteGeometryIsRejected(double.PositiveInfinity)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.NonFiniteGeometryIsRejected(double.PositiveInfinity)" methodname="NonFiniteGeometryIsRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="1443885483" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000085" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="NonFiniteGeometryIsRejected(double.NegativeInfinity)" fullname="Descent.Tests.EditMode.ClockAndValidationTests.NonFiniteGeometryIsRejected(double.NegativeInfinity)" methodname="NonFiniteGeometryIsRejected" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="69530519" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000087" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1037" name="SpeedChangesAccumulateAndResetPreservesSelectedSpeed" fullname="Descent.Tests.EditMode.ClockAndValidationTests.SpeedChangesAccumulateAndResetPreservesSelectedSpeed" methodname="SpeedChangesAccumulateAndResetPreservesSelectedSpeed" classname="Descent.Tests.EditMode.ClockAndValidationTests" runstate="Runnable" seed="730871389" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1056" name="ComparisonManagerTests" fullname="Descent.Tests.EditMode.ComparisonManagerTests" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.015050" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1068" name="AuthoritativeClockTimeClampsRewindsAndRejectsInvalidValues" fullname="Descent.Tests.EditMode.ComparisonManagerTests.AuthoritativeClockTimeClampsRewindsAndRejectsInvalidValues" methodname="AuthoritativeClockTimeClampsRewindsAndRejectsInvalidValues" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="400835131" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.002139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="InvalidSecondInputOrStepCannotPartiallyReplaceCurrentPair" fullname="Descent.Tests.EditMode.ComparisonManagerTests.InvalidSecondInputOrStepCannotPartiallyReplaceCurrentPair" methodname="InvalidSecondInputOrStepCannotPartiallyReplaceCurrentPair" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="1785552834" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1067" name="LeavingComparisonRestoresSingleControllerOwnership" fullname="Descent.Tests.EditMode.ComparisonManagerTests.LeavingComparisonRestoresSingleControllerOwnership" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.004453" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1065" name="LeavingComparisonRestoresSingleControllerOwnership(True)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.LeavingComparisonRestoresSingleControllerOwnership(True)" methodname="LeavingComparisonRestoresSingleControllerOwnership" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="1145149267" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000630" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="LeavingComparisonRestoresSingleControllerOwnership(False)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.LeavingComparisonRestoresSingleControllerOwnership(False)" methodname="LeavingComparisonRestoresSingleControllerOwnership" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="338389449" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1061" name="OneClockEvaluatesTwoIndependentApproaches" fullname="Descent.Tests.EditMode.ComparisonManagerTests.OneClockEvaluatesTwoIndependentApproaches" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.005401" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1057" name="OneClockEvaluatesTwoIndependentApproaches(0.5d)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.OneClockEvaluatesTwoIndependentApproaches(0.5d)" methodname="OneClockEvaluatesTwoIndependentApproaches" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="1982414069" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.001038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1058" name="OneClockEvaluatesTwoIndependentApproaches(1)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.OneClockEvaluatesTwoIndependentApproaches(1)" methodname="OneClockEvaluatesTwoIndependentApproaches" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="2079973113" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000248" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="OneClockEvaluatesTwoIndependentApproaches(2)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.OneClockEvaluatesTwoIndependentApproaches(2)" methodname="OneClockEvaluatesTwoIndependentApproaches" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="2103145347" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000222" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1060" name="OneClockEvaluatesTwoIndependentApproaches(4)" fullname="Descent.Tests.EditMode.ComparisonManagerTests.OneClockEvaluatesTwoIndependentApproaches(4)" methodname="OneClockEvaluatesTwoIndependentApproaches" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="293824715" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000212" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1063" name="RestartRefreshesBothSnapshotsPreservesSpeedAndReturnsToIdle" fullname="Descent.Tests.EditMode.ComparisonManagerTests.RestartRefreshesBothSnapshotsPreservesSpeedAndReturnsToIdle" methodname="RestartRefreshesBothSnapshotsPreservesSpeedAndReturnsToIdle" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="1081233183" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000297" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="ShorterApproachHoldsAtTouchdownWhileOtherContinues" fullname="Descent.Tests.EditMode.ComparisonManagerTests.ShorterApproachHoldsAtTouchdownWhileOtherContinues" methodname="ShorterApproachHoldsAtTouchdownWhileOtherContinues" classname="Descent.Tests.EditMode.ComparisonManagerTests" runstate="Runnable" seed="1992470674" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:18Z" duration="0.000316" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1069" name="ComparisonRuntimeTests" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:27Z" duration="8.827986" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1071" name="AutomaticPlaybackUsesSameFixedStepAndDisablePausesBoth" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests.AutomaticPlaybackUsesSameFixedStepAndDisablePausesBoth" methodname="AutomaticPlaybackUsesSameFixedStepAndDisablePausesBoth" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" seed="1099585745" result="Passed" start-time="2026-12-01 07:15:18Z" end-time="2026-12-01 07:15:21Z" duration="2.947498" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="HudSharedTimeContinuesAfterPrimaryFinishes" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests.HudSharedTimeContinuesAfterPrimaryFinishes" methodname="HudSharedTimeContinuesAfterPrimaryFinishes" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" seed="1122950168" result="Passed" start-time="2026-12-01 07:15:21Z" end-time="2026-12-01 07:15:21Z" duration="0.589251" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="IdenticalApproachesMergeLabelsAndHideDuplicateExterior" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests.IdenticalApproachesMergeLabelsAndHideDuplicateExterior" methodname="IdenticalApproachesMergeLabelsAndHideDuplicateExterior" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" seed="1513249039" result="Passed" start-time="2026-12-01 07:15:21Z" end-time="2026-12-01 07:15:22Z" duration="0.761739" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="MenuStartsPairAndSharedControlsUpdateBothReadings" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests.MenuStartsPairAndSharedControlsUpdateBothReadings" methodname="MenuStartsPairAndSharedControlsUpdateBothReadings" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" seed="73452769" result="Passed" start-time="2026-12-01 07:15:22Z" end-time="2026-12-01 07:15:23Z" duration="0.380439" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="ReviewFourContrastsAndAllFiveCameraViews" fullname="Descent.Tests.EditMode.ComparisonRuntimeTests.ReviewFourContrastsAndAllFiveCameraViews" methodname="ReviewFourContrastsAndAllFiveCameraViews" classname="Descent.Tests.EditMode.ComparisonRuntimeTests" runstate="Runnable" seed="1335679452" result="Passed" start-time="2026-12-01 07:15:23Z" end-time="2026-12-01 07:15:27Z" duration="4.144904" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1075" name="EnvironmentIntegrationTests" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-01 07:15:27Z" end-time="2026-12-01 07:16:03Z" duration="35.972253" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1079" name="AircraftFinishMapsAndReflectionProbesAreConfiguredForDifferentSurfaces" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.AircraftFinishMapsAndReflectionProbesAreConfiguredForDifferentSurfaces" methodname="AircraftFinishMapsAndReflectionProbesAreConfiguredForDifferentSurfaces" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="42233998" result="Passed" start-time="2026-12-01 07:15:27Z" end-time="2026-12-01 07:15:27Z" duration="0.341507" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="DecorativeRunwaysHaveNoSimulationControllersOrColliders" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.DecorativeRunwaysHaveNoSimulationControllersOrColliders" methodname="DecorativeRunwaysHaveNoSimulationControllersOrColliders" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="2128716263" result="Passed" start-time="2026-12-01 07:15:27Z" end-time="2026-12-01 07:15:27Z" duration="0.452700" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="EnvironmentControlsWorkFromMenuAndFlightAndPreservePause" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.EnvironmentControlsWorkFromMenuAndFlightAndPreservePause" methodname="EnvironmentControlsWorkFromMenuAndFlightAndPreservePause" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="715421233" result="Passed" start-time="2026-12-01 07:15:27Z" end-time="2026-12-01 07:15:28Z" duration="0.356430" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="OptionalCycleWrapsMidnightAndRejectsInvalidValuesAtomically" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.OptionalCycleWrapsMidnightAndRejectsInvalidValuesAtomically" methodname="OptionalCycleWrapsMidnightAndRejectsInvalidValuesAtomically" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="1451439093" result="Passed" start-time="2026-12-01 07:15:28Z" end-time="2026-12-01 07:15:28Z" duration="0.325055" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="ReflectionCubemapActuallyUpdatesBetweenNoonAndNight" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.ReflectionCubemapActuallyUpdatesBetweenNoonAndNight" methodname="ReflectionCubemapActuallyUpdatesBetweenNoonAndNight" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="1277313583" result="Passed" start-time="2026-12-01 07:15:28Z" end-time="2026-12-01 07:15:34Z" duration="5.354108" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="ReviewLightingAndMaterialsAcrossCamerasAndUiScales" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.ReviewLightingAndMaterialsAcrossCamerasAndUiScales" methodname="ReviewLightingAndMaterialsAcrossCamerasAndUiScales" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="639816038" result="Passed" start-time="2026-12-01 07:15:34Z" end-time="2026-12-01 07:16:02Z" duration="28.772860" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="TimePresetsRotateSunAndChangeSurfaceIlluminationWithoutChangingFlight" fullname="Descent.Tests.EditMode.EnvironmentIntegrationTests.TimePresetsRotateSunAndChangeSurfaceIlluminationWithoutChangingFlight" methodname="TimePresetsRotateSunAndChangeSurfaceIlluminationWithoutChangingFlight" classname="Descent.Tests.EditMode.EnvironmentIntegrationTests" runstate="Runnable" seed="254483731" result="Passed" start-time="2026-12-01 07:16:02Z" end-time="2026-12-01 07:16:03Z" duration="0.364550" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1083" name="GeometryTests" fullname="Descent.Tests.EditMode.GeometryTests" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.020361" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1097" name="AnalysisOfMeasuredPositionMatchesIndependentCalculation" fullname="Descent.Tests.EditMode.GeometryTests.AnalysisOfMeasuredPositionMatchesIndependentCalculation" methodname="AnalysisOfMeasuredPositionMatchesIndependentCalculation" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1905758509" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000224" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1115" name="AngularAnalysisRejectsUndefinedDomain" fullname="Descent.Tests.EditMode.GeometryTests.AngularAnalysisRejectsUndefinedDomain" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.003684" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1113" name="AngularAnalysisRejectsUndefinedDomain(-300)" fullname="Descent.Tests.EditMode.GeometryTests.AngularAnalysisRejectsUndefinedDomain(-300)" methodname="AngularAnalysisRejectsUndefinedDomain" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="2008181991" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000186" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="AngularAnalysisRejectsUndefinedDomain(-301)" fullname="Descent.Tests.EditMode.GeometryTests.AngularAnalysisRejectsUndefinedDomain(-301)" methodname="AngularAnalysisRejectsUndefinedDomain" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="560990380" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1104" name="AngularOffsetsAreConstantThroughoutApproach" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.002060" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1099" name="AngularOffsetsAreConstantThroughoutApproach(0,0)" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach(0,0)" methodname="AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="413393079" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000249" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="AngularOffsetsAreConstantThroughoutApproach(1,0)" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach(1,0)" methodname="AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1047534617" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="AngularOffsetsAreConstantThroughoutApproach(-1,0)" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach(-1,0)" methodname="AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="908465539" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="AngularOffsetsAreConstantThroughoutApproach(0,-2)" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach(0,-2)" methodname="AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="460794462" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000030" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="AngularOffsetsAreConstantThroughoutApproach(0,2)" fullname="Descent.Tests.EditMode.GeometryTests.AngularOffsetsAreConstantThroughoutApproach(0,2)" methodname="AngularOffsetsAreConstantThroughoutApproach" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1429190770" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000030" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1098" name="CorrectApproachAtOneKilometreMatchesDocumentTelemetry" fullname="Descent.Tests.EditMode.GeometryTests.CorrectApproachAtOneKilometreMatchesDocumentTelemetry" methodname="CorrectApproachAtOneKilometreMatchesDocumentTelemetry" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="627015406" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000208" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1112" name="CustomParametersChangeGeometryAndDuration" fullname="Descent.Tests.EditMode.GeometryTests.CustomParametersChangeGeometryAndDuration" methodname="CustomParametersChangeGeometryAndDuration" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="302714618" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="EvaluationIsIndependentOfCallOrder" fullname="Descent.Tests.EditMode.GeometryTests.EvaluationIsIndependentOfCallOrder" methodname="EvaluationIsIndependentOfCallOrder" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1620819012" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000328" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1096" name="InitialStateMatchesIndependentExpectedValues" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.003319" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1090" name="InitialStateMatchesIndependentExpectedValues(0,0,434.98d,0,OnSlope,Centered,2)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(0,0,434.98d,0,OnSlope,Centered,2)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1885118669" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000370" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1091" name="InitialStateMatchesIndependentExpectedValues(1,0,580.39d,0,High,Centered,4)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(1,0,580.39d,0,High,Centered,4)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1039825981" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000052" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1092" name="InitialStateMatchesIndependentExpectedValues(-1,0,289.84d,0,Low,Centered,0)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(-1,0,289.84d,0,Low,Centered,0)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="437421822" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000044" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1093" name="InitialStateMatchesIndependentExpectedValues(0,-2,434.98d,-289.84d,OnSlope,Left,2)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(0,-2,434.98d,-289.84d,OnSlope,Left,2)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="467713870" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000044" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1094" name="InitialStateMatchesIndependentExpectedValues(0,2,434.98d,289.84d,OnSlope,Right,2)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(0,2,434.98d,289.84d,OnSlope,Right,2)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="2124688579" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000043" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="InitialStateMatchesIndependentExpectedValues(1,-2,580.39d,-289.84d,High,Left,4)" fullname="Descent.Tests.EditMode.GeometryTests.InitialStateMatchesIndependentExpectedValues(1,-2,580.39d,-289.84d,High,Left,4)" methodname="InitialStateMatchesIndependentExpectedValues" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="74429757" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000041" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1111" name="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes" fullname="Descent.Tests.EditMode.GeometryTests.OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000763" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1108" name="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(0,0)" fullname="Descent.Tests.EditMode.GeometryTests.OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(0,0)" methodname="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1830930260" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000426" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(1,-2)" fullname="Descent.Tests.EditMode.GeometryTests.OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(1,-2)" methodname="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="951790460" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000026" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1110" name="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(-1,2)" fullname="Descent.Tests.EditMode.GeometryTests.OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes(-1,2)" methodname="OrientationAlignsNoseWithMotionAndPreservesOrthonormalAxes" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1394292315" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000026" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1107" name="OrientationMatchesKnownThreeDegreeDescentQuaternion" fullname="Descent.Tests.EditMode.GeometryTests.OrientationMatchesKnownThreeDegreeDescentQuaternion" methodname="OrientationMatchesKnownThreeDegreeDescentQuaternion" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="62141299" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000111" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1089" name="ReferenceHeightMatchesDocumentHandCalculations" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000542" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1084" name="ReferenceHeightMatchesDocumentHandCalculations(0,15.72d)" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations(0,15.72d)" methodname="ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="779342045" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000050" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1085" name="ReferenceHeightMatchesDocumentHandCalculations(1000,68.13d)" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations(1000,68.13d)" methodname="ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="1478686863" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000018" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1086" name="ReferenceHeightMatchesDocumentHandCalculations(3000,172.95d)" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations(3000,172.95d)" methodname="ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="165991141" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000020" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1087" name="ReferenceHeightMatchesDocumentHandCalculations(5000,277.76d)" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations(5000,277.76d)" methodname="ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="985477484" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000023" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1088" name="ReferenceHeightMatchesDocumentHandCalculations(8000,434.98d)" fullname="Descent.Tests.EditMode.GeometryTests.ReferenceHeightMatchesDocumentHandCalculations(8000,434.98d)" methodname="ReferenceHeightMatchesDocumentHandCalculations" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="924580097" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000018" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1105" name="ThresholdAndTouchdownRespectCoordinateConvention" fullname="Descent.Tests.EditMode.GeometryTests.ThresholdAndTouchdownRespectCoordinateConvention" methodname="ThresholdAndTouchdownRespectCoordinateConvention" classname="Descent.Tests.EditMode.GeometryTests" runstate="Runnable" seed="829681828" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:03Z" duration="0.000412" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1116" name="InterfaceTests" fullname="Descent.Tests.EditMode.InterfaceTests" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:11Z" duration="8.793688" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1125" name="AllFiveCamerasCompleteTransitionsWithinHalfASecondAndKeepCorrectProjection" fullname="Descent.Tests.EditMode.InterfaceTests.AllFiveCamerasCompleteTransitionsWithinHalfASecondAndKeepCorrectProjection" methodname="AllFiveCamerasCompleteTransitionsWithinHalfASecondAndKeepCorrectProjection" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1206805391" result="Passed" start-time="2026-12-01 07:16:03Z" end-time="2026-12-01 07:16:05Z" duration="2.325383" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="CaptureMenuAndFiveCameraViewsWithHud" fullname="Descent.Tests.EditMode.InterfaceTests.CaptureMenuAndFiveCameraViewsWithHud" methodname="CaptureMenuAndFiveCameraViewsWithHud" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1245927793" result="Passed" start-time="2026-12-01 07:16:05Z" end-time="2026-12-01 07:16:08Z" duration="2.515051" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="EveryScenarioHasReadableStatusAndPapiWithoutRelyingOnColor" fullname="Descent.Tests.EditMode.InterfaceTests.EveryScenarioHasReadableStatusAndPapiWithoutRelyingOnColor" methodname="EveryScenarioHasReadableStatusAndPapiWithoutRelyingOnColor" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1187687700" result="Passed" start-time="2026-12-01 07:16:08Z" end-time="2026-12-01 07:16:08Z" duration="0.368467" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="FinishedHudUsesUnavailableSymbolsAndRepeatIsAnExplicitRestart" fullname="Descent.Tests.EditMode.InterfaceTests.FinishedHudUsesUnavailableSymbolsAndRepeatIsAnExplicitRestart" methodname="FinishedHudUsesUnavailableSymbolsAndRepeatIsAnExplicitRestart" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="835402485" result="Passed" start-time="2026-12-01 07:16:08Z" end-time="2026-12-01 07:16:08Z" duration="0.324884" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="FocusedButtonDoesNotAlsoActivateFromGlobalSpaceShortcut" fullname="Descent.Tests.EditMode.InterfaceTests.FocusedButtonDoesNotAlsoActivateFromGlobalSpaceShortcut" methodname="FocusedButtonDoesNotAlsoActivateFromGlobalSpaceShortcut" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1984782316" result="Passed" start-time="2026-12-01 07:16:08Z" end-time="2026-12-01 07:16:09Z" duration="0.329918" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1127" name="FreeCameraInputIsAllowedOverSceneAndBlockedOverControls" fullname="Descent.Tests.EditMode.InterfaceTests.FreeCameraInputIsAllowedOverSceneAndBlockedOverControls" methodname="FreeCameraInputIsAllowedOverSceneAndBlockedOverControls" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1132194122" result="Passed" start-time="2026-12-01 07:16:09Z" end-time="2026-12-01 07:16:09Z" duration="0.434065" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="FreeCameraOrbitsAndZoomsWhileSimulationIsPaused" fullname="Descent.Tests.EditMode.InterfaceTests.FreeCameraOrbitsAndZoomsWhileSimulationIsPaused" methodname="FreeCameraOrbitsAndZoomsWhileSimulationIsPaused" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="2043837266" result="Passed" start-time="2026-12-01 07:16:09Z" end-time="2026-12-01 07:16:10Z" duration="0.830970" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="KeyboardShortcutsUseTheInputSystemAndRespectOpenPanels" fullname="Descent.Tests.EditMode.InterfaceTests.KeyboardShortcutsUseTheInputSystemAndRespectOpenPanels" methodname="KeyboardShortcutsUseTheInputSystemAndRespectOpenPanels" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="1828286994" result="Passed" start-time="2026-12-01 07:16:10Z" end-time="2026-12-01 07:16:10Z" duration="0.326793" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="MenuAndHelpPauseWithoutSilentlyResuming" fullname="Descent.Tests.EditMode.InterfaceTests.MenuAndHelpPauseWithoutSilentlyResuming" methodname="MenuAndHelpPauseWithoutSilentlyResuming" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="796723415" result="Passed" start-time="2026-12-01 07:16:10Z" end-time="2026-12-01 07:16:10Z" duration="0.336820" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="PlaybackSpeedRestartAndPathButtonsControlTheExistingManager" fullname="Descent.Tests.EditMode.InterfaceTests.PlaybackSpeedRestartAndPathButtonsControlTheExistingManager" methodname="PlaybackSpeedRestartAndPathButtonsControlTheExistingManager" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="210436323" result="Passed" start-time="2026-12-01 07:16:10Z" end-time="2026-12-01 07:16:11Z" duration="0.333425" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="ReenablingHudDoesNotDuplicateButtonSubscriptions" fullname="Descent.Tests.EditMode.InterfaceTests.ReenablingHudDoesNotDuplicateButtonSubscriptions" methodname="ReenablingHudDoesNotDuplicateButtonSubscriptions" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="194042495" result="Passed" start-time="2026-12-01 07:16:11Z" end-time="2026-12-01 07:16:11Z" duration="0.331654" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="ScenarioSelectionAndStartButtonsLoadSelectedApproachInTwoActions" fullname="Descent.Tests.EditMode.InterfaceTests.ScenarioSelectionAndStartButtonsLoadSelectedApproachInTwoActions" methodname="ScenarioSelectionAndStartButtonsLoadSelectedApproachInTwoActions" classname="Descent.Tests.EditMode.InterfaceTests" runstate="Runnable" seed="2084278568" result="Passed" start-time="2026-12-01 07:16:11Z" end-time="2026-12-01 07:16:11Z" duration="0.334597" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1131" name="LearningInterfaceTests" fullname="Descent.Tests.EditMode.LearningInterfaceTests" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 07:16:11Z" end-time="2026-12-01 07:16:18Z" duration="6.265561" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1140" name="CaptureLearningPanelsAndThreeScales" fullname="Descent.Tests.EditMode.LearningInterfaceTests.CaptureLearningPanelsAndThreeScales" methodname="CaptureLearningPanelsAndThreeScales" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="1252439343" result="Passed" start-time="2026-12-01 07:16:11Z" end-time="2026-12-01 07:16:14Z" duration="2.318293" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="ChangingMenuSelectionClearsOnlyThatSlotsDraft" fullname="Descent.Tests.EditMode.LearningInterfaceTests.ChangingMenuSelectionClearsOnlyThatSlotsDraft" methodname="ChangingMenuSelectionClearsOnlyThatSlotsDraft" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="513304505" result="Passed" start-time="2026-12-01 07:16:14Z" end-time="2026-12-01 07:16:14Z" duration="0.330405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="EducationalPanelDescribesEveryScenarioAndNeverResumesOnClose" fullname="Descent.Tests.EditMode.LearningInterfaceTests.EducationalPanelDescribesEveryScenarioAndNeverResumesOnClose" methodname="EducationalPanelDescribesEveryScenarioAndNeverResumesOnClose" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="210755843" result="Passed" start-time="2026-12-01 07:16:14Z" end-time="2026-12-01 07:16:14Z" duration="0.337569" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="InterfaceScaleKeepsControlsAndAircraftInTheSceneArea" fullname="Descent.Tests.EditMode.LearningInterfaceTests.InterfaceScaleKeepsControlsAndAircraftInTheSceneArea" methodname="InterfaceScaleKeepsControlsAndAircraftInTheSceneArea" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="310167203" result="Passed" start-time="2026-12-01 07:16:14Z" end-time="2026-12-01 07:16:16Z" duration="1.581182" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="InvalidSecondEditorCannotPartiallyApplyComparisonAndValidPairUsesDifferentDurations" fullname="Descent.Tests.EditMode.LearningInterfaceTests.InvalidSecondEditorCannotPartiallyApplyComparisonAndValidPairUsesDifferentDurations" methodname="InvalidSecondEditorCannotPartiallyApplyComparisonAndValidPairUsesDifferentDurations" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="603148007" result="Passed" start-time="2026-12-01 07:16:16Z" end-time="2026-12-01 07:16:16Z" duration="0.353661" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="LiveEditsCancelSafelyApplyAtIdleAndPersistThroughRestart" fullname="Descent.Tests.EditMode.LearningInterfaceTests.LiveEditsCancelSafelyApplyAtIdleAndPersistThroughRestart" methodname="LiveEditsCancelSafelyApplyAtIdleAndPersistThroughRestart" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="2053349502" result="Passed" start-time="2026-12-01 07:16:16Z" end-time="2026-12-01 07:16:17Z" duration="0.343351" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="LiveEditsRemainInTheSameMenuSelectionAndSwitchingScenarioClearsThem" fullname="Descent.Tests.EditMode.LearningInterfaceTests.LiveEditsRemainInTheSameMenuSelectionAndSwitchingScenarioClearsThem" methodname="LiveEditsRemainInTheSameMenuSelectionAndSwitchingScenarioClearsThem" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="1031060299" result="Passed" start-time="2026-12-01 07:16:17Z" end-time="2026-12-01 07:16:17Z" duration="0.330616" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="MenuDraftIsAppliedOnlyWhenStartingAndNeverChangesAuthoredAssets" fullname="Descent.Tests.EditMode.LearningInterfaceTests.MenuDraftIsAppliedOnlyWhenStartingAndNeverChangesAuthoredAssets" methodname="MenuDraftIsAppliedOnlyWhenStartingAndNeverChangesAuthoredAssets" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="1539077299" result="Passed" start-time="2026-12-01 07:16:17Z" end-time="2026-12-01 07:16:17Z" duration="0.331986" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="TypingNumbersKeepsShortcutsLocalAndEscapeClosesEditor" fullname="Descent.Tests.EditMode.LearningInterfaceTests.TypingNumbersKeepsShortcutsLocalAndEscapeClosesEditor" methodname="TypingNumbersKeepsShortcutsLocalAndEscapeClosesEditor" classname="Descent.Tests.EditMode.LearningInterfaceTests" runstate="Runnable" seed="654848467" result="Passed" start-time="2026-12-01 07:16:17Z" end-time="2026-12-01 07:16:18Z" duration="0.331780" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1141" name="PresentationTests" fullname="Descent.Tests.EditMode.PresentationTests" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-01 07:16:18Z" end-time="2026-12-01 07:16:28Z" duration="10.476503" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1150" name="CockpitTracksJetAnchorAndRestoresExteriorForEveryScenario" fullname="Descent.Tests.EditMode.PresentationTests.CockpitTracksJetAnchorAndRestoresExteriorForEveryScenario" methodname="CockpitTracksJetAnchorAndRestoresExteriorForEveryScenario" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1934831878" result="Passed" start-time="2026-12-01 07:16:18Z" end-time="2026-12-01 07:16:22Z" duration="4.337858" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1159" name="FinishedSceneSnapsToAimingPointAndShowsUnavailablePapi" fullname="Descent.Tests.EditMode.PresentationTests.FinishedSceneSnapsToAimingPointAndShowsUnavailablePapi" methodname="FinishedSceneSnapsToAimingPointAndShowsUnavailablePapi" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1563512757" result="Passed" start-time="2026-12-01 07:16:22Z" end-time="2026-12-01 07:16:22Z" duration="0.322445" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="IntegratedJetPreservesMetreScaleAxesAndUrpMaterials" fullname="Descent.Tests.EditMode.PresentationTests.IntegratedJetPreservesMetreScaleAxesAndUrpMaterials" methodname="IntegratedJetPreservesMetreScaleAxesAndUrpMaterials" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1934822653" result="Passed" start-time="2026-12-01 07:16:22Z" end-time="2026-12-01 07:16:23Z" duration="0.324046" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1157" name="InterpolatedPositionMatchesAnalyticalPositionAtRenderedTimeAndPauseSnaps" fullname="Descent.Tests.EditMode.PresentationTests.InterpolatedPositionMatchesAnalyticalPositionAtRenderedTimeAndPauseSnaps" methodname="InterpolatedPositionMatchesAnalyticalPositionAtRenderedTimeAndPauseSnaps" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="648522456" result="Passed" start-time="2026-12-01 07:16:23Z" end-time="2026-12-01 07:16:23Z" duration="0.325337" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1149" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:16:23Z" end-time="2026-12-01 07:16:25Z" duration="1.697913" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1144" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Correcta&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Correcta&quot;)" methodname="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="2102072494" result="Passed" start-time="2026-12-01 07:16:23Z" end-time="2026-12-01 07:16:23Z" duration="0.328255" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1145" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Alta&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Alta&quot;)" methodname="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1801619431" result="Passed" start-time="2026-12-01 07:16:23Z" end-time="2026-12-01 07:16:24Z" duration="0.323116" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1146" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Baja&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Baja&quot;)" methodname="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="350869626" result="Passed" start-time="2026-12-01 07:16:24Z" end-time="2026-12-01 07:16:24Z" duration="0.332011" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1147" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Izquierda&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Izquierda&quot;)" methodname="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="435297182" result="Passed" start-time="2026-12-01 07:16:24Z" end-time="2026-12-01 07:16:24Z" duration="0.366301" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1148" name="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Derecha&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint(&quot;Derecha&quot;)" methodname="JetClearsRunwayAtTouchdownWithoutMovingSimulationTrackingPoint" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1706121339" result="Passed" start-time="2026-12-01 07:16:24Z" end-time="2026-12-01 07:16:25Z" duration="0.340316" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1160" name="PathVisibilityDoesNotChangeSimulationAndSurvivesScenarioReload" fullname="Descent.Tests.EditMode.PresentationTests.PathVisibilityDoesNotChangeSimulationAndSurvivesScenarioReload" methodname="PathVisibilityDoesNotChangeSimulationAndSurvivesScenarioReload" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1643314915" result="Passed" start-time="2026-12-01 07:16:25Z" end-time="2026-12-01 07:16:25Z" duration="0.328852" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1161" name="RenderRepresentativeApproachesAndPapiForVisualReview" fullname="Descent.Tests.EditMode.PresentationTests.RenderRepresentativeApproachesAndPapiForVisualReview" methodname="RenderRepresentativeApproachesAndPapiForVisualReview" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="251077152" result="Passed" start-time="2026-12-01 07:16:25Z" end-time="2026-12-01 07:16:26Z" duration="0.804358" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1158" name="RestartAndReenableDiscardStaleInterpolationHistory" fullname="Descent.Tests.EditMode.PresentationTests.RestartAndReenableDiscardStaleInterpolationHistory" methodname="RestartAndReenableDiscardStaleInterpolationHistory" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1899570198" result="Passed" start-time="2026-12-01 07:16:26Z" end-time="2026-12-01 07:16:26Z" duration="0.333863" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1142" name="SceneInitializesAircraftPathsPapiAndTextWithoutStartingPlayback" fullname="Descent.Tests.EditMode.PresentationTests.SceneInitializesAircraftPathsPapiAndTextWithoutStartingPlayback" methodname="SceneInitializesAircraftPathsPapiAndTextWithoutStartingPlayback" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="326263713" result="Passed" start-time="2026-12-01 07:16:26Z" end-time="2026-12-01 07:16:27Z" duration="0.323805" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1156" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:16:27Z" end-time="2026-12-01 07:16:28Z" duration="1.670995" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1151" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Correcta&quot;,434.98d,0,2,&quot;EN SENDA / CENTRADA&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Correcta&quot;,434.98d,0,2,&quot;EN SENDA / CENTRADA&quot;)" methodname="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1869246015" result="Passed" start-time="2026-12-01 07:16:27Z" end-time="2026-12-01 07:16:27Z" duration="0.324435" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1152" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Alta&quot;,580.39d,0,4,&quot;ALTA / CENTRADA&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Alta&quot;,580.39d,0,4,&quot;ALTA / CENTRADA&quot;)" methodname="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1895525132" result="Passed" start-time="2026-12-01 07:16:27Z" end-time="2026-12-01 07:16:27Z" duration="0.342181" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1153" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Baja&quot;,289.84d,0,0,&quot;BAJA / CENTRADA&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Baja&quot;,289.84d,0,0,&quot;BAJA / CENTRADA&quot;)" methodname="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1435606801" result="Passed" start-time="2026-12-01 07:16:27Z" end-time="2026-12-01 07:16:28Z" duration="0.331440" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1154" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Izquierda&quot;,434.98d,-289.84d,2,&quot;EN SENDA / IZQUIERDA&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Izquierda&quot;,434.98d,-289.84d,2,&quot;EN SENDA / IZQUIERDA&quot;)" methodname="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="986900164" result="Passed" start-time="2026-12-01 07:16:28Z" end-time="2026-12-01 07:16:28Z" duration="0.334481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1155" name="SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Derecha&quot;,434.98d,289.84d,2,&quot;EN SENDA / DERECHA&quot;)" fullname="Descent.Tests.EditMode.PresentationTests.SceneViewsFollowEachScenarioUsingIndependentExpectedValues(&quot;Derecha&quot;,434.98d,289.84d,2,&quot;EN SENDA / DERECHA&quot;)" methodname="SceneViewsFollowEachScenarioUsingIndependentExpectedValues" classname="Descent.Tests.EditMode.PresentationTests" runstate="Runnable" seed="1893008946" result="Passed" start-time="2026-12-01 07:16:28Z" end-time="2026-12-01 07:16:28Z" duration="0.331909" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1162" name="RenderingArtifactTests" fullname="Descent.Tests.EditMode.RenderingArtifactTests" classname="Descent.Tests.EditMode.RenderingArtifactTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:16:28Z" end-time="2026-12-01 07:17:18Z" duration="49.824730" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1164" name="CockpitPathsDoNotExpandIntoLargeTriangles" fullname="Descent.Tests.EditMode.RenderingArtifactTests.CockpitPathsDoNotExpandIntoLargeTriangles" methodname="CockpitPathsDoNotExpandIntoLargeTriangles" classname="Descent.Tests.EditMode.RenderingArtifactTests" runstate="Runnable" seed="1338266373" result="Passed" start-time="2026-12-01 07:16:28Z" end-time="2026-12-01 07:16:31Z" duration="2.970973" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[ARTIFACT_PATH_MAX_SPAN_PIXELS 18
+]]></output>
+              </test-case>
+              <test-case id="1166" name="InspectAllViewsForDarkPolygonsAndNearCameraGeometry" fullname="Descent.Tests.EditMode.RenderingArtifactTests.InspectAllViewsForDarkPolygonsAndNearCameraGeometry" methodname="InspectAllViewsForDarkPolygonsAndNearCameraGeometry" classname="Descent.Tests.EditMode.RenderingArtifactTests" runstate="Runnable" seed="405460642" result="Passed" start-time="2026-12-01 07:16:31Z" end-time="2026-12-01 07:17:15Z" duration="43.538265" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="NightProfileDoesNotExposeABlackUndergroundVoid" fullname="Descent.Tests.EditMode.RenderingArtifactTests.NightProfileDoesNotExposeABlackUndergroundVoid" methodname="NightProfileDoesNotExposeABlackUndergroundVoid" classname="Descent.Tests.EditMode.RenderingArtifactTests" runstate="Runnable" seed="250586354" result="Passed" start-time="2026-12-01 07:17:15Z" end-time="2026-12-01 07:17:18Z" duration="2.952146" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[ARTIFACT_UNDERGROUND_BLACK_FRACTION 0
+]]></output>
+              </test-case>
+              <test-case id="1163" name="TerrainIsAClosedOutwardFacingVolume" fullname="Descent.Tests.EditMode.RenderingArtifactTests.TerrainIsAClosedOutwardFacingVolume" methodname="TerrainIsAClosedOutwardFacingVolume" classname="Descent.Tests.EditMode.RenderingArtifactTests" runstate="Runnable" seed="1657763669" result="Passed" start-time="2026-12-01 07:17:18Z" end-time="2026-12-01 07:17:18Z" duration="0.355426" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1167" name="RenderingIntegrationTests" fullname="Descent.Tests.EditMode.RenderingIntegrationTests" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 07:17:18Z" end-time="2026-12-01 07:17:27Z" duration="8.836830" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1173" name="CaptureLightingPathsAndNearPapiAtAllCameras" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.CaptureLightingPathsAndNearPapiAtAllCameras" methodname="CaptureLightingPathsAndNearPapiAtAllCameras" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="1118939039" result="Passed" start-time="2026-12-01 07:17:18Z" end-time="2026-12-01 07:17:22Z" duration="3.664454" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1170" name="CockpitMagnifierShowsAllFivePatternsAtEightKilometresWithoutMovingUnits" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.CockpitMagnifierShowsAllFivePatternsAtEightKilometresWithoutMovingUnits" methodname="CockpitMagnifierShowsAllFivePatternsAtEightKilometresWithoutMovingUnits" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="2061728769" result="Passed" start-time="2026-12-01 07:17:22Z" end-time="2026-12-01 07:17:24Z" duration="2.427345" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1171" name="MagnifierFollowsPrimaryInComparisonAndHidesOutsideCockpitOrAfterCompletion" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.MagnifierFollowsPrimaryInComparisonAndHidesOutsideCockpitOrAfterCompletion" methodname="MagnifierFollowsPrimaryInComparisonAndHidesOutsideCockpitOrAfterCompletion" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="985489497" result="Passed" start-time="2026-12-01 07:17:24Z" end-time="2026-12-01 07:17:26Z" duration="1.661268" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1172" name="ReferenceRibbonsDoNotAccumulateAfterRepeatedRestarts" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.ReferenceRibbonsDoNotAccumulateAfterRepeatedRestarts" methodname="ReferenceRibbonsDoNotAccumulateAfterRepeatedRestarts" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="951455511" result="Passed" start-time="2026-12-01 07:17:26Z" end-time="2026-12-01 07:17:26Z" duration="0.400880" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1168" name="RenderingProfileEnablesHdrMsaaBloomAndBoundedShadows" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.RenderingProfileEnablesHdrMsaaBloomAndBoundedShadows" methodname="RenderingProfileEnablesHdrMsaaBloomAndBoundedShadows" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="592111978" result="Passed" start-time="2026-12-01 07:17:26Z" end-time="2026-12-01 07:17:27Z" duration="0.332320" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1169" name="SharedReferenceRibbonPreservesNinetyMetreDashesAndSixtyMetreGaps" fullname="Descent.Tests.EditMode.RenderingIntegrationTests.SharedReferenceRibbonPreservesNinetyMetreDashesAndSixtyMetreGaps" methodname="SharedReferenceRibbonPreservesNinetyMetreDashesAndSixtyMetreGaps" classname="Descent.Tests.EditMode.RenderingIntegrationTests" runstate="Runnable" seed="1376665877" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.340667" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1174" name="ScenarioDataTests" fullname="Descent.Tests.EditMode.ScenarioDataTests" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.014750" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1180" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.005038" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1175" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Correcta&quot;,0,0)" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Correcta&quot;,0,0)" methodname="BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="248471205" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000670" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1176" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Alta&quot;,1,0)" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Alta&quot;,1,0)" methodname="BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="226172539" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000058" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1177" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Baja&quot;,-1,0)" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Baja&quot;,-1,0)" methodname="BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="1292292748" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1178" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Izquierda&quot;,0,-2)" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Izquierda&quot;,0,-2)" methodname="BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="116443427" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1179" name="BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Derecha&quot;,0,2)" fullname="Descent.Tests.EditMode.ScenarioDataTests.BaselineAssetsImportWithDocumentedParametersAndEducationalText(&quot;Derecha&quot;,0,2)" methodname="BaselineAssetsImportWithDocumentedParametersAndEducationalText" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="88265948" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000044" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1181" name="CatalogContainsAllFiveAssetsInPresentationOrder" fullname="Descent.Tests.EditMode.ScenarioDataTests.CatalogContainsAllFiveAssetsInPresentationOrder" methodname="CatalogContainsAllFiveAssetsInPresentationOrder" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="873999186" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000200" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1189" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.002284" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1183" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;groundSpeedMetresPerSecond&quot;,0)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;groundSpeedMetresPerSecond&quot;,0)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="440886926" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000305" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1184" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;initialDistanceMetres&quot;,-1)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;initialDistanceMetres&quot;,-1)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="1028287513" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000056" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1185" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;verticalOffsetDegrees&quot;,-3)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;verticalOffsetDegrees&quot;,-3)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="1876346794" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000045" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1186" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;lateralOffsetDegrees&quot;,90)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;lateralOffsetDegrees&quot;,90)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="677559" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000047" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1187" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;referenceSlopeDegrees&quot;,90)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;referenceSlopeDegrees&quot;,90)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="982906252" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000040" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1188" name="InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;aimingPointDistanceMetres&quot;,0)" fullname="Descent.Tests.EditMode.ScenarioDataTests.InvalidAuthoredParametersAreRejectedAtCoreBoundary(&quot;aimingPointDistanceMetres&quot;,0)" methodname="InvalidAuthoredParametersAreRejectedAtCoreBoundary" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="1984805912" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000045" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1182" name="NewlyCreatedScenarioCanBeConfiguredAndAddedToCatalogWithoutCodeChanges" fullname="Descent.Tests.EditMode.ScenarioDataTests.NewlyCreatedScenarioCanBeConfiguredAndAddedToCatalogWithoutCodeChanges" methodname="NewlyCreatedScenarioCanBeConfiguredAndAddedToCatalogWithoutCodeChanges" classname="Descent.Tests.EditMode.ScenarioDataTests" runstate="Runnable" seed="475089761" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000680" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1190" name="ScenarioParameterInputTests" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.005695" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1210" name="ClassroomRangeBoundariesAreInclusive" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.ClassroomRangeBoundariesAreInclusive" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000532" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1208" name="ClassroomRangeBoundariesAreInclusive(-2,-5,1000,30)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.ClassroomRangeBoundariesAreInclusive(-2,-5,1000,30)" methodname="ClassroomRangeBoundariesAreInclusive" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="486131614" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000215" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1209" name="ClassroomRangeBoundariesAreInclusive(2,5,8000,150)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.ClassroomRangeBoundariesAreInclusive(2,5,8000,150)" methodname="ClassroomRangeBoundariesAreInclusive" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="2134413174" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000024" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1194" name="DecimalInputsProduceIndependentGeometricExpectations" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.DecimalInputsProduceIndependentGeometricExpectations" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000527" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1191" name="DecimalInputsProduceIndependentGeometricExpectations(&quot;0.5&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.DecimalInputsProduceIndependentGeometricExpectations(&quot;0.5&quot;)" methodname="DecimalInputsProduceIndependentGeometricExpectations" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="309407668" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000230" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1192" name="DecimalInputsProduceIndependentGeometricExpectations(&quot;0,5&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.DecimalInputsProduceIndependentGeometricExpectations(&quot;0,5&quot;)" methodname="DecimalInputsProduceIndependentGeometricExpectations" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1167182311" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1193" name="DecimalInputsProduceIndependentGeometricExpectations(&quot; +0,5 &quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.DecimalInputsProduceIndependentGeometricExpectations(&quot; +0,5 &quot;)" methodname="DecimalInputsProduceIndependentGeometricExpectations" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="879103240" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1211" name="InvalidCombinedSlopeIsRejectedEvenWhenIndividualFieldsAreInRange" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidCombinedSlopeIsRejectedEvenWhenIndividualFieldsAreInRange" methodname="InvalidCombinedSlopeIsRejectedEvenWhenIndividualFieldsAreInRange" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1279644521" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000076" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1207" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.001181" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1195" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1059269372" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1196" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;NaN&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;NaN&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="368111749" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000042" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1197" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;Infinity&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;Infinity&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="571026534" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1198" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;2.01&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;2.01&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="313285174" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1199" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;-2.01&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;-2.01&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="300069235" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1200" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;5.01&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;5.01&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1910624381" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1201" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;-5.01&quot;,&quot;8000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;-5.01&quot;,&quot;8000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="228787281" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1202" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;999&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;999&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1649158591" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1203" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8001&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8001&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1404751738" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1204" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8,000&quot;,&quot;70&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8,000&quot;,&quot;70&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1858750725" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1205" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;29&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;29&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="901289528" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1206" name="InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;151&quot;)" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.InvalidValuesReturnAnActionableErrorAndNoSnapshot(&quot;0&quot;,&quot;0&quot;,&quot;8000&quot;,&quot;151&quot;)" methodname="InvalidValuesReturnAnActionableErrorAndNoSnapshot" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="1390722809" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1212" name="RuntimeVariantPreservesAuthoredDataAndCopiesAllParameters" fullname="Descent.Tests.EditMode.ScenarioParameterInputTests.RuntimeVariantPreservesAuthoredDataAndCopiesAllParameters" methodname="RuntimeVariantPreservesAuthoredDataAndCopiesAllParameters" classname="Descent.Tests.EditMode.ScenarioParameterInputTests" runstate="Runnable" seed="107006796" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:27Z" duration="0.000375" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1213" name="SceneryIntegrationTests" fullname="Descent.Tests.EditMode.SceneryIntegrationTests" classname="Descent.Tests.EditMode.SceneryIntegrationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:48Z" duration="20.971521" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1216" name="ReviewSceneryAcrossScenariosCamerasComparisonAndScales" fullname="Descent.Tests.EditMode.SceneryIntegrationTests.ReviewSceneryAcrossScenariosCamerasComparisonAndScales" methodname="ReviewSceneryAcrossScenariosCamerasComparisonAndScales" classname="Descent.Tests.EditMode.SceneryIntegrationTests" runstate="Runnable" seed="1954424259" result="Passed" start-time="2026-12-01 07:17:27Z" end-time="2026-12-01 07:17:47Z" duration="19.847360" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1215" name="TallDecorationStaysOutsideRunwayAndPapiCorridor" fullname="Descent.Tests.EditMode.SceneryIntegrationTests.TallDecorationStaysOutsideRunwayAndPapiCorridor" methodname="TallDecorationStaysOutsideRunwayAndPapiCorridor" classname="Descent.Tests.EditMode.SceneryIntegrationTests" runstate="Runnable" seed="470716086" result="Passed" start-time="2026-12-01 07:17:47Z" end-time="2026-12-01 07:17:48Z" duration="0.763816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1214" name="TerrainKeepsApproachCorridorFlatAndAddsReliefOutsideIt" fullname="Descent.Tests.EditMode.SceneryIntegrationTests.TerrainKeepsApproachCorridorFlatAndAddsReliefOutsideIt" methodname="TerrainKeepsApproachCorridorFlatAndAddsReliefOutsideIt" classname="Descent.Tests.EditMode.SceneryIntegrationTests" runstate="Runnable" seed="1858825989" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.359713" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1217" name="SimulationLifecycleTests" fullname="Descent.Tests.EditMode.SimulationLifecycleTests" classname="Descent.Tests.EditMode.SimulationLifecycleTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.515627" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1218" name="PrefabLoadsDefaultScenarioAndFixedUpdateObeysPlaybackAndDisable" fullname="Descent.Tests.EditMode.SimulationLifecycleTests.PrefabLoadsDefaultScenarioAndFixedUpdateObeysPlaybackAndDisable" methodname="PrefabLoadsDefaultScenarioAndFixedUpdateObeysPlaybackAndDisable" classname="Descent.Tests.EditMode.SimulationLifecycleTests" runstate="Runnable" seed="967768012" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.509354" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1219" name="SimulationManagerTests" fullname="Descent.Tests.EditMode.SimulationManagerTests" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" testcasecount="35" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.034519" total="35" passed="35" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1257" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.020247" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1237" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,0.5d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,0.5d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="192332694" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.002738" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1238" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,1.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,1.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="2087433544" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000987" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1239" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,2.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,2.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="431100486" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000523" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1240" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,4.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Correcta&quot;,4.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1210153508" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000308" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1241" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,0.5d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,0.5d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1884750205" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.001796" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1242" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,1.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,1.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1598149444" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000947" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1243" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,2.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,2.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1743059198" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000513" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1244" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,4.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Alta&quot;,4.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1883716022" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000304" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1245" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,0.5d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,0.5d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="2108911566" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.001793" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1246" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,1.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,1.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="448074953" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000937" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1247" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,2.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,2.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="58717316" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000512" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1248" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,4.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Baja&quot;,4.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1234704945" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000301" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1249" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,0.5d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,0.5d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1671577135" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.001803" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1250" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,1.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,1.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1687356480" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000977" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1251" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,2.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,2.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="969907244" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000517" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1252" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,4.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Izquierda&quot;,4.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1064067103" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000312" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1253" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,0.5d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,0.5d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="866438513" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.001816" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1254" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,1.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,1.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1872799117" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000951" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1255" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,2.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,2.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1963692224" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000526" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1256" name="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,4.0d)" fullname="Descent.Tests.EditMode.SimulationManagerTests.EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically(&quot;Derecha&quot;,4.0d)" methodname="EveryBaselineScenarioRunsAtEverySupportedSpeedAndReplaysIdentically" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="209107765" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000311" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1236" name="FinishedStatePublishesTouchdownOnceAndRequiresExplicitRestart" fullname="Descent.Tests.EditMode.SimulationManagerTests.FinishedStatePublishesTouchdownOnceAndRequiresExplicitRestart" methodname="FinishedStatePublishesTouchdownOnceAndRequiresExplicitRestart" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="709922283" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000363" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1231" name="InvalidLoadAndInvalidRestartLeaveExistingRunIntact" fullname="Descent.Tests.EditMode.SimulationManagerTests.InvalidLoadAndInvalidRestartLeaveExistingRunIntact" methodname="InvalidLoadAndInvalidRestartLeaveExistingRunIntact" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="232693996" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000401" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1235" name="InvalidStepCannotMutateLoadedSimulation" fullname="Descent.Tests.EditMode.SimulationManagerTests.InvalidStepCannotMutateLoadedSimulation" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.003378" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1232" name="InvalidStepCannotMutateLoadedSimulation(-1)" fullname="Descent.Tests.EditMode.SimulationManagerTests.InvalidStepCannotMutateLoadedSimulation(-1)" methodname="InvalidStepCannotMutateLoadedSimulation" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="153459496" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000295" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1233" name="InvalidStepCannotMutateLoadedSimulation(double.NaN)" fullname="Descent.Tests.EditMode.SimulationManagerTests.InvalidStepCannotMutateLoadedSimulation(double.NaN)" methodname="InvalidStepCannotMutateLoadedSimulation" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="2141642540" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1234" name="InvalidStepCannotMutateLoadedSimulation(double.PositiveInfinity)" fullname="Descent.Tests.EditMode.SimulationManagerTests.InvalidStepCannotMutateLoadedSimulation(double.PositiveInfinity)" methodname="InvalidStepCannotMutateLoadedSimulation" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="122962045" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1230" name="LoadingAnotherScenarioResetsRunAndPreservesSpeed" fullname="Descent.Tests.EditMode.SimulationManagerTests.LoadingAnotherScenarioResetsRunAndPreservesSpeed" methodname="LoadingAnotherScenarioResetsRunAndPreservesSpeed" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1997157164" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000206" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1221" name="LoadPublishesCoherentInitialSnapshotWithoutStartingPlayback" fullname="Descent.Tests.EditMode.SimulationManagerTests.LoadPublishesCoherentInitialSnapshotWithoutStartingPlayback" methodname="LoadPublishesCoherentInitialSnapshotWithoutStartingPlayback" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="2066876130" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000313" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1222" name="PauseHoldsSnapshotAndResumeContinuesWithoutDuplicateTransitions" fullname="Descent.Tests.EditMode.SimulationManagerTests.PauseHoldsSnapshotAndResumeContinuesWithoutDuplicateTransitions" methodname="PauseHoldsSnapshotAndResumeContinuesWithoutDuplicateTransitions" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="472775023" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000880" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1224" name="RestartAppliesAssetEditsResetsToIdleAndPreservesSpeed" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartAppliesAssetEditsResetsToIdleAndPreservesSpeed" methodname="RestartAppliesAssetEditsResetsToIdleAndPreservesSpeed" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1919687188" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000368" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1229" name="RestartWorksFromEveryPlaybackState" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartWorksFromEveryPlaybackState" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.003653" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1225" name="RestartWorksFromEveryPlaybackState(Idle)" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartWorksFromEveryPlaybackState(Idle)" methodname="RestartWorksFromEveryPlaybackState" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1457135038" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000288" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1226" name="RestartWorksFromEveryPlaybackState(Playing)" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartWorksFromEveryPlaybackState(Playing)" methodname="RestartWorksFromEveryPlaybackState" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="796856640" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000085" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1227" name="RestartWorksFromEveryPlaybackState(Paused)" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartWorksFromEveryPlaybackState(Paused)" methodname="RestartWorksFromEveryPlaybackState" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1334079219" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1228" name="RestartWorksFromEveryPlaybackState(Finished)" fullname="Descent.Tests.EditMode.SimulationManagerTests.RestartWorksFromEveryPlaybackState(Finished)" methodname="RestartWorksFromEveryPlaybackState" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="484181618" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000076" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1223" name="SpeedChangesWhilePausedAffectOnlyFutureStepsAndNotifyOnce" fullname="Descent.Tests.EditMode.SimulationManagerTests.SpeedChangesWhilePausedAffectOnlyFutureStepsAndNotifyOnce" methodname="SpeedChangesWhilePausedAffectOnlyFutureStepsAndNotifyOnce" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="1654730839" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000934" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1220" name="UnconfiguredManagerDoesNotAdvanceAndRequiresLoadForCommands" fullname="Descent.Tests.EditMode.SimulationManagerTests.UnconfiguredManagerDoesNotAdvanceAndRequiresLoadForCommands" methodname="UnconfiguredManagerDoesNotAdvanceAndRequiresLoadForCommands" classname="Descent.Tests.EditMode.SimulationManagerTests" runstate="Runnable" seed="408088624" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.000287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1129" name="TelemetryFormatterTests" fullname="Descent.Tests.EditMode.TelemetryFormatterTests" classname="Descent.Tests.EditMode.TelemetryFormatterTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.006109" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1130" name="TelemetryUsesExplicitUnitsAndStableFormattingAcrossCultures" fullname="Descent.Tests.EditMode.TelemetryFormatterTests.TelemetryUsesExplicitUnitsAndStableFormattingAcrossCultures" methodname="TelemetryUsesExplicitUnitsAndStableFormattingAcrossCultures" classname="Descent.Tests.EditMode.TelemetryFormatterTests" runstate="Runnable" seed="202947033" result="Passed" start-time="2026-12-01 07:17:48Z" end-time="2026-12-01 07:17:48Z" duration="0.003135" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/carlosadrianvazquez/Library/Application Support/DefaultCompany/Descent/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

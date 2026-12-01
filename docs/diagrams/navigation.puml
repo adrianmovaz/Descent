@@ -1,0 +1,21 @@
+@startuml
+[*] --> Menu
+Menu --> Simulacion : Comenzar aproximación
+Simulacion --> Menu : Escenarios / Esc; pausa
+Menu --> Parametros : P
+Menu --> Aprender : I
+Menu --> Ambiente : L
+Simulacion --> Parametros : P; pausa
+Simulacion --> Aprender : I; pausa
+Simulacion --> Ambiente : L; pausa
+Simulacion --> Ayuda : H; pausa
+Parametros --> Simulacion : cerrar; conserva pausa
+Aprender --> Simulacion : cerrar; conserva pausa
+Ambiente --> Simulacion : cerrar; conserva pausa
+Ayuda --> Simulacion : cerrar; conserva pausa
+note right of Simulacion
+Estados de UI en Simulation.unity.
+Los paneles vuelven al contexto de origen:
+menú o vuelo. No son escenas separadas.
+end note
+@enduml

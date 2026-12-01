@@ -1,0 +1,29 @@
+@startuml
+participant ComparisonManager as Pair
+participant SimulationClock as Clock
+participant SimulationManager as Manager
+participant ApproachEvaluator as Evaluator
+participant AircraftView as View
+participant HUDController as HUD
+alt comparación activa
+ Pair -> Clock : Advance(paso)
+ loop A y B
+  Pair -> Manager : aplicar tiempo compartido
+  Manager -> Evaluator : Evaluate(t)
+  Evaluator --> Manager : AircraftState inmutable
+  Manager -> View : OnStateUpdated
+  Manager -> HUD : OnStateUpdated
+ end
+else modo individual
+ Manager -> Clock : Advance(paso), solo Playing
+ Manager -> Evaluator : Evaluate(t)
+ Evaluator --> Manager : AircraftState
+ Manager -> View : OnStateUpdated
+ Manager -> HUD : OnStateUpdated
+end
+View -> View : Lerp / Slerp en tiempo renderizado
+note over Clock,Manager
+El tiempo se limita a la duración.
+Pausa no avanza. Fin conserva clasificación.
+end note
+@enduml
